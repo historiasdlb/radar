@@ -1,5 +1,32 @@
 {
  "fecha": "2026-11-29",
- "partidos": {},
- "actualizado": "15:58"
+ "partidos": {
+  "1575230": {
+   "estado": "FT",
+   "minuto": 90,
+   "gl": 1,
+   "gv": 2
+  },
+  "1550209": {
+   "estado": "2H",
+   "minuto": 71,
+   "gl": 2,
+   "gv": 0
+  },
+  "1552833": {
+   "estado": "2H",
+   "minuto": 70,
+   "gl": 1,
+   "gv": 1
+  },
+  "1570471": {
+   "estado": "2H",
+   "minuto": 54,
+   "gl": 1,
+   "gv": 2
+  }
+ },
+ "actualizado": "16:15",
+ "quedan": 65,
+ "quedan_dia": "2026-11-29"
 }

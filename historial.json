@@ -78,7 +78,8 @@
    "mercado": "1X",
    "texto": "Borussia Dortmund o empate",
    "prob": 0.766,
-   "estado": "pendiente"
+   "estado": "perdido",
+   "marcador": "1-2"
   },
   {
    "fecha": "2026-11-29",
@@ -123,7 +124,7 @@
  ],
  "resumen": {
   "ganados": 0,
-  "perdidos": 0,
-  "acierto": 0
+  "perdidos": 1,
+  "acierto": 0.0
  }
 }
