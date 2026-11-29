@@ -8,7 +8,8 @@
    "mercado": "1X",
    "texto": "SC Freiburg o empate",
    "prob": 0.791,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "2-2"
   },
   {
    "fecha": "2026-11-29",
@@ -18,7 +19,8 @@
    "mercado": "X2",
    "texto": "Barcelona o empate",
    "prob": 0.802,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "1-5"
   },
   {
    "fecha": "2026-11-29",
@@ -28,7 +30,8 @@
    "mercado": "1X",
    "texto": "Toulouse o empate",
    "prob": 0.738,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "3-2"
   },
   {
    "fecha": "2026-11-29",
@@ -38,7 +41,8 @@
    "mercado": "O15",
    "texto": "M\u00e1s de 1.5 goles",
    "prob": 0.762,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "2-2"
   },
   {
    "fecha": "2026-11-29",
@@ -48,7 +52,8 @@
    "mercado": "O25",
    "texto": "M\u00e1s de 2.5 goles",
    "prob": 0.823,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "0-4"
   },
   {
    "fecha": "2026-11-29",
@@ -58,7 +63,8 @@
    "mercado": "O25",
    "texto": "M\u00e1s de 2.5 goles",
    "prob": 0.689,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "4-0"
   },
   {
    "fecha": "2026-11-29",
@@ -68,7 +74,8 @@
    "mercado": "O15",
    "texto": "M\u00e1s de 1.5 goles",
    "prob": 0.748,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "1-2"
   },
   {
    "fecha": "2026-11-29",
@@ -89,7 +96,8 @@
    "mercado": "U35",
    "texto": "Menos de 3.5 goles",
    "prob": 0.819,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "3-0"
   },
   {
    "fecha": "2026-11-29",
@@ -99,7 +107,8 @@
    "mercado": "1X",
    "texto": "Lyon o empate",
    "prob": 0.813,
-   "estado": "pendiente"
+   "estado": "perdido",
+   "marcador": "1-3"
   },
   {
    "fecha": "2026-11-29",
@@ -123,8 +132,8 @@
   }
  ],
  "resumen": {
-  "ganados": 0,
-  "perdidos": 1,
-  "acierto": 0.0
+  "ganados": 8,
+  "perdidos": 2,
+  "acierto": 0.8
  }
 }
