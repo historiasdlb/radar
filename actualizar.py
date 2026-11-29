@@ -52,9 +52,28 @@ def ajustar(p1, px, p2):
                 err, mejor = e, (a, b)
     return mejor
 
-def mercados(local, visita, p1, px, p2):
-    xl, xv = ajustar(p1, px, p2)
-    ph, pa = TABLA[xl], TABLA[xv]
+def num(v):
+    try: return float(v)
+    except: return 0.0
+
+def goles_esperados(pred, p1, px, p2):
+    # goles esperados con los promedios reales de la temporada:
+    # ataque del local en casa + defensa del visitante fuera (y al reves)
+    try:
+        th = pred["teams"]["home"]["league"]["goals"]
+        ta = pred["teams"]["away"]["league"]["goals"]
+        hf, ha = num(th["for"]["average"]["home"]), num(th["against"]["average"]["home"])
+        af, aa = num(ta["for"]["average"]["away"]), num(ta["against"]["average"]["away"])
+        if min(hf + ha, af + aa) > 0:
+            xl = 0.8 * (hf + aa) / 2 + 0.2 * 1.45   # un poco hacia la media de liga
+            xv = 0.8 * (af + ha) / 2 + 0.2 * 1.15
+            return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
+    except Exception:
+        pass
+    return ajustar(p1, px, p2)   # sin estadisticas: usar los porcentajes 1X2
+
+def mercados(xl, xv):
+    ph, pa = pmf(xl), pmf(xv)
     m = dict.fromkeys(["1", "X", "2", "O15", "O25", "O35", "BTTS_SI"], 0.0)
     marcadores = []
     for i in range(N):
@@ -82,6 +101,7 @@ def texto(clave, local, visita):
 def mejor_pick(mk, local, visita):
     # el mercado mas probable con cuota justa de al menos 1.20
     cand = sorted([(k, v) for k, v in mk.items() if v <= 0.84], key=lambda x: -x[1])
+    if not cand: cand = sorted(mk.items(), key=lambda x: x[1])
     k, v = cand[0]
     return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "cuota": round(1 / v, 2)}
 
@@ -140,8 +160,8 @@ def main():
         if not pred: continue
         pc = pred[0]["predictions"]["percent"]
         p1, px, p2 = porcentaje(pc.get("home")), porcentaje(pc.get("draw")), porcentaje(pc.get("away"))
-        if p1 + px + p2 == 0: continue
-        xl, xv, mk, marc = mercados(local, visita, p1, px, p2)
+        xl, xv = goles_esperados(pred[0], p1, px, p2)
+        xl, xv, mk, marc = mercados(xl, xv)
         partidos.append({
             "id": fid, "liga": LIGAS[f["league"]["id"]], "hora": f["fixture"]["date"][11:16],
             "local": local, "visita": visita,
@@ -162,6 +182,8 @@ def main():
                      "prob": prob, "cuota": round(1 / prob, 2)}
 
     # guardar los picks de hoy en el historial (para la pestana Aciertos)
+    # si el robot corre dos veces el mismo dia, los picks de hoy se reemplazan
+    hist["picks"] = [h for h in hist["picks"] if not (h["fecha"] == hoy and h["estado"] == "pendiente")]
     ya = {(h["fecha"], h["id"]) for h in hist["picks"]}
     for p in partidos:
         if (hoy, p["id"]) not in ya:
