@@ -35,7 +35,7 @@ def main():
         ya = vivo["partidos"].get(str(p["id"]), {})
         if ya.get("estado") in FINAL + ANULADO:
             continue
-        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=3):
+        if inicio - timedelta(minutes=5) <= ahora:
             revisar.append(str(p["id"]))
     if not revisar:
         print("No hay partidos en juego ahora. No se gasto ninguna consulta.")
