@@ -2,72 +2,12 @@
  "picks": [
   {
    "fecha": "2026-11-29",
-   "id": 1550213,
-   "partido": "Sassuolo vs Napoli",
-   "liga": "Serie A",
-   "mercado": "1X",
-   "texto": "Sassuolo o empate",
-   "prob": 0.53,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
-   "id": 1552829,
-   "partido": "Auxerre vs Marseille",
-   "liga": "Ligue 1",
-   "mercado": "1X",
-   "texto": "Auxerre o empate",
-   "prob": 0.539,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
-   "id": 1557478,
-   "partido": "Brighton vs Newcastle",
-   "liga": "Premier League",
-   "mercado": "X2",
-   "texto": "Newcastle o empate",
-   "prob": 0.539,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
-   "id": 1557479,
-   "partido": "Crystal Palace vs Hull City",
-   "liga": "Premier League",
-   "mercado": "1X",
-   "texto": "Crystal Palace o empate",
-   "prob": 0.539,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
-   "id": 1557481,
-   "partido": "Fulham vs Bournemouth",
-   "liga": "Premier League",
-   "mercado": "1X",
-   "texto": "Fulham o empate",
-   "prob": 0.539,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
-   "id": 1557486,
-   "partido": "Sunderland vs Tottenham",
-   "liga": "Premier League",
-   "mercado": "1X",
-   "texto": "Sunderland o empate",
-   "prob": 0.53,
-   "estado": "pendiente"
-  },
-  {
-   "fecha": "2026-11-29",
    "id": 1575233,
    "partido": "SC Freiburg vs RB Leipzig",
    "liga": "Bundesliga",
    "mercado": "1X",
    "texto": "SC Freiburg o empate",
-   "prob": 0.539,
+   "prob": 0.791,
    "estado": "pendiente"
   },
   {
@@ -75,9 +15,9 @@
    "id": 1570465,
    "partido": "Deportivo La Coruna vs Barcelona",
    "liga": "La Liga",
-   "mercado": "1X",
-   "texto": "Deportivo La Coruna o empate",
-   "prob": 0.539,
+   "mercado": "X2",
+   "texto": "Barcelona o empate",
+   "prob": 0.802,
    "estado": "pendiente"
   },
   {
@@ -85,9 +25,9 @@
    "id": 1552836,
    "partido": "Toulouse vs Rennes",
    "liga": "Ligue 1",
-   "mercado": "X2",
-   "texto": "Rennes o empate",
-   "prob": 0.539,
+   "mercado": "1X",
+   "texto": "Toulouse o empate",
+   "prob": 0.738,
    "estado": "pendiente"
   },
   {
@@ -95,9 +35,9 @@
    "id": 1557477,
    "partido": "Arsenal vs Manchester City",
    "liga": "Premier League",
-   "mercado": "X2",
-   "texto": "Manchester City o empate",
-   "prob": 0.539,
+   "mercado": "O15",
+   "texto": "M\u00e1s de 1.5 goles",
+   "prob": 0.762,
    "estado": "pendiente"
   },
   {
@@ -105,9 +45,9 @@
    "id": 1575232,
    "partido": "1899 Hoffenheim vs FC Augsburg",
    "liga": "Bundesliga",
-   "mercado": "X2",
-   "texto": "FC Augsburg o empate",
-   "prob": 0.539,
+   "mercado": "O25",
+   "texto": "M\u00e1s de 2.5 goles",
+   "prob": 0.823,
    "estado": "pendiente"
   },
   {
@@ -115,9 +55,9 @@
    "id": 1550207,
    "partido": "AS Roma vs Monza",
    "liga": "Serie A",
-   "mercado": "X2",
-   "texto": "Monza o empate",
-   "prob": 0.539,
+   "mercado": "O25",
+   "texto": "M\u00e1s de 2.5 goles",
+   "prob": 0.689,
    "estado": "pendiente"
   },
   {
@@ -125,9 +65,9 @@
    "id": 1570464,
    "partido": "Celta Vigo vs Villarreal",
    "liga": "La Liga",
-   "mercado": "1X",
-   "texto": "Celta Vigo o empate",
-   "prob": 0.539,
+   "mercado": "O15",
+   "texto": "M\u00e1s de 1.5 goles",
+   "prob": 0.748,
    "estado": "pendiente"
   },
   {
@@ -135,9 +75,9 @@
    "id": 1575230,
    "partido": "Borussia Dortmund vs Bayer Leverkusen",
    "liga": "Bundesliga",
-   "mercado": "U25",
-   "texto": "Menos de 2.5 goles",
-   "prob": 0.783,
+   "mercado": "1X",
+   "texto": "Borussia Dortmund o empate",
+   "prob": 0.766,
    "estado": "pendiente"
   },
   {
@@ -145,9 +85,9 @@
    "id": 1550209,
    "partido": "Como vs Juventus",
    "liga": "Serie A",
-   "mercado": "X2",
-   "texto": "Juventus o empate",
-   "prob": 0.539,
+   "mercado": "U35",
+   "texto": "Menos de 3.5 goles",
+   "prob": 0.819,
    "estado": "pendiente"
   },
   {
@@ -155,9 +95,9 @@
    "id": 1552833,
    "partido": "Lyon vs Monaco",
    "liga": "Ligue 1",
-   "mercado": "X2",
-   "texto": "Monaco o empate",
-   "prob": 0.539,
+   "mercado": "1X",
+   "texto": "Lyon o empate",
+   "prob": 0.813,
    "estado": "pendiente"
   },
   {
@@ -165,9 +105,9 @@
    "id": 1570471,
    "partido": "Real Sociedad vs Sevilla",
    "liga": "La Liga",
-   "mercado": "X2",
-   "texto": "Sevilla o empate",
-   "prob": 0.539,
+   "mercado": "O15",
+   "texto": "M\u00e1s de 1.5 goles",
+   "prob": 0.801,
    "estado": "pendiente"
   },
   {
@@ -175,9 +115,9 @@
    "id": 1651154,
    "partido": "Independiente Medellin vs Once Caldas",
    "liga": "Liga BetPlay",
-   "mercado": "X2",
-   "texto": "Once Caldas o empate",
-   "prob": 0.539,
+   "mercado": "U35",
+   "texto": "Menos de 3.5 goles",
+   "prob": 0.762,
    "estado": "pendiente"
   }
  ],
