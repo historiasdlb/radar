@@ -9,7 +9,8 @@ KEY = os.environ.get("API_KEY", "")
 # Colombia, Premier, La Liga, Serie A, Bundesliga, Ligue 1, Champions, MLS
 LIGAS = {239: "Liga BetPlay", 39: "Premier League", 140: "La Liga", 135: "Serie A",
          78: "Bundesliga", 61: "Ligue 1", 2: "Champions League", 253: "MLS"}
-MAX_PARTIDOS = 60          # el plan gratis da 100 consultas al dia
+MAX_PARTIDOS = 55          # el plan gratis da 100 consultas al dia
+DIAS_PROXIMOS = 6          # dias siguientes que se muestran en el calendario
 PAUSA = 7                  # segundos entre consultas (limite por minuto)
 BOGOTA = timezone(timedelta(hours=-5))
 
@@ -140,6 +141,26 @@ def revisar_historial(hist):
     hist["picks"] = hist["picks"][-300:]
     return hist
 
+# ---------- calendario: partidos de los proximos dias (sin analisis, 1 consulta por dia) ----------
+def proximos(ahora):
+    dias = {}
+    for i in range(1, DIAS_PROXIMOS + 1):
+        fecha = (ahora + timedelta(days=i)).strftime("%Y-%m-%d")
+        lista = []
+        try:
+            for f in api("/fixtures", date=fecha, timezone="America/Bogota"):
+                if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] in ("NS", "TBD"):
+                    lista.append({"id": f["fixture"]["id"], "liga": LIGAS[f["league"]["id"]],
+                                  "hora": f["fixture"]["date"][11:16],
+                                  "local": f["teams"]["home"]["name"], "visita": f["teams"]["away"]["name"]})
+        except Exception as e:
+            print("Aviso proximos:", fecha, e)
+        lista.sort(key=lambda p: p["hora"])
+        dias[fecha] = lista
+    json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "dias": dias},
+              open("proximos.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
+    print("Proximos dias guardados:", {k: len(v) for k, v in dias.items()})
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -197,6 +218,8 @@ def main():
     json.dump(salida, open("hoy.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
     json.dump(hist, open("historial.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
     print(f"Listo: {len(partidos)} partidos guardados para {hoy}")
+    proximos(ahora)
 
 if __name__ == "__main__":
     main()
+         
