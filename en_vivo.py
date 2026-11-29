@@ -25,6 +25,7 @@ def main():
     if vivo.get("fecha") != hoy.get("fecha"):
         vivo = {"fecha": hoy.get("fecha"), "partidos": {}}
 
+    # partidos que ya empezaron (o estan por empezar) y todavia no terminan
     revisar = []
     for p in partidos:
         try:
@@ -40,6 +41,7 @@ def main():
         print("No hay partidos en juego ahora. No se gasto ninguna consulta.")
         return
 
+    # proteger las consultas que necesita el robot de la manana (5:30 a. m.)
     hora_utc = datetime.now(timezone.utc).hour
     minimo = 70 if hora_utc < 11 else 3
     if vivo.get("quedan") is not None and vivo.get("quedan_dia") == datetime.now(timezone.utc).strftime("%F") \
@@ -47,7 +49,8 @@ def main():
         print("Se guardan las consultas que quedan. No se actualiza ahora.")
         return
 
-    url = API + "/fixtures?" + urllib.parse.urlencode({"ids": "-".join(revisar[:20]), "timezone": "America/Bogota"})
+    # el plan gratis no permite pedir por ids: se piden todos los partidos del dia (1 consulta)
+    url = API + "/fixtures?" + urllib.parse.urlencode({"date": hoy["fecha"], "timezone": "America/Bogota"})
     req = urllib.request.Request(url, headers={"x-apisports-key": KEY})
     with urllib.request.urlopen(req, timeout=30) as r:
         quedan = r.headers.get("x-ratelimit-requests-remaining")
@@ -60,12 +63,15 @@ def main():
 
     hist = cargar("historial.json", {"picks": [], "resumen": {}})
     cambio_hist = False
-    for f in datos.get("response", []):
+    nuestros = set(revisar)
+    respuesta = [f for f in datos.get("response", []) if str(f["fixture"]["id"]) in nuestros]
+    for f in respuesta:
         fid = str(f["fixture"]["id"])
         est = f["fixture"]["status"]["short"]
         gl, gv = f["goals"]["home"], f["goals"]["away"]
         vivo["partidos"][fid] = {"estado": est, "minuto": f["fixture"]["status"].get("elapsed"),
                                  "gl": gl, "gv": gv}
+        # marcar el acierto apenas termina el partido
         for h in hist["picks"]:
             if str(h["id"]) == fid and h["estado"] == "pendiente":
                 if est in FINAL and gl is not None:
@@ -85,7 +91,7 @@ def main():
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
     json.dump(vivo, open("en_vivo.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
-    print(f"Listo: {len(datos.get('response', []))} marcadores. Consultas que quedan hoy: {quedan}")
+    print(f"Listo: {len(respuesta)} marcadores. Consultas que quedan hoy: {quedan}")
 
 if __name__ == "__main__":
     main()
