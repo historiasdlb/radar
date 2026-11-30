@@ -122,6 +122,51 @@ def emparejar(p, inicio, eventos):
     return mejor if puntos >= 0.7 else None
 
 
+def marcar_dia(dia, ruta_dia):
+    """Pone acierto (✅/❌) en los picks de HOY que ya terminaron y aun no lo tienen."""
+    cambio = False
+    for p in dia["partidos"]:
+        if p.get("pick") and p.get("acierto") is None and p.get("estado_partido") in FINAL \
+                and p.get("goles_local") is not None:
+            p["acierto"] = gana(p["pick"]["mercado"], p["goles_local"], p["goles_visita"])
+            cambio = True
+    if cambio:
+        por_id = {p["id"]: p for p in dia["partidos"]}
+        if dia.get("pick_dia"):
+            dia["pick_dia"]["acierto"] = por_id.get(dia["pick_dia"].get("id"), {}).get("acierto")
+        if dia.get("combinada"):
+            ac = [por_id.get(c.get("id"), {}).get("acierto") for c in dia["combinada"]["picks"]]
+            dia["combinada"]["acierto"] = False if False in ac else (True if all(a is True for a in ac) else None)
+        guardar(ruta_dia, dia, ascii_=False)
+
+
+def cerrar_historial(dia, hoy):
+    """Marca ganado/perdido en la pestana Aciertos los picks de HOY que ya terminaron."""
+    por_id = {p["id"]: p for p in dia["partidos"]}
+    hist = cargar("historial.json", {"picks": [], "resumen": {}})
+    cambio = False
+    for h in hist["picks"]:
+        if h["estado"] != "pendiente" or h["fecha"] != hoy:
+            continue
+        p = por_id.get(h["id"])
+        if not p:
+            continue
+        if p.get("estado_partido") in FINAL and p.get("goles_local") is not None:
+            h["marcador"] = f'{p["goles_local"]}-{p["goles_visita"]}'
+            h["estado"] = "ganado" if gana(h["mercado"], p["goles_local"], p["goles_visita"]) else "perdido"
+            cambio = True
+        elif p.get("estado_partido") in ANULADO:
+            h["estado"] = "anulado"
+            cambio = True
+    if cambio:
+        cerrados = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
+        g = sum(1 for h in cerrados if h["estado"] == "ganado")
+        hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
+                           "acierto": round(g / len(cerrados), 3) if cerrados else 0}
+        guardar("historial.json", hist)
+        print("Aciertos actualizados en historial.json")
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -147,6 +192,8 @@ def main():
         if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=4):
             revisar.setdefault(codigo, []).append((p, inicio.astimezone(timezone.utc)))
     if not revisar:
+        marcar_dia(dia, ruta_dia)
+        cerrar_historial(dia, hoy)          # por si hay picks de partidos ya terminados sin marcar
         print("No hay partidos en juego ahora.")
         return
 
@@ -176,6 +223,8 @@ def main():
         print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
 
     if not cambios:
+        marcar_dia(dia, ruta_dia)
+        cerrar_historial(dia, hoy)
         print("ESPN no devolvio marcadores para nuestros partidos.")
         return
 
@@ -188,23 +237,7 @@ def main():
         dia["combinada"]["acierto"] = False if False in ac else (True if all(a is True for a in ac) else None)
     guardar(ruta_dia, dia, ascii_=False)
 
-    # historial (pestana Aciertos)
-    hist = cargar("historial.json", {"picks": [], "resumen": {}})
-    cambio_hist = False
-    for h in hist["picks"]:
-        if h["estado"] != "pendiente" or h["fecha"] != hoy:
-            continue
-        p = por_id.get(h["id"])
-        if p and p.get("estado_partido") in FINAL and p.get("goles_local") is not None:
-            h["marcador"] = f'{p["goles_local"]}-{p["goles_visita"]}'
-            h["estado"] = "ganado" if gana(h["mercado"], p["goles_local"], p["goles_visita"]) else "perdido"
-            cambio_hist = True
-    if cambio_hist:
-        cerrados = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
-        g = sum(1 for h in cerrados if h["estado"] == "ganado")
-        hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
-                           "acierto": round(g / len(cerrados), 3) if cerrados else 0}
-        guardar("historial.json", hist)
+    cerrar_historial(dia, hoy)
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
     guardar("en_vivo.json", vivo, indent=1)
