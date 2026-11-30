@@ -53,6 +53,53 @@ SIN_EMPEZAR = ("NS", "TBD")
 
 consultas = 0
 
+# ---------- football-data.org (gratis, sin tope diario) ----------
+# API-Football gratis solo deja pedir hoy y manana. Los dias 3 a 6 de la barra se llenan
+# con football-data.org (12 ligas grandes). Esos partidos salen SIN pronostico; al dia
+# siguiente, cuando entran a "manana", API-Football los reemplaza con el analisis completo.
+FD_API = "https://api.football-data.org/v4"
+FD_TOKEN = os.environ.get("FD_TOKEN", "")
+FD_ID_BASE = 90000000     # para que sus ids no choquen con los de API-Football
+FD_LIGAS = {              # codigo football-data.org -> id de liga en API-Football
+    "PL": 39, "PD": 140, "SA": 135, "BL1": 78, "FL1": 61, "DED": 88, "PPL": 94,
+    "CL": 2, "BSA": 71, "ELC": 40, "EC": 4, "WC": 1,
+}
+
+
+def fd_partidos(fechas):
+    """Una sola consulta trae los partidos programados de todas las fechas pedidas."""
+    if not FD_TOKEN or not fechas:
+        return {}
+    d0 = datetime.strptime(min(fechas), "%Y-%m-%d") - timedelta(days=1)   # la hora llega en UTC:
+    d1 = datetime.strptime(max(fechas), "%Y-%m-%d") + timedelta(days=1)   # se pide un dia de margen
+    url = FD_API + "/matches?" + urllib.parse.urlencode(
+        {"dateFrom": d0.strftime("%Y-%m-%d"), "dateTo": d1.strftime("%Y-%m-%d")})
+    req = urllib.request.Request(url, headers={"X-Auth-Token": FD_TOKEN})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        datos = json.loads(r.read().decode("utf-8"))
+    por_dia = {f: [] for f in fechas}
+    for m in datos.get("matches", []):
+        if m.get("status") not in ("SCHEDULED", "TIMED"):
+            continue
+        utc = datetime.strptime(m["utcDate"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        local = utc.astimezone(BOGOTA)
+        fecha = local.strftime("%Y-%m-%d")
+        if fecha not in por_dia:
+            continue
+        comp = m.get("competition") or {}
+        liga_id = FD_LIGAS.get(comp.get("code"), FD_ID_BASE + (comp.get("id") or 0))
+        area = (m.get("area") or {}).get("name", "")
+        home, away = m["homeTeam"], m["awayTeam"]
+        por_dia[fecha].append({
+            "id": FD_ID_BASE + m["id"], "liga": LIGAS.get(liga_id, comp.get("name", "")), "pais": area,
+            "liga_id": liga_id, "temporada": None, "principal": liga_id in LIGAS,
+            "hora": local.strftime("%H:%M"),
+            "local": home.get("shortName") or home.get("name") or "",
+            "visita": away.get("shortName") or away.get("name") or "",
+            "id_local": None, "id_visita": None, "estado_partido": "NS",
+            "goles_local": None, "goles_visita": None, "fuente": "fd"})
+    return por_dia
+
 
 class ErrorAPI(Exception):
     pass
@@ -328,7 +375,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
     previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
     partidos = []
     for p in registros:
-        if p["principal"]:
+        if p["principal"] and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
             if congelado and viejo and viejo.get("pick"):
                 for k in CAMPOS_ANALISIS:
@@ -461,8 +508,21 @@ def main():
                 continue
             except ErrorAPI as e:
                 print("No se pudo pedir", fecha, e)
-        if ant:
+        if ant and not (i >= PLAN_DIAS and FD_TOKEN):
             registros[fecha] = [sin_analisis(p) for p in ant["partidos"]]
+
+    # 3b. dias que API-Football gratis no deja pedir (3 a 6): football-data.org, 1 sola consulta.
+    #     Se refrescan cada dia porque las ligas cambian horarios por la TV.
+    lejanos = [f for i, f in enumerate(fechas) if i >= PLAN_DIAS]
+    try:
+        for fecha, lista in fd_partidos(lejanos).items():
+            registros[fecha] = lista
+            print(f"football-data.org {fecha}: {len(lista)} partidos")
+    except Exception as e:
+        print("Aviso football-data.org:", e)
+        for i, fecha in enumerate(fechas):        # si falla, se dejan los datos que ya habia
+            if i >= PLAN_DIAS and fecha not in registros and anteriores.get(fecha):
+                registros[fecha] = [sin_analisis(p) for p in anteriores[fecha]["partidos"]]
 
     # 4. tablas: solo ligas que jugaron ayer, que faltan o que estan viejas (prioridad: hoy primero)
     jugaron = {f'{f["league"]["id"]}-{f["league"]["season"]}' for f in crudos_ayer
@@ -471,7 +531,7 @@ def main():
     for fecha in fechas:
         for p in registros.get(fecha, []):
             clave = f'{p["liga_id"]}-{p["temporada"]}'
-            if p["principal"] and clave not in pendientes:
+            if p["principal"] and p.get("fuente") != "fd" and clave not in pendientes:
                 if clave not in tablas or clave in jugaron or tabla_vieja(tablas[clave], hoy):
                     pendientes.append(clave)
     for clave in pendientes:
