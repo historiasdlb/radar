@@ -131,6 +131,46 @@
    "prob": 0.762,
    "estado": "ganado",
    "marcador": "1-0"
+  },
+  {
+   "fecha": "2026-11-30",
+   "id": 1550212,
+   "partido": "Lecce vs Atalanta",
+   "liga": "Serie A",
+   "mercado": "O15",
+   "texto": "M\u00e1s de 1.5 goles",
+   "prob": 0.812,
+   "estado": "pendiente"
+  },
+  {
+   "fecha": "2026-11-30",
+   "id": 1550208,
+   "partido": "Cagliari vs AC Milan",
+   "liga": "Serie A",
+   "mercado": "U35",
+   "texto": "Menos de 3.5 goles",
+   "prob": 0.827,
+   "estado": "pendiente"
+  },
+  {
+   "fecha": "2026-11-30",
+   "id": 1570467,
+   "partido": "Espanyol vs Getafe",
+   "liga": "La Liga",
+   "mercado": "1X",
+   "texto": "Espanyol o empate",
+   "prob": 0.837,
+   "estado": "pendiente"
+  },
+  {
+   "fecha": "2026-11-30",
+   "id": 1639841,
+   "partido": "Mushuc Runa SC vs Tecnico Universitario",
+   "liga": "Liga Pro Ecuador",
+   "mercado": "U35",
+   "texto": "Menos de 3.5 goles",
+   "prob": 0.803,
+   "estado": "pendiente"
   }
  ],
  "resumen": {

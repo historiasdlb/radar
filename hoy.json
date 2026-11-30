@@ -1,690 +1,258 @@
 {
- "fecha": "2026-11-29",
- "actualizado": "2026-11-29 09:11",
+ "fecha": "2026-11-30",
+ "actualizado": "2026-11-30 07:01",
  "pick_dia": {
-  "mercado": "O25",
-  "texto": "M\u00e1s de 2.5 goles",
-  "prob": 0.823,
-  "cuota": 1.22,
-  "partido": "1899 Hoffenheim vs FC Augsburg",
-  "hora": "11:30",
-  "liga": "Bundesliga"
+  "mercado": "1X",
+  "texto": "Espanyol o empate",
+  "prob": 0.837,
+  "cuota": 1.19,
+  "partido": "Espanyol vs Getafe",
+  "hora": "15:00",
+  "liga": "La Liga"
  },
  "combinada": {
   "picks": [
    {
-    "mercado": "O25",
-    "texto": "M\u00e1s de 2.5 goles",
-    "prob": 0.823,
-    "cuota": 1.22,
-    "partido": "1899 Hoffenheim vs FC Augsburg"
+    "mercado": "1X",
+    "texto": "Espanyol o empate",
+    "prob": 0.837,
+    "cuota": 1.19,
+    "partido": "Espanyol vs Getafe"
    },
    {
     "mercado": "U35",
     "texto": "Menos de 3.5 goles",
-    "prob": 0.819,
-    "cuota": 1.22,
-    "partido": "Como vs Juventus"
+    "prob": 0.827,
+    "cuota": 1.21,
+    "partido": "Cagliari vs AC Milan"
    },
    {
-    "mercado": "1X",
-    "texto": "Lyon o empate",
-    "prob": 0.813,
+    "mercado": "O15",
+    "texto": "M\u00e1s de 1.5 goles",
+    "prob": 0.812,
     "cuota": 1.23,
-    "partido": "Lyon vs Monaco"
+    "partido": "Lecce vs Atalanta"
    }
   ],
-  "prob": 0.548,
-  "cuota": 1.82
+  "prob": 0.562,
+  "cuota": 1.78
  },
  "partidos": [
   {
-   "id": 1575233,
-   "liga": "Bundesliga",
-   "hora": "09:30",
-   "local": "SC Freiburg",
-   "visita": "RB Leipzig",
-   "p1": 60,
-   "px": 19,
-   "p2": 21,
-   "xg_local": 2.37,
-   "xg_visita": 1.35,
+   "id": 1550212,
+   "liga": "Serie A",
+   "hora": "12:30",
+   "local": "Lecce",
+   "visita": "Atalanta",
+   "p1": 32,
+   "px": 24,
+   "p2": 44,
+   "xg_local": 1.41,
+   "xg_visita": 1.67,
    "mercados": {
-    "1": 0.6,
-    "X": 0.191,
-    "2": 0.208,
-    "O15": 0.885,
-    "O25": 0.717,
-    "BTTS_SI": 0.671,
-    "1X": 0.791,
-    "X2": 0.399,
-    "U25": 0.283,
-    "U35": 0.491,
-    "BTTS_NO": 0.329
+    "1": 0.325,
+    "X": 0.237,
+    "2": 0.438,
+    "O15": 0.812,
+    "O25": 0.594,
+    "BTTS_SI": 0.614,
+    "1X": 0.562,
+    "X2": 0.675,
+    "U25": 0.406,
+    "U35": 0.629,
+    "BTTS_NO": 0.386
    },
    "marcadores": [
-    [
-     "2-1",
-     0.092
-    ],
     [
      "1-1",
-     0.078
+     0.108
     ],
-    [
-     "3-1",
-     0.073
-    ],
-    [
-     "2-0",
-     0.068
-    ],
-    [
-     "2-2",
-     0.062
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "SC Freiburg o empate",
-    "prob": 0.791,
-    "cuota": 1.26
-   },
-   "consejo": "Combo Double chance : draw or RB Leipzig and +1.5 goals"
-  },
-  {
-   "id": 1570465,
-   "liga": "La Liga",
-   "hora": "10:15",
-   "local": "Deportivo La Coruna",
-   "visita": "Barcelona",
-   "p1": 20,
-   "px": 20,
-   "p2": 60,
-   "xg_local": 1.21,
-   "xg_visita": 2.23,
-   "mercados": {
-    "1": 0.198,
-    "X": 0.198,
-    "2": 0.604,
-    "O15": 0.857,
-    "O25": 0.667,
-    "BTTS_SI": 0.626,
-    "1X": 0.396,
-    "X2": 0.802,
-    "U25": 0.333,
-    "U35": 0.55,
-    "BTTS_NO": 0.374
-   },
-   "marcadores": [
     [
      "1-2",
-     0.096
-    ],
-    [
-     "1-1",
-     0.087
-    ],
-    [
-     "0-2",
-     0.08
-    ],
-    [
-     "1-3",
-     0.072
+     0.09
     ],
     [
      "0-1",
-     0.072
-    ]
-   ],
-   "pick": {
-    "mercado": "X2",
-    "texto": "Barcelona o empate",
-    "prob": 0.802,
-    "cuota": 1.25
-   },
-   "consejo": "Winner : Barcelona"
-  },
-  {
-   "id": 1552836,
-   "liga": "Ligue 1",
-   "hora": "11:15",
-   "local": "Toulouse",
-   "visita": "Rennes",
-   "p1": 52,
-   "px": 22,
-   "p2": 26,
-   "xg_local": 1.97,
-   "xg_visita": 1.35,
-   "mercados": {
-    "1": 0.519,
-    "X": 0.219,
-    "2": 0.262,
-    "O15": 0.844,
-    "O25": 0.644,
-    "BTTS_SI": 0.637,
-    "1X": 0.738,
-    "X2": 0.481,
-    "U25": 0.356,
-    "U35": 0.576,
-    "BTTS_NO": 0.363
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.096
+     0.077
     ],
     [
      "2-1",
-     0.095
+     0.076
     ],
     [
      "1-0",
-     0.071
-    ],
-    [
-     "2-0",
-     0.07
-    ],
-    [
-     "1-2",
      0.065
     ]
    ],
    "pick": {
-    "mercado": "1X",
-    "texto": "Toulouse o empate",
-    "prob": 0.738,
-    "cuota": 1.36
-   },
-   "consejo": "Double chance : Toulouse or draw"
-  },
-  {
-   "id": 1557477,
-   "liga": "Premier League",
-   "hora": "11:30",
-   "local": "Arsenal",
-   "visita": "Manchester City",
-   "p1": 46,
-   "px": 25,
-   "p2": 29,
-   "xg_local": 1.57,
-   "xg_visita": 1.19,
-   "mercados": {
-    "1": 0.461,
-    "X": 0.25,
-    "2": 0.289,
-    "O15": 0.762,
-    "O25": 0.521,
-    "BTTS_SI": 0.551,
-    "1X": 0.711,
-    "X2": 0.539,
-    "U25": 0.479,
-    "U35": 0.701,
-    "BTTS_NO": 0.449
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.118
-    ],
-    [
-     "1-0",
-     0.099
-    ],
-    [
-     "2-1",
-     0.093
-    ],
-    [
-     "2-0",
-     0.078
-    ],
-    [
-     "0-1",
-     0.075
-    ]
-   ],
-   "pick": {
     "mercado": "O15",
     "texto": "M\u00e1s de 1.5 goles",
-    "prob": 0.762,
-    "cuota": 1.31
+    "prob": 0.812,
+    "cuota": 1.23
    },
-   "consejo": "Double chance : Arsenal or draw"
+   "consejo": "Winner : Atalanta"
   },
   {
-   "id": 1575232,
-   "liga": "Bundesliga",
-   "hora": "11:30",
-   "local": "1899 Hoffenheim",
-   "visita": "FC Augsburg",
-   "p1": 50,
-   "px": 19,
-   "p2": 31,
-   "xg_local": 2.49,
-   "xg_visita": 1.99,
-   "mercados": {
-    "1": 0.495,
-    "X": 0.19,
-    "2": 0.314,
-    "O15": 0.937,
-    "O25": 0.823,
-    "BTTS_SI": 0.791,
-    "1X": 0.685,
-    "X2": 0.504,
-    "U25": 0.177,
-    "U35": 0.347,
-    "BTTS_NO": 0.209
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.07
-    ],
-    [
-     "2-2",
-     0.07
-    ],
-    [
-     "3-1",
-     0.058
-    ],
-    [
-     "3-2",
-     0.058
-    ],
-    [
-     "1-1",
-     0.056
-    ]
-   ],
-   "pick": {
-    "mercado": "O25",
-    "texto": "M\u00e1s de 2.5 goles",
-    "prob": 0.823,
-    "cuota": 1.22
-   },
-   "consejo": "Combo Double chance : 1899 Hoffenheim or draw and +1.5 goals"
-  },
-  {
-   "id": 1550207,
-   "liga": "Serie A",
-   "hora": "12:00",
-   "local": "AS Roma",
-   "visita": "Monza",
-   "p1": 68,
-   "px": 17,
-   "p2": 14,
-   "xg_local": 2.49,
-   "xg_visita": 1.07,
-   "mercados": {
-    "1": 0.682,
-    "X": 0.172,
-    "2": 0.144,
-    "O15": 0.869,
-    "O25": 0.689,
-    "BTTS_SI": 0.602,
-    "1X": 0.855,
-    "X2": 0.317,
-    "U25": 0.311,
-    "U35": 0.525,
-    "BTTS_NO": 0.398
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.094
-    ],
-    [
-     "2-0",
-     0.088
-    ],
-    [
-     "3-1",
-     0.078
-    ],
-    [
-     "1-1",
-     0.076
-    ],
-    [
-     "3-0",
-     0.073
-    ]
-   ],
-   "pick": {
-    "mercado": "O25",
-    "texto": "M\u00e1s de 2.5 goles",
-    "prob": 0.689,
-    "cuota": 1.45
-   },
-   "consejo": "Combo Winner : AS Roma and +1.5 goals"
-  },
-  {
-   "id": 1570464,
-   "liga": "La Liga",
-   "hora": "12:30",
-   "local": "Celta Vigo",
-   "visita": "Villarreal",
-   "p1": 42,
-   "px": 26,
-   "p2": 32,
-   "xg_local": 1.45,
-   "xg_visita": 1.23,
-   "mercados": {
-    "1": 0.422,
-    "X": 0.257,
-    "2": 0.321,
-    "O15": 0.748,
-    "O25": 0.501,
-    "BTTS_SI": 0.542,
-    "1X": 0.679,
-    "X2": 0.578,
-    "U25": 0.499,
-    "U35": 0.719,
-    "BTTS_NO": 0.458
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.122
-    ],
-    [
-     "1-0",
-     0.099
-    ],
-    [
-     "2-1",
-     0.089
-    ],
-    [
-     "0-1",
-     0.084
-    ],
-    [
-     "1-2",
-     0.075
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "M\u00e1s de 1.5 goles",
-    "prob": 0.748,
-    "cuota": 1.34
-   },
-   "consejo": "Double chance : draw or Villarreal"
-  },
-  {
-   "id": 1575230,
-   "liga": "Bundesliga",
-   "hora": "13:30",
-   "local": "Borussia Dortmund",
-   "visita": "Bayer Leverkusen",
-   "p1": 55,
-   "px": 21,
-   "p2": 23,
-   "xg_local": 2.05,
-   "xg_visita": 1.27,
-   "mercados": {
-    "1": 0.554,
-    "X": 0.212,
-    "2": 0.233,
-    "O15": 0.844,
-    "O25": 0.644,
-    "BTTS_SI": 0.626,
-    "1X": 0.766,
-    "X2": 0.446,
-    "U25": 0.356,
-    "U35": 0.576,
-    "BTTS_NO": 0.374
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.096
-    ],
-    [
-     "1-1",
-     0.094
-    ],
-    [
-     "2-0",
-     0.076
-    ],
-    [
-     "1-0",
-     0.074
-    ],
-    [
-     "3-1",
-     0.066
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Borussia Dortmund o empate",
-    "prob": 0.766,
-    "cuota": 1.31
-   },
-   "consejo": "Double chance : Borussia Dortmund or draw"
-  },
-  {
-   "id": 1550209,
+   "id": 1550208,
    "liga": "Serie A",
    "hora": "14:45",
-   "local": "Como",
-   "visita": "Juventus",
-   "p1": 50,
-   "px": 28,
-   "p2": 23,
-   "xg_local": 1.37,
-   "xg_visita": 0.83,
+   "local": "Cagliari",
+   "visita": "AC Milan",
+   "p1": 28,
+   "px": 29,
+   "p2": 43,
+   "xg_local": 0.93,
+   "xg_visita": 1.23,
    "mercados": {
-    "1": 0.495,
-    "X": 0.277,
-    "2": 0.227,
-    "O15": 0.645,
-    "O25": 0.377,
-    "BTTS_SI": 0.421,
-    "1X": 0.773,
-    "X2": 0.505,
-    "U25": 0.623,
-    "U35": 0.819,
-    "BTTS_NO": 0.579
+    "1": 0.279,
+    "X": 0.29,
+    "2": 0.431,
+    "O15": 0.636,
+    "O25": 0.367,
+    "BTTS_SI": 0.428,
+    "1X": 0.569,
+    "X2": 0.721,
+    "U25": 0.633,
+    "U35": 0.827,
+    "BTTS_NO": 0.572
    },
    "marcadores": [
     [
-     "1-0",
-     0.152
+     "0-1",
+     0.142
     ],
     [
      "1-1",
-     0.126
+     0.132
     ],
     [
      "0-0",
-     0.111
+     0.115
     ],
     [
-     "2-0",
-     0.104
+     "1-0",
+     0.107
     ],
     [
-     "0-1",
-     0.092
+     "0-2",
+     0.087
     ]
    ],
    "pick": {
     "mercado": "U35",
     "texto": "Menos de 3.5 goles",
-    "prob": 0.819,
-    "cuota": 1.22
+    "prob": 0.827,
+    "cuota": 1.21
    },
-   "consejo": "Double chance : Como or draw"
+   "consejo": "Double chance : draw or AC Milan"
   },
   {
-   "id": 1552833,
-   "liga": "Ligue 1",
-   "hora": "14:45",
-   "local": "Lyon",
-   "visita": "Monaco",
-   "p1": 58,
-   "px": 24,
-   "p2": 19,
-   "xg_local": 1.73,
-   "xg_visita": 0.87,
+   "id": 1570467,
+   "liga": "La Liga",
+   "hora": "15:00",
+   "local": "Espanyol",
+   "visita": "Getafe",
+   "p1": 59,
+   "px": 25,
+   "p2": 16,
+   "xg_local": 1.61,
+   "xg_visita": 0.71,
    "mercados": {
-    "1": 0.577,
-    "X": 0.236,
-    "2": 0.187,
-    "O15": 0.733,
-    "O25": 0.481,
-    "BTTS_SI": 0.478,
-    "1X": 0.813,
-    "X2": 0.423,
-    "U25": 0.519,
-    "U35": 0.736,
-    "BTTS_NO": 0.522
+    "1": 0.59,
+    "X": 0.247,
+    "2": 0.163,
+    "O15": 0.674,
+    "O25": 0.409,
+    "BTTS_SI": 0.407,
+    "1X": 0.837,
+    "X2": 0.41,
+    "U25": 0.591,
+    "U35": 0.795,
+    "BTTS_NO": 0.593
    },
    "marcadores": [
     [
      "1-0",
-     0.128
+     0.158
+    ],
+    [
+     "2-0",
+     0.127
     ],
     [
      "1-1",
      0.112
     ],
     [
-     "2-0",
-     0.111
-    ],
-    [
-     "2-1",
-     0.097
-    ],
-    [
      "0-0",
-     0.074
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Lyon o empate",
-    "prob": 0.813,
-    "cuota": 1.23
-   },
-   "consejo": "Double chance : Lyon or draw"
-  },
-  {
-   "id": 1570471,
-   "liga": "La Liga",
-   "hora": "15:00",
-   "local": "Real Sociedad",
-   "visita": "Sevilla",
-   "p1": 43,
-   "px": 24,
-   "p2": 33,
-   "xg_local": 1.61,
-   "xg_visita": 1.39,
-   "mercados": {
-    "1": 0.428,
-    "X": 0.241,
-    "2": 0.331,
-    "O15": 0.801,
-    "O25": 0.577,
-    "BTTS_SI": 0.601,
-    "1X": 0.669,
-    "X2": 0.572,
-    "U25": 0.423,
-    "U35": 0.647,
-    "BTTS_NO": 0.399
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.111
+     0.098
     ],
     [
      "2-1",
      0.09
-    ],
-    [
-     "1-0",
-     0.08
-    ],
-    [
-     "1-2",
-     0.077
-    ],
-    [
-     "0-1",
-     0.069
     ]
    ],
    "pick": {
-    "mercado": "O15",
-    "texto": "M\u00e1s de 1.5 goles",
-    "prob": 0.801,
-    "cuota": 1.25
+    "mercado": "1X",
+    "texto": "Espanyol o empate",
+    "prob": 0.837,
+    "cuota": 1.19
    },
-   "consejo": "Double chance : Real Sociedad or draw"
+   "consejo": "Combo Double chance : Espanyol or draw and -3.5 goals"
   },
   {
-   "id": 1651154,
-   "liga": "Liga BetPlay",
-   "hora": "18:30",
-   "local": "Independiente Medellin",
-   "visita": "Once Caldas",
-   "p1": 41,
-   "px": 27,
-   "p2": 32,
+   "id": 1639841,
+   "liga": "Liga Pro Ecuador",
+   "hora": "15:30",
+   "local": "Mushuc Runa SC",
+   "visita": "Tecnico Universitario",
+   "p1": 45,
+   "px": 28,
+   "p2": 27,
    "xg_local": 1.33,
-   "xg_visita": 1.15,
+   "xg_visita": 0.95,
    "mercados": {
-    "1": 0.408,
-    "X": 0.27,
-    "2": 0.322,
-    "O15": 0.709,
-    "O25": 0.451,
-    "BTTS_SI": 0.503,
-    "1X": 0.678,
-    "X2": 0.592,
-    "U25": 0.549,
-    "U35": 0.762,
-    "BTTS_NO": 0.497
+    "1": 0.454,
+    "X": 0.279,
+    "2": 0.267,
+    "O15": 0.664,
+    "O25": 0.399,
+    "BTTS_SI": 0.451,
+    "1X": 0.733,
+    "X2": 0.546,
+    "U25": 0.601,
+    "U35": 0.803,
+    "BTTS_NO": 0.549
    },
    "marcadores": [
     [
-     "1-1",
-     0.128
-    ],
-    [
      "1-0",
-     0.111
+     0.136
     ],
     [
-     "0-1",
-     0.096
-    ],
-    [
-     "2-1",
-     0.085
+     "1-1",
+     0.129
     ],
     [
      "0-0",
-     0.084
+     0.102
+    ],
+    [
+     "0-1",
+     0.097
+    ],
+    [
+     "2-0",
+     0.09
     ]
    ],
    "pick": {
     "mercado": "U35",
     "texto": "Menos de 3.5 goles",
-    "prob": 0.762,
-    "cuota": 1.31
+    "prob": 0.803,
+    "cuota": 1.25
    },
-   "consejo": "Double chance : Independiente Medellin or draw"
+   "consejo": "Double chance : Mushuc Runa SC or draw"
   }
  ]
 }
