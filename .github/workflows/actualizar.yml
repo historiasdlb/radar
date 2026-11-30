@@ -1,34 +1,39 @@
 name: Actualizar partidos
 
 on:
+  workflow_dispatch:
   schedule:
-    - cron: "30 10 * * *"   # todos los dias 5:30 a. m. hora Colombia
-  workflow_dispatch:        # boton para correrlo a mano
+    - cron: "5 5 * * *"   # 0:05 hora Colombia (respaldo; el disparador principal es cron-job.org)
 
 permissions:
   contents: write
 
 concurrency:
-  group: radar-diario
+  group: actualizar-partidos
   cancel-in-progress: false
 
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Pedir partidos y calcular picks
+          python-version: "3.11"
+
+      - name: Ejecutar actualizar.py
         env:
           API_KEY: ${{ secrets.API_KEY }}
         run: python actualizar.py
-      - name: Guardar resultados
+
+      - name: Guardar cambios en el repositorio
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add hoy.json historial.json proximos.json
-          git commit -m "Partidos del $(date -u +%F)" || exit 0
+          git add -A
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Actualizar datos $(date -u +%F)"
           git pull --rebase
           git push
