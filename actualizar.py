@@ -475,4 +475,79 @@ def main():
                 if clave not in tablas or clave in jugaron or tabla_vieja(tablas[clave], hoy):
                     pendientes.append(clave)
     for clave in pendientes:
-        
+        liga, temporada = clave.split("-")
+        try:
+            actualizar_tabla(tablas, int(liga), int(temporada), hoy)
+        except SinCuota as e:
+            print("Sin cuota para tablas:", e)
+            break
+        except Exception as e:
+            print("Aviso tabla", clave, e)
+
+    # 5. armar y guardar los 6 dias de la barra
+    for i, fecha in enumerate(fechas):
+        if fecha not in registros:
+            continue
+        dia = armar_dia(fecha, registros[fecha], anteriores[fecha], tablas, preds, presu, i == 0, ahora)
+        guardar(ruta_dia(fecha), dia)
+        n = sum(1 for p in dia["partidos"] if p.get("pick"))
+        print(f"{fecha}: {len(dia['partidos'])} partidos, {n} con pronostico")
+
+    # 6. picks de hoy al historial (congelados: solo se agregan una vez)
+    dia_hoy = cargar(ruta_dia(hoy), None)
+    if dia_hoy:
+        ya = {(h["fecha"], h["id"]) for h in hist["picks"]}
+        for p in dia_hoy["partidos"]:
+            if p.get("pick") and (hoy, p["id"]) not in ya:
+                hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": f'{p["local"]} vs {p["visita"]}',
+                                      "liga": p["liga"], "mercado": p["pick"]["mercado"],
+                                      "texto": p["pick"]["texto"], "prob": p["pick"]["prob"],
+                                      "estado": "pendiente"})
+    hist = resumir_historial(hist)
+    guardar("historial.json", hist, ascii_=True)
+
+    # 7. limpiar dias viejos e indice
+    corte = (ahora - timedelta(days=DIAS_GUARDAR)).strftime("%Y-%m-%d")
+    pasados = []
+    for ruta in glob.glob("dias/*.json"):
+        f = os.path.basename(ruta)[:-5]
+        if f < corte:
+            os.remove(ruta)
+        elif f < hoy:
+            pasados.append(f)
+    guardar("indice.json", {"hoy": hoy, "actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
+                            "barra": fechas,
+                            "con_datos": [f for f in fechas if os.path.exists(ruta_dia(f))],
+                            "calendario": sorted(pasados, reverse=True)})
+
+    # 8. ligas.json para la pestana Ligas (temporada mas reciente de cada liga principal)
+    ultimas = {}
+    for t in tablas.values():
+        if t.get("grupos") and (t["liga"] not in ultimas or t["temporada"] > ultimas[t["liga"]]["temporada"]):
+            ultimas[t["liga"]] = t
+    guardar("ligas.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
+                           "ligas": [{k: t[k] for k in ("liga", "nombre", "pais", "temporada", "actualizado", "grupos")}
+                                     for t in sorted(ultimas.values(), key=lambda t: list(LIGAS).index(t["liga"]) if t["liga"] in LIGAS else 999)]})
+
+    # 9. compatibilidad con la version vieja de la app
+    if dia_hoy:
+        compat = {"fecha": hoy, "actualizado": dia_hoy["actualizado"], "pick_dia": dia_hoy["pick_dia"],
+                  "combinada": dia_hoy["combinada"], "partidos": [p for p in dia_hoy["partidos"] if p.get("pick")]}
+        guardar("hoy.json", compat, ascii_=True)
+    prox = {}
+    for fecha in fechas[1:]:
+        d = cargar(ruta_dia(fecha), None)
+        if d:
+            prox[fecha] = [{k: p[k] for k in ("id", "liga", "hora", "local", "visita")}
+                           for p in d["partidos"] if p["principal"]]
+    guardar("proximos.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "dias": prox}, ascii_=True)
+
+    # 10. memoria interna (se borran predicciones de partidos que ya no estan en la barra)
+    vivos = {str(p["id"]) for fecha in fechas for p in (cargar(ruta_dia(fecha), {}) or {}).get("partidos", [])}
+    guardar("predicciones.json", {k: v for k, v in preds.items() if k in vivos})
+    guardar("tablas.json", tablas)
+    print(f"Listo. Consultas usadas en esta corrida: {consultas}")
+
+
+if __name__ == "__main__":
+    main()
