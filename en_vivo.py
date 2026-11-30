@@ -1,97 +1,215 @@
-# Radar de Partidos - marcadores en vivo
-# Corre cada 10 minutos. Solo gasta 1 consulta cuando hay partidos de hoy.json en juego.
-# Guarda los marcadores en en_vivo.json y marca los aciertos apenas termina cada partido.
-import json, os, urllib.request, urllib.parse
+# Radar de Partidos - marcadores en vivo (ESPN)
+# Corre cada 10 minutos. Usa la API publica de ESPN: gratis, sin key y sin gastar
+# ninguna de las 100 consultas diarias de API-Football.
+#
+# Que hace:
+#   1. Mira en dias/HOY.json que partidos de las ligas principales estan en juego.
+#   2. Pide a ESPN el marcador de esas ligas (1 consulta por liga, solo las que juegan).
+#   3. Empareja cada partido de ESPN con el nuestro por nombres de equipos y hora.
+#   4. Escribe el marcador en dias/HOY.json (la app lo muestra sin cambios),
+#      en en_vivo.json y marca los aciertos apenas termina cada partido.
+#
+# OJO: la API de ESPN no es oficial. Si un dia cambia, este script deja de encontrar
+# partidos pero no dana nada: el robot de la manana igual cierra el dia con API-Football.
+import json, os, re, unicodedata, urllib.request
+from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
 from actualizar import gana
 
-API = "https://v3.football.api-sports.io"
-KEY = os.environ.get("API_KEY", "")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 BOGOTA = timezone(timedelta(hours=-5))
 FINAL = ("FT", "AET", "PEN")
 ANULADO = ("PST", "CANC", "ABD", "AWD", "WO")
 
+# id de liga en API-Football -> codigo de ESPN
+ESPN_LIGAS = {
+    239: "col.1", 241: "col.copa", 13: "conmebol.libertadores", 11: "conmebol.sudamericana",
+    262: "mex.1", 71: "bra.1", 128: "arg.1", 265: "chi.1", 281: "per.1", 242: "ecu.1",
+    268: "uru.1", 250: "par.1", 299: "ven.1", 344: "bol.1", 253: "usa.1",
+    39: "eng.1", 40: "eng.2", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1",
+    2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf", 94: "por.1", 88: "ned.1",
+}
+RUIDO = {"fc", "cf", "cd", "sc", "ac", "afc", "club", "de", "deportivo", "atletico", "the",
+         "ca", "cs", "sd", "ud", "rc", "fk", "sk", "ss", "us", "as", "if", "bk", "real", "sporting"}
+
+
 def cargar(nombre, defecto):
     try:
-        return json.load(open(nombre, encoding="utf-8"))
+        with open(nombre, encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
         return defecto
 
-def main():
-    ahora = datetime.now(BOGOTA)
-    hoy = cargar("hoy.json", {})
-    partidos = hoy.get("partidos", [])
-    vivo = cargar("en_vivo.json", {})
-    if vivo.get("fecha") != hoy.get("fecha"):
-        vivo = {"fecha": hoy.get("fecha"), "partidos": {}}
 
-    # partidos que ya empezaron (o estan por empezar) y todavia no terminan
-    revisar = []
-    for p in partidos:
+def guardar(nombre, datos, ascii_=True, indent=None):
+    tmp = nombre + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=ascii_, indent=indent, separators=None if indent else (",", ":"))
+    os.replace(tmp, nombre)
+
+
+def limpiar(nombre):
+    s = unicodedata.normalize("NFKD", nombre or "").encode("ascii", "ignore").decode().lower()
+    palabras = [w for w in re.split(r"[^a-z0-9]+", s) if w]
+    utiles = [w for w in palabras if w not in RUIDO]
+    return " ".join(utiles or palabras)
+
+
+def parecido(a, b):
+    a, b = limpiar(a), limpiar(b)
+    if not a or not b:
+        return 0.0
+    if a == b or a in b or b in a:
+        return 1.0
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def estado_espn(ev):
+    st = (ev.get("status") or {}).get("type") or {}
+    nombre, fase = st.get("name", ""), st.get("state", "")
+    reloj = (ev.get("status") or {}).get("displayClock", "") or ""
+    minuto = None
+    m = re.match(r"(\d+)", reloj)
+    if m:
+        minuto = int(m.group(1))
+    if "POSTPONED" in nombre: return "PST", None
+    if "CANCELED" in nombre or "CANCELLED" in nombre: return "CANC", None
+    if "ABANDONED" in nombre: return "ABD", None
+    if fase == "post":
+        if "PEN" in nombre: return "PEN", 120
+        if "AET" in nombre: return "AET", 120
+        return "FT", 90
+    if fase == "in":
+        if "HALFTIME" in nombre: return "HT", 45
+        return "LIVE", minuto
+    return "NS", None
+
+
+def pedir_liga(codigo, fechas):
+    eventos = []
+    for f in fechas:
+        req = urllib.request.Request(ESPN.format(codigo, f), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            eventos += json.loads(r.read().decode("utf-8")).get("events", [])
+    salida = []
+    for ev in eventos:
         try:
-            inicio = datetime.strptime(hoy["fecha"] + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+            comp = ev["competitions"][0]
+            equipos = {c["homeAway"]: c for c in comp["competitors"]}
+            casa, fuera = equipos["home"], equipos["away"]
+            inicio = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+            est, minuto = estado_espn(ev)
+            gl = int(casa["score"]) if est != "NS" and str(casa.get("score", "")).isdigit() else None
+            gv = int(fuera["score"]) if est != "NS" and str(fuera.get("score", "")).isdigit() else None
+            nombres = lambda c: [c["team"].get(k, "") for k in ("displayName", "shortDisplayName", "name") if c["team"].get(k)]
+            salida.append({"inicio": inicio, "local": nombres(casa), "visita": nombres(fuera),
+                           "estado": est, "minuto": minuto, "gl": gl, "gv": gv})
         except Exception:
             continue
-        ya = vivo["partidos"].get(str(p["id"]), {})
-        if ya.get("estado") in FINAL + ANULADO:
+    return salida
+
+
+def emparejar(p, inicio, eventos):
+    mejor, puntos = None, 0.0
+    for e in eventos:
+        if abs((e["inicio"] - inicio).total_seconds()) > 3 * 3600:
             continue
-        if inicio - timedelta(minutes=5) <= ahora:
-            revisar.append(str(p["id"]))
+        a = max(parecido(p["local"], n) for n in e["local"])
+        b = max(parecido(p["visita"], n) for n in e["visita"])
+        total = (a + b) / 2
+        if min(a, b) >= 0.45 and total > puntos:
+            mejor, puntos = e, total
+    return mejor if puntos >= 0.7 else None
+
+
+def main():
+    ahora = datetime.now(BOGOTA)
+    hoy = ahora.strftime("%Y-%m-%d")
+    ruta_dia = f"dias/{hoy}.json"
+    dia = cargar(ruta_dia, None)
+    if not dia:
+        print("Todavia no existe", ruta_dia)
+        return
+    vivo = cargar("en_vivo.json", {})
+    if vivo.get("fecha") != hoy:
+        vivo = {"fecha": hoy, "partidos": {}}
+
+    # partidos de ligas conocidas que ya empezaron y no han terminado
+    revisar = {}
+    for p in dia["partidos"]:
+        codigo = ESPN_LIGAS.get(p.get("liga_id"))
+        if not codigo or p.get("estado_partido") in FINAL + ANULADO:
+            continue
+        try:
+            inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+        except Exception:
+            continue
+        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=4):
+            revisar.setdefault(codigo, []).append((p, inicio.astimezone(timezone.utc)))
     if not revisar:
-        print("No hay partidos en juego ahora. No se gasto ninguna consulta.")
+        print("No hay partidos en juego ahora.")
         return
 
-    # proteger las consultas que necesita el robot de la manana (5:30 a. m.)
-    hora_utc = datetime.now(timezone.utc).hour
-    minimo = 35 if hora_utc < 11 else 3
-    if vivo.get("quedan") is not None and vivo.get("quedan_dia") == datetime.now(timezone.utc).strftime("%F") \
-            and vivo["quedan"] <= minimo:
-        print("Se guardan las consultas que quedan. No se actualiza ahora.")
+    fechas = [ahora.strftime("%Y%m%d")]
+    if ahora.hour >= 19:                     # partidos de la noche: ESPN puede ponerlos en el dia siguiente
+        fechas.append((ahora + timedelta(days=1)).strftime("%Y%m%d"))
+
+    cambios = 0
+    for codigo, lista in revisar.items():
+        try:
+            eventos = pedir_liga(codigo, fechas)
+        except Exception as e:
+            print("Aviso ESPN", codigo, e)
+            continue
+        for p, inicio in lista:
+            e = emparejar(p, inicio, eventos)
+            if not e or e["estado"] == "NS":
+                continue
+            p["estado_partido"] = e["estado"]
+            p["minuto"] = e["minuto"]
+            p["goles_local"], p["goles_visita"] = e["gl"], e["gv"]
+            if p.get("pick") and e["estado"] in FINAL and e["gl"] is not None:
+                p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
+            vivo["partidos"][str(p["id"])] = {"estado": e["estado"], "minuto": e["minuto"],
+                                              "gl": e["gl"], "gv": e["gv"]}
+            cambios += 1
+        print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
+
+    if not cambios:
+        print("ESPN no devolvio marcadores para nuestros partidos.")
         return
 
-    # el plan gratis no permite pedir por ids: se piden todos los partidos del dia (1 consulta)
-    url = API + "/fixtures?" + urllib.parse.urlencode({"date": hoy["fecha"], "timezone": "America/Bogota"})
-    req = urllib.request.Request(url, headers={"x-apisports-key": KEY})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        quedan = r.headers.get("x-ratelimit-requests-remaining")
-        datos = json.loads(r.read().decode("utf-8"))
-    if datos.get("errors"):
-        print("Aviso API:", datos["errors"])
-    if quedan is not None:
-        vivo["quedan"] = int(quedan)
-        vivo["quedan_dia"] = datetime.now(timezone.utc).strftime("%F")
+    # pick del dia y combinada
+    por_id = {p["id"]: p for p in dia["partidos"]}
+    if dia.get("pick_dia"):
+        dia["pick_dia"]["acierto"] = por_id.get(dia["pick_dia"].get("id"), {}).get("acierto")
+    if dia.get("combinada"):
+        ac = [por_id.get(c.get("id"), {}).get("acierto") for c in dia["combinada"]["picks"]]
+        dia["combinada"]["acierto"] = False if False in ac else (True if all(a is True for a in ac) else None)
+    guardar(ruta_dia, dia, ascii_=False)
 
+    # historial (pestana Aciertos)
     hist = cargar("historial.json", {"picks": [], "resumen": {}})
     cambio_hist = False
-    nuestros = set(revisar)
-    respuesta = [f for f in datos.get("response", []) if str(f["fixture"]["id"]) in nuestros]
-    for f in respuesta:
-        fid = str(f["fixture"]["id"])
-        est = f["fixture"]["status"]["short"]
-        gl, gv = f["goals"]["home"], f["goals"]["away"]
-        vivo["partidos"][fid] = {"estado": est, "minuto": f["fixture"]["status"].get("elapsed"),
-                                 "gl": gl, "gv": gv}
-        # marcar el acierto apenas termina el partido
-        for h in hist["picks"]:
-            if str(h["id"]) == fid and h["estado"] == "pendiente":
-                if est in FINAL and gl is not None:
-                    h["marcador"] = f"{gl}-{gv}"
-                    h["estado"] = "ganado" if gana(h["mercado"], gl, gv) else "perdido"
-                    cambio_hist = True
-                elif est in ANULADO:
-                    h["estado"] = "anulado"
-                    cambio_hist = True
-
+    for h in hist["picks"]:
+        if h["estado"] != "pendiente" or h["fecha"] != hoy:
+            continue
+        p = por_id.get(h["id"])
+        if p and p.get("estado_partido") in FINAL and p.get("goles_local") is not None:
+            h["marcador"] = f'{p["goles_local"]}-{p["goles_visita"]}'
+            h["estado"] = "ganado" if gana(h["mercado"], p["goles_local"], p["goles_visita"]) else "perdido"
+            cambio_hist = True
     if cambio_hist:
         cerrados = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
         g = sum(1 for h in cerrados if h["estado"] == "ganado")
         hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
                            "acierto": round(g / len(cerrados), 3) if cerrados else 0}
-        json.dump(hist, open("historial.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
+        guardar("historial.json", hist)
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
-    json.dump(vivo, open("en_vivo.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
-    print(f"Listo: {len(respuesta)} marcadores. Consultas que quedan hoy: {quedan}")
+    guardar("en_vivo.json", vivo, indent=1)
+    print(f"Listo: {cambios} marcadores actualizados (0 consultas de API-Football).")
+
 
 if __name__ == "__main__":
     main()
