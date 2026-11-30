@@ -1,12 +1,30 @@
-# Radar de Partidos - servidor diario
-# Pide los partidos del dia a API-Football, calcula probabilidades y picks,
-# y guarda todo en hoy.json. Tambien revisa los picks de ayer (historial.json).
-import json, math, os, time, urllib.request, urllib.parse
+# Radar de Partidos - servidor diario (v2)
+#
+# Cada dia (0:05 Colombia) hace esto, gastando la menor cantidad de creditos:
+#   1. Cierra el dia de AYER: marcadores finales y si cada pick acerto (va al calendario).
+#   2. Revisa el historial de picks pendientes (pestana Aciertos).
+#   3. Pide los partidos de HOY (refresco) y del DIA NUEVO (hoy + 5). Los otros dias
+#      de la barra ya estan guardados en la nube (carpeta dias/) y no se vuelven a pedir.
+#   4. Actualiza las tablas de posiciones SOLO de las ligas que jugaron ayer
+#      (o que no tenemos, o con mas de 7 dias sin actualizar).
+#   5. Recalcula los pronosticos de los 6 dias con el modelo de Poisson (sin gastar creditos).
+#   6. Congela los picks de HOY (ya no cambian) y los anota en el historial.
+#
+# Archivos que genera:
+#   dias/AAAA-MM-DD.json  -> un archivo por dia (barra de 6 dias + calendario de dias pasados)
+#   indice.json           -> que dias van en la barra y cuales en el calendario
+#   ligas.json            -> tablas de posiciones de las ligas principales (pestana Ligas)
+#   historial.json        -> picks con su resultado (pestana Aciertos)
+#   hoy.json, proximos.json -> igual que antes, para que la version vieja de la app siga funcionando
+#   tablas.json, predicciones.json -> memoria interna para no repetir consultas
+import json, math, os, glob, time, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
 
 API = "https://v3.football.api-sports.io"
 KEY = os.environ.get("API_KEY", "")
-# Ligas que analiza la app (id de API-Football: nombre que se muestra)
+
+# Ligas principales: se analizan (pronostico) y salen en el filtro "Principales".
+# Los partidos de TODAS las demas ligas del mundo se muestran en "Todas" (sin pronostico).
 LIGAS = {
     # Colombia y Latinoamerica
     239: "Liga BetPlay", 241: "Copa Colombia",
@@ -17,30 +35,83 @@ LIGAS = {
     253: "MLS",
     # Europa
     39: "Premier League", 140: "La Liga", 135: "Serie A", 78: "Bundesliga", 61: "Ligue 1",
-    2: "Champions League", 3: "Europa League",
+    2: "Champions League", 3: "Europa League", 848: "Conference League",
+    94: "Primeira Liga", 88: "Eredivisie",
 }
-MAX_PARTIDOS = 120         # maximo de partidos que se muestran por dia
-MAX_PREDICCIONES = 30      # consultas de respaldo (solo si la liga no tiene tabla)
-DIAS_PROXIMOS = 6          # dias siguientes que se muestran en el calendario
-PAUSA = 7                  # segundos entre consultas (limite por minuto)
+DIAS_BARRA = 6            # hoy + 5 dias
+DIAS_GUARDAR = 45         # dias pasados que quedan en el calendario
+DIAS_TABLA_VIEJA = 7      # refrescar una tabla si tiene mas de 7 dias
+MAX_PREDICCIONES = 25     # consultas /predictions por corrida (copas sin tabla)
+MAX_CONSULTAS = 90        # tope de seguridad por corrida (el plan da 100 al dia)
+PAUSA = 7                 # segundos entre consultas (limite por minuto)
 BOGOTA = timezone(timedelta(hours=-5))
+TERMINADOS = ("FT", "AET", "PEN")
+ANULADOS = ("PST", "CANC", "ABD", "AWD", "WO")
+SIN_EMPEZAR = ("NS", "TBD")
+
+consultas = 0
+
+
+class SinCuota(Exception):
+    pass
+
 
 def api(ruta, **params):
+    global consultas
+    if consultas >= MAX_CONSULTAS:
+        raise SinCuota("tope interno de consultas")
+    consultas += 1
     url = API + ruta + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"x-apisports-key": KEY})
     with urllib.request.urlopen(req, timeout=30) as r:
         datos = json.loads(r.read().decode("utf-8"))
     time.sleep(PAUSA)
-    if datos.get("errors"):
-        print("Aviso API:", datos["errors"])
+    err = datos.get("errors")
+    if err:
+        print("Aviso API:", ruta, params, err)
+        if isinstance(err, dict) and any(k in err for k in ("requests", "rateLimit", "token", "access")):
+            raise SinCuota(str(err))
     return datos.get("response", [])
+
+
+_fixtures = {}
+def fixtures_de(fecha):
+    # 1 consulta trae TODOS los partidos del mundo de ese dia
+    if fecha not in _fixtures:
+        _fixtures[fecha] = api("/fixtures", date=fecha, timezone="America/Bogota")
+    return _fixtures[fecha]
+
+
+# ---------- archivos ----------
+def cargar(ruta, defecto):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return defecto
+
+
+def guardar(ruta, datos, ascii_=False):
+    carpeta = os.path.dirname(ruta)
+    if carpeta:
+        os.makedirs(carpeta, exist_ok=True)
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=ascii_, separators=(",", ":"))
+    os.replace(tmp, ruta)
+
+
+def ruta_dia(fecha):
+    return f"dias/{fecha}.json"
+
 
 # ---------- modelo de Poisson ----------
 N = 9
 def pmf(l):
     return [math.exp(-l) * l ** k / math.factorial(k) for k in range(N)]
 LAMBDAS = [round(0.1 + 0.05 * i, 2) for i in range(79)]
-TABLA = {l: pmf(l) for l in LAMBDAS}
+TABLA_PMF = {l: pmf(l) for l in LAMBDAS}
+
 
 def resultado(ph, pa):
     H = D = A = 0.0
@@ -52,67 +123,61 @@ def resultado(ph, pa):
             else: A += p
     return H, D, A
 
+
 def ajustar(p1, px, p2):
     s = (p1 + px + p2) or 1
     p1, px, p2 = p1 / s, px / s, p2 / s
     mejor, err = (1.3, 1.1), 9
     for a in LAMBDAS:
         for b in LAMBDAS:
-            H, D, A = resultado(TABLA[a], TABLA[b])
+            H, D, A = resultado(TABLA_PMF[a], TABLA_PMF[b])
             e = (H - p1) ** 2 + (D - px) ** 2 + (A - p2) ** 2
             if e < err:
                 err, mejor = e, (a, b)
     return mejor
 
+
 def num(v):
     try: return float(v)
-    except: return 0.0
+    except Exception: return 0.0
+
+
+def porcentaje(s):
+    try: return float(str(s).replace("%", ""))
+    except Exception: return 0.0
+
 
 def goles_esperados(pred, p1, px, p2):
-    # goles esperados con los promedios reales de la temporada:
-    # ataque del local en casa + defensa del visitante fuera (y al reves)
     try:
         th = pred["teams"]["home"]["league"]["goals"]
         ta = pred["teams"]["away"]["league"]["goals"]
         hf, ha = num(th["for"]["average"]["home"]), num(th["against"]["average"]["home"])
         af, aa = num(ta["for"]["average"]["away"]), num(ta["against"]["average"]["away"])
         if min(hf + ha, af + aa) > 0:
-            xl = 0.8 * (hf + aa) / 2 + 0.2 * 1.45   # un poco hacia la media de liga
+            xl = 0.8 * (hf + aa) / 2 + 0.2 * 1.45
             xv = 0.8 * (af + ha) / 2 + 0.2 * 1.15
             return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
     except Exception:
         pass
-    return ajustar(p1, px, p2)   # sin estadisticas: usar los porcentajes 1X2
+    return ajustar(p1, px, p2)
 
-# ---------- tablas de posiciones: 1 consulta por liga en vez de 1 por partido ----------
-def tabla_liga(liga, temporada, cache):
-    clave = (liga, temporada)
-    if clave not in cache:
-        filas = {}
-        try:
-            r = api("/standings", league=liga, season=temporada)
-            for grupo in (r[0]["league"]["standings"] if r else []):
-                for t in grupo:
-                    tid = t["team"]["id"]
-                    if tid not in filas or t["all"]["played"] > filas[tid]["all"]["played"]:
-                        filas[tid] = t
-        except Exception as e:
-            print("Aviso tabla:", liga, e)
-        cache[clave] = filas
-    return cache[clave]
 
-def goles_tabla(filas, id_local, id_visita):
-    h, a = filas.get(id_local), filas.get(id_visita)
+def goles_tabla(tabla, id_local, id_visita):
+    if not tabla:
+        return None
+    filas = tabla.get("filas", {})
+    h, a = filas.get(str(id_local)), filas.get(str(id_visita))
     if not h or not a:
         return None
-    hp, ap = num(h["home"]["played"]), num(a["away"]["played"])
+    hp, ap = num(h["h"][0]), num(a["a"][0])
     if hp < 2 or ap < 2:
         return None
-    hf, ha = num(h["home"]["goals"]["for"]) / hp, num(h["home"]["goals"]["against"]) / hp
-    af, aa = num(a["away"]["goals"]["for"]) / ap, num(a["away"]["goals"]["against"]) / ap
+    hf, ha = num(h["h"][1]) / hp, num(h["h"][2]) / hp
+    af, aa = num(a["a"][1]) / ap, num(a["a"][2]) / ap
     xl = 0.8 * (hf + aa) / 2 + 0.2 * 1.45
     xv = 0.8 * (af + ha) / 2 + 0.2 * 1.15
     return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
+
 
 def mercados(xl, xv):
     ph, pa = pmf(xl), pmf(xv)
@@ -133,12 +198,14 @@ def mercados(xl, xv):
     marcadores.sort(key=lambda x: -x[1])
     return xl, xv, {k: round(v, 3) for k, v in m.items()}, [[s, round(p, 3)] for s, p in marcadores[:5]]
 
+
 def texto(clave, local, visita):
     return {"1": f"Gana {local}", "X": "Empate", "2": f"Gana {visita}",
             "1X": f"{local} o empate", "X2": f"{visita} o empate",
             "O15": "Más de 1.5 goles", "O25": "Más de 2.5 goles",
             "U25": "Menos de 2.5 goles", "U35": "Menos de 3.5 goles",
             "BTTS_SI": "Ambos marcan: sí", "BTTS_NO": "Ambos marcan: no"}[clave]
+
 
 def mejor_pick(mk, local, visita):
     # el mercado mas probable con cuota justa de al menos 1.20
@@ -147,135 +214,326 @@ def mejor_pick(mk, local, visita):
     k, v = cand[0]
     return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "cuota": round(1 / v, 2)}
 
+
 def gana(clave, gl, gv):
     t = gl + gv
     return {"1": gl > gv, "X": gl == gv, "2": gl < gv, "1X": gl >= gv, "X2": gl <= gv,
             "O15": t > 1, "O25": t > 2, "U25": t < 3, "U35": t < 4,
             "BTTS_SI": gl > 0 and gv > 0, "BTTS_NO": not (gl > 0 and gv > 0)}[clave]
 
-def porcentaje(s):
-    try: return float(str(s).replace("%", ""))
-    except: return 0.0
 
-# ---------- historial: revisar los picks de dias anteriores ----------
-def revisar_historial(hist):
-    pendientes = {}
+# ---------- tablas de posiciones ----------
+def actualizar_tabla(tablas, liga, temporada, hoy):
+    r = api("/standings", league=liga, season=temporada)
+    if not r:
+        tablas[f"{liga}-{temporada}"] = {"actualizado": hoy, "liga": liga, "temporada": temporada,
+                                         "nombre": LIGAS.get(liga, ""), "pais": "", "grupos": [], "filas": {}}
+        return
+    info = r[0]["league"]
+    grupos, filas = [], {}
+    for grupo in info.get("standings") or []:
+        g = []
+        for t in grupo:
+            tid = str(t["team"]["id"])
+            g.append({"pos": t.get("rank"), "id": t["team"]["id"], "equipo": t["team"]["name"],
+                      "pj": t["all"]["played"], "pts": t.get("points"), "dg": t.get("goalsDiff"),
+                      "forma": t.get("form") or "", "grupo": t.get("group") or ""})
+            if tid not in filas or (t["all"]["played"] or 0) > filas[tid]["pj"]:
+                filas[tid] = {"pj": t["all"]["played"] or 0,
+                              "h": [t["home"]["played"], t["home"]["goals"]["for"], t["home"]["goals"]["against"]],
+                              "a": [t["away"]["played"], t["away"]["goals"]["for"], t["away"]["goals"]["against"]]}
+        grupos.append(g)
+    tablas[f"{liga}-{temporada}"] = {"actualizado": hoy, "liga": liga, "temporada": temporada,
+                                     "nombre": LIGAS.get(liga, info.get("name", "")),
+                                     "pais": info.get("country", ""), "grupos": grupos, "filas": filas}
+
+
+def tabla_vieja(tabla, hoy):
+    try:
+        f = datetime.strptime(tabla["actualizado"], "%Y-%m-%d").date()
+        return (datetime.strptime(hoy, "%Y-%m-%d").date() - f).days >= DIAS_TABLA_VIEJA
+    except Exception:
+        return True
+
+
+# ---------- partidos ----------
+CAMPOS_ANALISIS = ("p1", "px", "p2", "xg_local", "xg_visita", "mercados", "marcadores", "pick", "consejo")
+
+
+def base(f):
+    lg, fx, tm = f["league"], f["fixture"], f["teams"]
+    return {"id": fx["id"], "liga": LIGAS.get(lg["id"], lg.get("name", "")), "pais": lg.get("country", ""),
+            "liga_id": lg["id"], "temporada": lg.get("season"), "principal": lg["id"] in LIGAS,
+            "hora": fx["date"][11:16], "local": tm["home"]["name"], "visita": tm["away"]["name"],
+            "id_local": tm["home"]["id"], "id_visita": tm["away"]["id"],
+            "estado_partido": fx["status"]["short"],
+            "goles_local": f["goals"]["home"], "goles_visita": f["goals"]["away"]}
+
+
+def sin_analisis(p):
+    return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
+
+
+def analizar(p, tablas, preds, presu):
+    xg = goles_tabla(tablas.get(f'{p["liga_id"]}-{p["temporada"]}'), p["id_local"], p["id_visita"])
+    consejo = ""
+    if xg is None:
+        fid = str(p["id"])
+        if fid not in preds:
+            if presu["pred"] <= 0:
+                return None
+            presu["pred"] -= 1
+            pred = api("/predictions", fixture=p["id"])
+            if pred:
+                pc = pred[0]["predictions"]["percent"]
+                xgp = goles_esperados(pred[0], porcentaje(pc.get("home")), porcentaje(pc.get("draw")),
+                                      porcentaje(pc.get("away")))
+                preds[fid] = {"xg": list(xgp), "consejo": pred[0]["predictions"].get("advice") or ""}
+            else:
+                preds[fid] = {"xg": None, "consejo": ""}
+        if not preds[fid]["xg"]:
+            return None
+        xg, consejo = tuple(preds[fid]["xg"]), preds[fid]["consejo"]
+    xl, xv, mk, marc = mercados(*xg)
+    return {"p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
+            "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
+            "pick": mejor_pick(mk, p["local"], p["visita"]), "consejo": consejo}
+
+
+def destacados(partidos):
+    con_pick = [p for p in partidos if p.get("pick") and p.get("estado_partido") in SIN_EMPEZAR]
+    orden = sorted(con_pick, key=lambda p: -p["pick"]["prob"])
+    pick_dia = None
+    if orden:
+        p = orden[0]
+        pick_dia = dict(p["pick"], id=p["id"], partido=f'{p["local"]} vs {p["visita"]}', hora=p["hora"], liga=p["liga"])
+    combinada = None
+    if len(orden) >= 3:
+        tres = orden[:3]
+        prob = round(tres[0]["pick"]["prob"] * tres[1]["pick"]["prob"] * tres[2]["pick"]["prob"], 3)
+        combinada = {"picks": [dict(p["pick"], id=p["id"], partido=f'{p["local"]} vs {p["visita"]}') for p in tres],
+                     "prob": prob, "cuota": round(1 / prob, 2)}
+    return pick_dia, combinada
+
+
+def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
+    congelado = bool(anterior and anterior.get("congelado"))
+    previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
+    partidos = []
+    for p in registros:
+        if p["principal"]:
+            viejo = previos.get(p["id"])
+            if congelado and viejo and viejo.get("pick"):
+                for k in CAMPOS_ANALISIS:
+                    if k in viejo: p[k] = viejo[k]
+            else:
+                try:
+                    a = analizar(p, tablas, preds, presu)
+                except SinCuota:
+                    a = None
+                if a: p.update(a)
+        partidos.append(p)
+    partidos.sort(key=lambda p: (p["hora"], not p["principal"]))
+    if congelado:
+        pick_dia, combinada = anterior.get("pick_dia"), anterior.get("combinada")
+    else:
+        pick_dia, combinada = destacados(partidos)
+    return {"fecha": fecha, "estado": "hoy" if es_hoy else "proximo",
+            "congelado": congelado or es_hoy,     # los picks de HOY quedan fijos desde la primera corrida
+            "actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
+            "pick_dia": pick_dia, "combinada": combinada, "partidos": partidos}
+
+
+def cerrar_dia(fecha, crudos, ahora):
+    ant = cargar(ruta_dia(fecha), None)
+    if not ant:
+        return
+    res = {f["fixture"]["id"]: f for f in crudos}
+    g = pe = 0
+    for p in ant["partidos"]:
+        f = res.get(p["id"])
+        if f:
+            p["estado_partido"] = f["fixture"]["status"]["short"]
+            p["goles_local"], p["goles_visita"] = f["goals"]["home"], f["goals"]["away"]
+        if p.get("pick"):
+            gl, gv = p.get("goles_local"), p.get("goles_visita")
+            if p["estado_partido"] in TERMINADOS and gl is not None and gv is not None:
+                p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+                if p["acierto"]: g += 1
+                else: pe += 1
+            else:
+                p["acierto"] = None
+    por_id = {p["id"]: p for p in ant["partidos"]}
+    if ant.get("pick_dia"):
+        ant["pick_dia"]["acierto"] = por_id.get(ant["pick_dia"].get("id"), {}).get("acierto")
+    if ant.get("combinada"):
+        aciertos = [por_id.get(c.get("id"), {}).get("acierto") for c in ant["combinada"]["picks"]]
+        ant["combinada"]["acierto"] = False if False in aciertos else (True if all(a is True for a in aciertos) else None)
+    ant["estado"] = "cerrado"
+    ant["resumen"] = {"ganados": g, "perdidos": pe}
+    ant["actualizado"] = ahora.strftime("%Y-%m-%d %H:%M")
+    guardar(ruta_dia(fecha), ant)
+    print(f"Dia cerrado {fecha}: {g} ganados, {pe} perdidos")
+
+
+# ---------- historial (pestana Aciertos) ----------
+def revisar_historial(hist, hoy):
+    limite = (datetime.strptime(hoy, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")
     for h in hist["picks"]:
-        if h["estado"] == "pendiente":
-            pendientes.setdefault(h["fecha"], []).append(h)
-    for fecha, picks in pendientes.items():
-        resultados = {f["fixture"]["id"]: f for f in api("/fixtures", date=fecha, timezone="America/Bogota")}
-        for h in picks:
-            f = resultados.get(h["id"])
-            if not f: continue
-            est = f["fixture"]["status"]["short"]
-            if est in ("FT", "AET", "PEN"):
-                gl, gv = f["goals"]["home"], f["goals"]["away"]
-                h["marcador"] = f"{gl}-{gv}"
-                h["estado"] = "ganado" if gana(h["mercado"], gl, gv) else "perdido"
-            elif est in ("PST", "CANC", "ABD", "AWD", "WO"):
-                h["estado"] = "anulado"
+        if h["estado"] != "pendiente" or h["fecha"] >= hoy:
+            continue
+        if h["fecha"] < limite:
+            h["estado"] = "anulado"     # nunca se pudo verificar
+            continue
+        try:
+            res = {f["fixture"]["id"]: f for f in fixtures_de(h["fecha"])}
+        except SinCuota:
+            break
+        f = res.get(h["id"])
+        if not f:
+            continue
+        est = f["fixture"]["status"]["short"]
+        if est in TERMINADOS and f["goals"]["home"] is not None:
+            gl, gv = f["goals"]["home"], f["goals"]["away"]
+            h["marcador"] = f"{gl}-{gv}"
+            h["estado"] = "ganado" if gana(h["mercado"], gl, gv) else "perdido"
+        elif est in ANULADOS:
+            h["estado"] = "anulado"
+    return hist
+
+
+def resumir_historial(hist):
     cerrados = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
     g = sum(1 for h in cerrados if h["estado"] == "ganado")
     hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
                        "acierto": round(g / len(cerrados), 3) if cerrados else 0}
-    hist["picks"] = hist["picks"][-300:]
+    hist["picks"] = hist["picks"][-1000:]
     return hist
 
-# ---------- calendario: partidos de los proximos dias (sin analisis, 1 consulta por dia) ----------
-def proximos(ahora):
-    try:
-        viejo = json.load(open("proximos.json", encoding="utf-8")).get("dias", {})
-    except Exception:
-        viejo = {}
-    dias = {}
-    for i in range(1, DIAS_PROXIMOS + 1):
-        fecha = (ahora + timedelta(days=i)).strftime("%Y-%m-%d")
-        # ahorro: solo se piden manana y el dia nuevo; los demas se reusan
-        if fecha in viejo and 1 < i < DIAS_PROXIMOS:
-            dias[fecha] = viejo[fecha]
-            continue
-        lista = []
-        try:
-            for f in api("/fixtures", date=fecha, timezone="America/Bogota"):
-                if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] in ("NS", "TBD"):
-                    lista.append({"id": f["fixture"]["id"], "liga": LIGAS[f["league"]["id"]],
-                                  "hora": f["fixture"]["date"][11:16],
-                                  "local": f["teams"]["home"]["name"], "visita": f["teams"]["away"]["name"]})
-        except Exception as e:
-            print("Aviso proximos:", fecha, e)
-        lista.sort(key=lambda p: p["hora"])
-        dias[fecha] = lista
-    json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "dias": dias},
-              open("proximos.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
-    print("Proximos dias guardados:", {k: len(v) for k, v in dias.items()})
 
+# ---------- principal ----------
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
+    ayer = (ahora - timedelta(days=1)).strftime("%Y-%m-%d")
+    fechas = [(ahora + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(DIAS_BARRA)]
+
+    tablas = cargar("tablas.json", {})
+    preds = cargar("predicciones.json", {})
+    hist = cargar("historial.json", {"picks": [], "resumen": {}})
+    presu = {"pred": MAX_PREDICCIONES}
+
+    # 1. cerrar ayer (resultados para el calendario)
+    crudos_ayer = []
     try:
-        hist = json.load(open("historial.json", encoding="utf-8"))
-    except Exception:
-        hist = {"picks": [], "resumen": {}}
-    hist = revisar_historial(hist)
+        crudos_ayer = fixtures_de(ayer)
+        cerrar_dia(ayer, crudos_ayer, ahora)
+    except SinCuota as e:
+        print("Sin cuota al cerrar ayer:", e)
 
-    fixtures = [f for f in api("/fixtures", date=hoy, timezone="America/Bogota")
-                if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] == "NS"]
-    fixtures = fixtures[:MAX_PARTIDOS]
-    partidos, tablas, predicciones = [], {}, 0
-    for f in fixtures:
-        fid = f["fixture"]["id"]
-        local, visita = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-        filas = tabla_liga(f["league"]["id"], f["league"]["season"], tablas)
-        xg = goles_tabla(filas, f["teams"]["home"]["id"], f["teams"]["away"]["id"])
-        consejo = ""
-        if xg is None:
-            # respaldo: copas o inicio de temporada sin tabla -> prediccion del partido
-            if predicciones >= MAX_PREDICCIONES: continue
-            predicciones += 1
-            pred = api("/predictions", fixture=fid)
-            if not pred: continue
-            pc = pred[0]["predictions"]["percent"]
-            p1, px, p2 = porcentaje(pc.get("home")), porcentaje(pc.get("draw")), porcentaje(pc.get("away"))
-            xg = goles_esperados(pred[0], p1, px, p2)
-            consejo = pred[0]["predictions"].get("advice") or ""
-        xl, xv, mk, marc = mercados(*xg)
-        partidos.append({
-            "id": fid, "liga": LIGAS[f["league"]["id"]], "hora": f["fixture"]["date"][11:16],
-            "local": local, "visita": visita,
-            "p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
-            "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
-            "pick": mejor_pick(mk, local, visita), "consejo": consejo})
-    print(f"Consultas usadas: {len(tablas)} tablas + {predicciones} predicciones")
-    partidos.sort(key=lambda p: p["hora"])
+    # 2. historial
+    hist = revisar_historial(hist, hoy)
 
-    ordenados = sorted(partidos, key=lambda p: -p["pick"]["prob"])
-    pick_dia = dict(ordenados[0]["pick"], partido=f'{ordenados[0]["local"]} vs {ordenados[0]["visita"]}',
-                    hora=ordenados[0]["hora"], liga=ordenados[0]["liga"]) if ordenados else None
-    combinada = None
-    if len(ordenados) >= 3:
-        tres = ordenados[:3]
-        prob = round(tres[0]["pick"]["prob"] * tres[1]["pick"]["prob"] * tres[2]["pick"]["prob"], 3)
-        combinada = {"picks": [dict(p["pick"], partido=f'{p["local"]} vs {p["visita"]}') for p in tres],
-                     "prob": prob, "cuota": round(1 / prob, 2)}
+    # 3. partidos de la barra: HOY y el DIA NUEVO siempre; los demas solo si faltan
+    registros, anteriores = {}, {}
+    for i, fecha in enumerate(fechas):
+        anteriores[fecha] = cargar(ruta_dia(fecha), None)
+        pedir = i == 0 or i == DIAS_BARRA - 1 or anteriores[fecha] is None
+        if pedir:
+            try:
+                crudos = fixtures_de(fecha)
+                estados = None if i == 0 else SIN_EMPEZAR
+                registros[fecha] = [base(f) for f in crudos
+                                    if estados is None or f["fixture"]["status"]["short"] in estados]
+                continue
+            except SinCuota as e:
+                print("Sin cuota para", fecha, e)
+        if anteriores[fecha]:
+            registros[fecha] = [sin_analisis(p) for p in anteriores[fecha]["partidos"]]
 
-    # guardar los picks de hoy en el historial (para la pestana Aciertos)
-    # si el robot corre dos veces el mismo dia, los picks de hoy se reemplazan
-    hist["picks"] = [h for h in hist["picks"] if not (h["fecha"] == hoy and h["estado"] == "pendiente")]
-    ya = {(h["fecha"], h["id"]) for h in hist["picks"]}
-    for p in partidos:
-        if (hoy, p["id"]) not in ya:
-            hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": f'{p["local"]} vs {p["visita"]}',
-                                  "liga": p["liga"], "mercado": p["pick"]["mercado"],
-                                  "texto": p["pick"]["texto"], "prob": p["pick"]["prob"],
-                                  "estado": "pendiente"})
+    # 4. tablas: solo ligas que jugaron ayer, que faltan o que estan viejas (prioridad: hoy primero)
+    jugaron = {f'{f["league"]["id"]}-{f["league"]["season"]}' for f in crudos_ayer
+               if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] in TERMINADOS}
+    pendientes = []
+    for fecha in fechas:
+        for p in registros.get(fecha, []):
+            clave = f'{p["liga_id"]}-{p["temporada"]}'
+            if p["principal"] and clave not in pendientes:
+                if clave not in tablas or clave in jugaron or tabla_vieja(tablas[clave], hoy):
+                    pendientes.append(clave)
+    for clave in pendientes:
+        liga, temporada = clave.split("-")
+        try:
+            actualizar_tabla(tablas, int(liga), int(temporada), hoy)
+        except SinCuota as e:
+            print("Sin cuota para tablas:", e)
+            break
+        except Exception as e:
+            print("Aviso tabla", clave, e)
 
-    salida = {"fecha": hoy, "actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
-              "pick_dia": pick_dia, "combinada": combinada, "partidos": partidos}
-    json.dump(salida, open("hoy.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
-    json.dump(hist, open("historial.json", "w", encoding="utf-8"), ensure_ascii=True, indent=1)
-    print(f"Listo: {len(partidos)} partidos guardados para {hoy}")
-    proximos(ahora)
+    # 5. armar y guardar los 6 dias de la barra
+    for i, fecha in enumerate(fechas):
+        if fecha not in registros:
+            continue
+        dia = armar_dia(fecha, registros[fecha], anteriores[fecha], tablas, preds, presu, i == 0, ahora)
+        guardar(ruta_dia(fecha), dia)
+        n = sum(1 for p in dia["partidos"] if p.get("pick"))
+        print(f"{fecha}: {len(dia['partidos'])} partidos, {n} con pronostico")
+
+    # 6. picks de hoy al historial (congelados: solo se agregan una vez)
+    dia_hoy = cargar(ruta_dia(hoy), None)
+    if dia_hoy:
+        ya = {(h["fecha"], h["id"]) for h in hist["picks"]}
+        for p in dia_hoy["partidos"]:
+            if p.get("pick") and (hoy, p["id"]) not in ya:
+                hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": f'{p["local"]} vs {p["visita"]}',
+                                      "liga": p["liga"], "mercado": p["pick"]["mercado"],
+                                      "texto": p["pick"]["texto"], "prob": p["pick"]["prob"],
+                                      "estado": "pendiente"})
+    hist = resumir_historial(hist)
+    guardar("historial.json", hist, ascii_=True)
+
+    # 7. limpiar dias viejos e indice
+    corte = (ahora - timedelta(days=DIAS_GUARDAR)).strftime("%Y-%m-%d")
+    pasados = []
+    for ruta in glob.glob("dias/*.json"):
+        f = os.path.basename(ruta)[:-5]
+        if f < corte:
+            os.remove(ruta)
+        elif f < hoy:
+            pasados.append(f)
+    guardar("indice.json", {"hoy": hoy, "actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
+                            "barra": [f for f in fechas if os.path.exists(ruta_dia(f))],
+                            "calendario": sorted(pasados, reverse=True)})
+
+    # 8. ligas.json para la pestana Ligas (temporada mas reciente de cada liga principal)
+    ultimas = {}
+    for t in tablas.values():
+        if t.get("grupos") and (t["liga"] not in ultimas or t["temporada"] > ultimas[t["liga"]]["temporada"]):
+            ultimas[t["liga"]] = t
+    guardar("ligas.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
+                           "ligas": [{k: t[k] for k in ("liga", "nombre", "pais", "temporada", "actualizado", "grupos")}
+                                     for t in sorted(ultimas.values(), key=lambda t: list(LIGAS).index(t["liga"]) if t["liga"] in LIGAS else 999)]})
+
+    # 9. compatibilidad con la version vieja de la app
+    if dia_hoy:
+        compat = {"fecha": hoy, "actualizado": dia_hoy["actualizado"], "pick_dia": dia_hoy["pick_dia"],
+                  "combinada": dia_hoy["combinada"], "partidos": [p for p in dia_hoy["partidos"] if p.get("pick")]}
+        guardar("hoy.json", compat, ascii_=True)
+    prox = {}
+    for fecha in fechas[1:]:
+        d = cargar(ruta_dia(fecha), None)
+        if d:
+            prox[fecha] = [{k: p[k] for k in ("id", "liga", "hora", "local", "visita")}
+                           for p in d["partidos"] if p["principal"]]
+    guardar("proximos.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "dias": prox}, ascii_=True)
+
+    # 10. memoria interna (se borran predicciones de partidos que ya no estan en la barra)
+    vivos = {str(p["id"]) for fecha in fechas for p in (cargar(ruta_dia(fecha), {}) or {}).get("partidos", [])}
+    guardar("predicciones.json", {k: v for k, v in preds.items() if k in vivos})
+    guardar("tablas.json", tablas)
+    print(f"Listo. Consultas usadas en esta corrida: {consultas}")
+
 
 if __name__ == "__main__":
     main()
