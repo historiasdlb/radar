@@ -1,5 +1,5 @@
 # Radar de Partidos - marcadores en vivo
-# Corre cada 15 minutos. Solo gasta 1 consulta cuando hay partidos de hoy.json en juego.
+# Corre cada 10 minutos. Solo gasta 1 consulta cuando hay partidos de hoy.json en juego.
 # Guarda los marcadores en en_vivo.json y marca los aciertos apenas termina cada partido.
 import json, os, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -43,7 +43,7 @@ def main():
 
     # proteger las consultas que necesita el robot de la manana (5:30 a. m.)
     hora_utc = datetime.now(timezone.utc).hour
-    minimo = 70 if hora_utc < 11 else 3
+    minimo = 35 if hora_utc < 11 else 3
     if vivo.get("quedan") is not None and vivo.get("quedan_dia") == datetime.now(timezone.utc).strftime("%F") \
             and vivo["quedan"] <= minimo:
         print("Se guardan las consultas que quedan. No se actualiza ahora.")
