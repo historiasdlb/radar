@@ -129,12 +129,13 @@
    "mercado": "U35",
    "texto": "Menos de 3.5 goles",
    "prob": 0.762,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "1-0"
   }
  ],
  "resumen": {
-  "ganados": 9,
+  "ganados": 10,
   "perdidos": 2,
-  "acierto": 0.818
+  "acierto": 0.833
  }
 }
