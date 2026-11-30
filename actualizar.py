@@ -39,6 +39,8 @@ LIGAS = {
     94: "Primeira Liga", 88: "Eredivisie",
 }
 DIAS_BARRA = 6            # hoy + 5 dias
+PLAN_DIAS = 2             # plan GRATIS de API-Football: solo deja pedir ayer, hoy y manana.
+                          # Si algun dia pasas a un plan pago, cambia esto a 6.
 DIAS_GUARDAR = 45         # dias pasados que quedan en el calendario
 DIAS_TABLA_VIEJA = 7      # refrescar una tabla si tiene mas de 7 dias
 MAX_PREDICCIONES = 25     # consultas /predictions por corrida (copas sin tabla)
@@ -52,7 +54,11 @@ SIN_EMPEZAR = ("NS", "TBD")
 consultas = 0
 
 
-class SinCuota(Exception):
+class ErrorAPI(Exception):
+    pass
+
+
+class SinCuota(ErrorAPI):
     pass
 
 
@@ -71,6 +77,7 @@ def api(ruta, **params):
         print("Aviso API:", ruta, params, err)
         if isinstance(err, dict) and any(k in err for k in ("requests", "rateLimit", "token", "access")):
             raise SinCuota(str(err))
+        raise ErrorAPI(str(err))     # nunca guardar una respuesta con error como si estuviera vacia
     return datos.get("response", [])
 
 
@@ -329,7 +336,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
             else:
                 try:
                     a = analizar(p, tablas, preds, presu)
-                except SinCuota:
+                except ErrorAPI:
                     a = None
                 if a: p.update(a)
         partidos.append(p)
@@ -378,7 +385,7 @@ def cerrar_dia(fecha, crudos, ahora):
 
 # ---------- historial (pestana Aciertos) ----------
 def revisar_historial(hist, hoy):
-    limite = (datetime.strptime(hoy, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")
+    limite = (datetime.strptime(hoy, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")  # el plan gratis solo deja ver desde ayer
     for h in hist["picks"]:
         if h["estado"] != "pendiente" or h["fecha"] >= hoy:
             continue
@@ -387,7 +394,7 @@ def revisar_historial(hist, hoy):
             continue
         try:
             res = {f["fixture"]["id"]: f for f in fixtures_de(h["fecha"])}
-        except SinCuota:
+        except ErrorAPI:
             break
         f = res.get(h["id"])
         if not f:
@@ -428,17 +435,23 @@ def main():
     try:
         crudos_ayer = fixtures_de(ayer)
         cerrar_dia(ayer, crudos_ayer, ahora)
-    except SinCuota as e:
-        print("Sin cuota al cerrar ayer:", e)
+    except ErrorAPI as e:
+        print("No se pudo cerrar ayer:", e)
 
     # 2. historial
     hist = revisar_historial(hist, hoy)
 
-    # 3. partidos de la barra: HOY y el DIA NUEVO siempre; los demas solo si faltan
+    # 3. partidos de la barra: se pide HOY (refresco) y el DIA NUEVO (el ultimo que permite el plan).
+    #    Los dias ya guardados en la nube no se vuelven a pedir.
     registros, anteriores = {}, {}
     for i, fecha in enumerate(fechas):
-        anteriores[fecha] = cargar(ruta_dia(fecha), None)
-        pedir = i == 0 or i == DIAS_BARRA - 1 or anteriores[fecha] is None
+        ant = cargar(ruta_dia(fecha), None)
+        if ant is not None and not ant.get("partidos") and i > 0:
+            ant = None                       # archivo vacio de una corrida con error: se descarta
+            if os.path.exists(ruta_dia(fecha)):
+                os.remove(ruta_dia(fecha))
+        anteriores[fecha] = ant
+        pedir = i < PLAN_DIAS and (i == 0 or i == PLAN_DIAS - 1 or ant is None)
         if pedir:
             try:
                 crudos = fixtures_de(fecha)
@@ -446,10 +459,10 @@ def main():
                 registros[fecha] = [base(f) for f in crudos
                                     if estados is None or f["fixture"]["status"]["short"] in estados]
                 continue
-            except SinCuota as e:
-                print("Sin cuota para", fecha, e)
-        if anteriores[fecha]:
-            registros[fecha] = [sin_analisis(p) for p in anteriores[fecha]["partidos"]]
+            except ErrorAPI as e:
+                print("No se pudo pedir", fecha, e)
+        if ant:
+            registros[fecha] = [sin_analisis(p) for p in ant["partidos"]]
 
     # 4. tablas: solo ligas que jugaron ayer, que faltan o que estan viejas (prioridad: hoy primero)
     jugaron = {f'{f["league"]["id"]}-{f["league"]["season"]}' for f in crudos_ayer
@@ -462,78 +475,4 @@ def main():
                 if clave not in tablas or clave in jugaron or tabla_vieja(tablas[clave], hoy):
                     pendientes.append(clave)
     for clave in pendientes:
-        liga, temporada = clave.split("-")
-        try:
-            actualizar_tabla(tablas, int(liga), int(temporada), hoy)
-        except SinCuota as e:
-            print("Sin cuota para tablas:", e)
-            break
-        except Exception as e:
-            print("Aviso tabla", clave, e)
-
-    # 5. armar y guardar los 6 dias de la barra
-    for i, fecha in enumerate(fechas):
-        if fecha not in registros:
-            continue
-        dia = armar_dia(fecha, registros[fecha], anteriores[fecha], tablas, preds, presu, i == 0, ahora)
-        guardar(ruta_dia(fecha), dia)
-        n = sum(1 for p in dia["partidos"] if p.get("pick"))
-        print(f"{fecha}: {len(dia['partidos'])} partidos, {n} con pronostico")
-
-    # 6. picks de hoy al historial (congelados: solo se agregan una vez)
-    dia_hoy = cargar(ruta_dia(hoy), None)
-    if dia_hoy:
-        ya = {(h["fecha"], h["id"]) for h in hist["picks"]}
-        for p in dia_hoy["partidos"]:
-            if p.get("pick") and (hoy, p["id"]) not in ya:
-                hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": f'{p["local"]} vs {p["visita"]}',
-                                      "liga": p["liga"], "mercado": p["pick"]["mercado"],
-                                      "texto": p["pick"]["texto"], "prob": p["pick"]["prob"],
-                                      "estado": "pendiente"})
-    hist = resumir_historial(hist)
-    guardar("historial.json", hist, ascii_=True)
-
-    # 7. limpiar dias viejos e indice
-    corte = (ahora - timedelta(days=DIAS_GUARDAR)).strftime("%Y-%m-%d")
-    pasados = []
-    for ruta in glob.glob("dias/*.json"):
-        f = os.path.basename(ruta)[:-5]
-        if f < corte:
-            os.remove(ruta)
-        elif f < hoy:
-            pasados.append(f)
-    guardar("indice.json", {"hoy": hoy, "actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
-                            "barra": [f for f in fechas if os.path.exists(ruta_dia(f))],
-                            "calendario": sorted(pasados, reverse=True)})
-
-    # 8. ligas.json para la pestana Ligas (temporada mas reciente de cada liga principal)
-    ultimas = {}
-    for t in tablas.values():
-        if t.get("grupos") and (t["liga"] not in ultimas or t["temporada"] > ultimas[t["liga"]]["temporada"]):
-            ultimas[t["liga"]] = t
-    guardar("ligas.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
-                           "ligas": [{k: t[k] for k in ("liga", "nombre", "pais", "temporada", "actualizado", "grupos")}
-                                     for t in sorted(ultimas.values(), key=lambda t: list(LIGAS).index(t["liga"]) if t["liga"] in LIGAS else 999)]})
-
-    # 9. compatibilidad con la version vieja de la app
-    if dia_hoy:
-        compat = {"fecha": hoy, "actualizado": dia_hoy["actualizado"], "pick_dia": dia_hoy["pick_dia"],
-                  "combinada": dia_hoy["combinada"], "partidos": [p for p in dia_hoy["partidos"] if p.get("pick")]}
-        guardar("hoy.json", compat, ascii_=True)
-    prox = {}
-    for fecha in fechas[1:]:
-        d = cargar(ruta_dia(fecha), None)
-        if d:
-            prox[fecha] = [{k: p[k] for k in ("id", "liga", "hora", "local", "visita")}
-                           for p in d["partidos"] if p["principal"]]
-    guardar("proximos.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "dias": prox}, ascii_=True)
-
-    # 10. memoria interna (se borran predicciones de partidos que ya no estan en la barra)
-    vivos = {str(p["id"]) for fecha in fechas for p in (cargar(ruta_dia(fecha), {}) or {}).get("partidos", [])}
-    guardar("predicciones.json", {k: v for k, v in preds.items() if k in vivos})
-    guardar("tablas.json", tablas)
-    print(f"Listo. Consultas usadas en esta corrida: {consultas}")
-
-
-if __name__ == "__main__":
-    main()
+        
