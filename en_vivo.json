@@ -20,10 +20,10 @@
    "gv": 3
   },
   "1570471": {
-   "estado": "2H",
+   "estado": "FT",
    "minuto": 90,
    "gl": 2,
-   "gv": 3
+   "gv": 4
   },
   "1575233": {
    "estado": "FT",
@@ -66,9 +66,15 @@
    "minuto": 90,
    "gl": 1,
    "gv": 2
+  },
+  "1651154": {
+   "estado": "HT",
+   "minuto": 45,
+   "gl": 0,
+   "gv": 0
   }
  },
- "actualizado": "16:54",
- "quedan": 64,
- "quedan_dia": "2026-11-29"
+ "actualizado": "19:22",
+ "quedan": 99,
+ "quedan_dia": "2026-11-30"
 }

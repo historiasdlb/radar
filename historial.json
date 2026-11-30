@@ -118,7 +118,8 @@
    "mercado": "O15",
    "texto": "M\u00e1s de 1.5 goles",
    "prob": 0.801,
-   "estado": "pendiente"
+   "estado": "ganado",
+   "marcador": "2-4"
   },
   {
    "fecha": "2026-11-29",
@@ -132,8 +133,8 @@
   }
  ],
  "resumen": {
-  "ganados": 8,
+  "ganados": 9,
   "perdidos": 2,
-  "acierto": 0.8
+  "acierto": 0.818
  }
 }
