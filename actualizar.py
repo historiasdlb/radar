@@ -6,10 +6,21 @@ from datetime import datetime, timedelta, timezone
 
 API = "https://v3.football.api-sports.io"
 KEY = os.environ.get("API_KEY", "")
-# Colombia, Premier, La Liga, Serie A, Bundesliga, Ligue 1, Champions, MLS
-LIGAS = {239: "Liga BetPlay", 39: "Premier League", 140: "La Liga", 135: "Serie A",
-         78: "Bundesliga", 61: "Ligue 1", 2: "Champions League", 253: "MLS"}
-MAX_PARTIDOS = 55          # el plan gratis da 100 consultas al dia
+# Ligas que analiza la app (id de API-Football: nombre que se muestra)
+LIGAS = {
+    # Colombia y Latinoamerica
+    239: "Liga BetPlay", 241: "Copa Colombia",
+    13: "Copa Libertadores", 11: "Copa Sudamericana",
+    262: "Liga MX", 71: "Brasileirao", 128: "Liga Argentina",
+    265: "Liga de Chile", 281: "Liga 1 Peru", 242: "Liga Pro Ecuador",
+    268: "Liga Uruguay", 250: "Liga Paraguay", 299: "Liga Venezuela", 344: "Liga Bolivia",
+    253: "MLS",
+    # Europa
+    39: "Premier League", 140: "La Liga", 135: "Serie A", 78: "Bundesliga", 61: "Ligue 1",
+    2: "Champions League", 3: "Europa League",
+}
+MAX_PARTIDOS = 120         # maximo de partidos que se muestran por dia
+MAX_PREDICCIONES = 30      # consultas de respaldo (solo si la liga no tiene tabla)
 DIAS_PROXIMOS = 6          # dias siguientes que se muestran en el calendario
 PAUSA = 7                  # segundos entre consultas (limite por minuto)
 BOGOTA = timezone(timedelta(hours=-5))
@@ -72,6 +83,36 @@ def goles_esperados(pred, p1, px, p2):
     except Exception:
         pass
     return ajustar(p1, px, p2)   # sin estadisticas: usar los porcentajes 1X2
+
+# ---------- tablas de posiciones: 1 consulta por liga en vez de 1 por partido ----------
+def tabla_liga(liga, temporada, cache):
+    clave = (liga, temporada)
+    if clave not in cache:
+        filas = {}
+        try:
+            r = api("/standings", league=liga, season=temporada)
+            for grupo in (r[0]["league"]["standings"] if r else []):
+                for t in grupo:
+                    tid = t["team"]["id"]
+                    if tid not in filas or t["all"]["played"] > filas[tid]["all"]["played"]:
+                        filas[tid] = t
+        except Exception as e:
+            print("Aviso tabla:", liga, e)
+        cache[clave] = filas
+    return cache[clave]
+
+def goles_tabla(filas, id_local, id_visita):
+    h, a = filas.get(id_local), filas.get(id_visita)
+    if not h or not a:
+        return None
+    hp, ap = num(h["home"]["played"]), num(a["away"]["played"])
+    if hp < 2 or ap < 2:
+        return None
+    hf, ha = num(h["home"]["goals"]["for"]) / hp, num(h["home"]["goals"]["against"]) / hp
+    af, aa = num(a["away"]["goals"]["for"]) / ap, num(a["away"]["goals"]["against"]) / ap
+    xl = 0.8 * (hf + aa) / 2 + 0.2 * 1.45
+    xv = 0.8 * (af + ha) / 2 + 0.2 * 1.15
+    return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
 
 def mercados(xl, xv):
     ph, pa = pmf(xl), pmf(xv)
@@ -143,9 +184,17 @@ def revisar_historial(hist):
 
 # ---------- calendario: partidos de los proximos dias (sin analisis, 1 consulta por dia) ----------
 def proximos(ahora):
+    try:
+        viejo = json.load(open("proximos.json", encoding="utf-8")).get("dias", {})
+    except Exception:
+        viejo = {}
     dias = {}
     for i in range(1, DIAS_PROXIMOS + 1):
         fecha = (ahora + timedelta(days=i)).strftime("%Y-%m-%d")
+        # ahorro: solo se piden manana y el dia nuevo; los demas se reusan
+        if fecha in viejo and 1 < i < DIAS_PROXIMOS:
+            dias[fecha] = viejo[fecha]
+            continue
         lista = []
         try:
             for f in api("/fixtures", date=fecha, timezone="America/Bogota"):
@@ -173,23 +222,31 @@ def main():
     fixtures = [f for f in api("/fixtures", date=hoy, timezone="America/Bogota")
                 if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] == "NS"]
     fixtures = fixtures[:MAX_PARTIDOS]
-    partidos = []
+    partidos, tablas, predicciones = [], {}, 0
     for f in fixtures:
         fid = f["fixture"]["id"]
         local, visita = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-        pred = api("/predictions", fixture=fid)
-        if not pred: continue
-        pc = pred[0]["predictions"]["percent"]
-        p1, px, p2 = porcentaje(pc.get("home")), porcentaje(pc.get("draw")), porcentaje(pc.get("away"))
-        xl, xv = goles_esperados(pred[0], p1, px, p2)
-        xl, xv, mk, marc = mercados(xl, xv)
+        filas = tabla_liga(f["league"]["id"], f["league"]["season"], tablas)
+        xg = goles_tabla(filas, f["teams"]["home"]["id"], f["teams"]["away"]["id"])
+        consejo = ""
+        if xg is None:
+            # respaldo: copas o inicio de temporada sin tabla -> prediccion del partido
+            if predicciones >= MAX_PREDICCIONES: continue
+            predicciones += 1
+            pred = api("/predictions", fixture=fid)
+            if not pred: continue
+            pc = pred[0]["predictions"]["percent"]
+            p1, px, p2 = porcentaje(pc.get("home")), porcentaje(pc.get("draw")), porcentaje(pc.get("away"))
+            xg = goles_esperados(pred[0], p1, px, p2)
+            consejo = pred[0]["predictions"].get("advice") or ""
+        xl, xv, mk, marc = mercados(*xg)
         partidos.append({
             "id": fid, "liga": LIGAS[f["league"]["id"]], "hora": f["fixture"]["date"][11:16],
             "local": local, "visita": visita,
             "p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
             "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
-            "pick": mejor_pick(mk, local, visita),
-            "consejo": pred[0]["predictions"].get("advice") or ""})
+            "pick": mejor_pick(mk, local, visita), "consejo": consejo})
+    print(f"Consultas usadas: {len(tablas)} tablas + {predicciones} predicciones")
     partidos.sort(key=lambda p: p["hora"])
 
     ordenados = sorted(partidos, key=lambda p: -p["pick"]["prob"])
@@ -222,4 +279,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-         
