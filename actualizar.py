@@ -100,7 +100,9 @@ def fd_partidos(fechas):
             "local": home.get("shortName") or home.get("name") or "",
             "visita": away.get("shortName") or away.get("name") or "",
             "id_local": None, "id_visita": None, "estado_partido": "NS",
-            "goles_local": None, "goles_visita": None, "fuente": "fd"})
+            "goles_local": None, "goles_visita": None, "fuente": "fd",
+            "escudo_local": home.get("crest") or "", "escudo_visita": away.get("crest") or "",
+            "logo_liga": logo_liga(liga_id)})
     return por_dia
 
 
@@ -391,11 +393,20 @@ def enriquecer(p, ligas_t):
         r = buscar_equipo(t, p.get(lado, ""))
         if r:
             p["pos_" + lado] = r.get("pos")
-            if r.get("escudo"):
+            actual = p.get("escudo_" + lado) or ""
+            if r.get("escudo") and (not actual or actual.endswith(".svg")):
                 p["escudo_" + lado] = r["escudo"]
 
 
 # ---------- partidos ----------
+MEDIA = "https://media.api-sports.io/football/"
+
+
+def logo_liga(liga_id):
+    """Logo PNG de la liga (el CDN de imágenes no gasta peticiones de la API)."""
+    return MEDIA + f"leagues/{liga_id}.png" if liga_id and liga_id < FD_ID_BASE else ""
+
+
 CAMPOS_ANALISIS = ("p1", "px", "p2", "xg_local", "xg_visita", "mercados", "marcadores", "pick", "consejo")
 
 
@@ -406,7 +417,10 @@ def base(f):
             "hora": fx["date"][11:16], "local": tm["home"]["name"], "visita": tm["away"]["name"],
             "id_local": tm["home"]["id"], "id_visita": tm["away"]["id"],
             "estado_partido": fx["status"]["short"],
-            "goles_local": f["goals"]["home"], "goles_visita": f["goals"]["away"]}
+            "goles_local": f["goals"]["home"], "goles_visita": f["goals"]["away"],
+            "escudo_local": tm["home"].get("logo") or MEDIA + f'teams/{tm["home"]["id"]}.png',
+            "escudo_visita": tm["away"].get("logo") or MEDIA + f'teams/{tm["away"]["id"]}.png',
+            "logo_liga": lg.get("logo") or logo_liga(lg["id"])}
 
 
 def sin_analisis(p):
