@@ -1,16 +1,35 @@
-import os, json, urllib.request
-from collections import Counter
-key = os.environ.get("HL_KEY", "")
-def g(q):
-    req = urllib.request.Request("https://soccer.highlightly.net/highlights?" + q, headers={"x-rapidapi-key": key, "User-Agent": "RadarDePartidos"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.headers.get("x-ratelimit-requests-remaining"), json.loads(r.read())
-for q in ["date=2026-11-30&timezone=America/Bogota&limit=40&homeTeamName=Lecce", "date=2026-11-30&timezone=America/Bogota&limit=40&offset=0"]:
-    try:
-        h, d = g(q)
-        print("HLV", q, h, d.get("pagination"), d.get("plan"))
-        print("HLV tipos", Counter((x.get("type"), x.get("source")) for x in d.get("data") or []))
-        for x in (d.get("data") or [])[:6]:
-            print("HLV x", x.get("type"), x.get("source"), x.get("url"), x["match"]["homeTeam"]["name"], "-", x["match"]["awayTeam"]["name"], x["match"]["league"]["name"])
-    except Exception as e:
-        print("HLV", q, "error", e, getattr(e, "read", lambda: b"")()[:300])
+import os, json, urllib.request, urllib.parse
+k = os.environ.get("ODDS_KEY", "")
+print("OP key", bool(k), len(k))
+B = "https://api.oddspapi.io/v4/"
+def g(path, **q):
+    q["apiKey"] = k
+    with urllib.request.urlopen(B + path + "?" + urllib.parse.urlencode(q), timeout=60) as r:
+        return json.loads(r.read())
+try:
+    print("OP account", json.dumps(g("account"))[:600])
+except Exception as e: print("OP account err", e, getattr(e,"read",lambda:b"")()[:300])
+try:
+    ts = g("tournaments", sportId=10)
+    print("OP ntorneos", len(ts), json.dumps(ts[0])[:400])
+    for t in ts:
+        n = (t.get("tournamentName") or "") + " | " + str(t.get("categoryName"))
+        if any(x in n for x in ["Primera A", "Colombia", "Serie A", "Premier League", "LaLiga", "Bundesliga", "Ligue 1", "Libertadores", "Champions"]):
+            print("OP t", t.get("tournamentId"), n, t.get("upcomingFixtures"), t.get("liveFixtures"))
+except Exception as e: print("OP torneos err", e, getattr(e,"read",lambda:b"")()[:300])
+try:
+    d = g("odds-by-tournaments", tournamentIds="17", bookmaker="bet365")
+    print("OP nfix", len(d))
+    f = d[0]
+    print("OP fkeys", list(f.keys()))
+    print("OP f", {x: f.get(x) for x in f if x != "bookmakerOdds"})
+    bo = f.get("bookmakerOdds", {})
+    for slug, v in bo.items():
+        print("OP slug", slug, list(v.keys()))
+        for mid, m in list(v.get("markets", {}).items())[:12]:
+            outs = {oid: (o.get("players", {}).get("0", {}).get("price"), o.get("players", {}).get("0", {}).get("bookmakerOutcomeId")) for oid, o in m.get("outcomes", {}).items()}
+            print("OP m", mid, m.get("bookmakerMarketId"), outs)
+except Exception as e: print("OP odds err", e, getattr(e,"read",lambda:b"")()[:300])
+try:
+    print("OP account2", json.dumps(g("account"))[:300])
+except Exception as e: print("OP acc2 err", e)

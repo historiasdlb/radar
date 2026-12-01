@@ -10,3 +10,4 @@ jobs:
       - run: python probar.py
         env:
           HL_KEY: ${{ secrets.HL_KEY }}
+          ODDS_KEY: ${{ secrets.ODDS_KEY }}
