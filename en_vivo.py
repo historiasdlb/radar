@@ -700,7 +700,7 @@ def main():
 
     otros = cuotas(dia, vivo, ahora, parecido, cargar, guardar, BOGOTA)   # cuotas reales, 1 vez al dia
     otros += sportscore(dia, vivo, ahora)            # gratis y sin cuota: cada 5 min
-    otros = api_futbol(dia, vivo, ahora)
+    otros += api_futbol(dia, vivo, ahora)
     otros += videos(dia, vivo, ahora)              # goles y resumen en video
     otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
 

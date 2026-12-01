@@ -4,7 +4,7 @@
 #   - cada consulta trae TODA una tanda de hasta 5 torneos (odds-by-tournaments);
 #   - la lista de torneos, mercados y equipos se guarda en op_cache.json y se renueva cada semana.
 # La clave va en el secreto ODDS_KEY de GitHub. Nunca dentro de la app.
-import json, os, urllib.parse, urllib.request
+import json, os, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 OP = "https://api.oddspapi.io/v4/"
@@ -27,6 +27,7 @@ PAISES = {"World": "International", "USA": "USA", "South-Korea": "Republic of Ko
 
 def _get(path, uso, **q):
     q["apiKey"] = os.environ["ODDS_KEY"]
+    time.sleep(2.5)                     # OddsPapi pide esperar entre consultas (si no, error 429)
     uso["usadas"] = uso.get("usadas", 0) + 1
     with urllib.request.urlopen(OP + path + "?" + urllib.parse.urlencode(q), timeout=90) as r:
         return json.loads(r.read().decode("utf-8"))
@@ -110,6 +111,12 @@ def cuotas(dia, vivo, ahora, parecido, cargar, guardar, BOGOTA):
                 fixtures += _get("odds-by-tournaments", uso, tournamentIds=",".join(map(str, tanda)), bookmaker=CASA)
             except Exception as e:
                 print("Aviso OddsPapi", tanda, e)
+                if "429" in str(e):
+                    time.sleep(8)
+                    try:
+                        fixtures += _get("odds-by-tournaments", uso, tournamentIds=",".join(map(str, tanda)), bookmaker=CASA)
+                    except Exception as e2:
+                        print("Aviso OddsPapi reintento", e2)
         eq = c["equipos"]
         for tid in orden:
             for p in por_torneo[tid]:
