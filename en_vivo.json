@@ -1281,13 +1281,13 @@
   },
   "1653376": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 52,
    "gl": 0,
    "gv": 0
   },
   "1648038": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 1
   },
@@ -1304,7 +1304,7 @@
   "ultima": "2026-12-01T18:05:11.342070-05:00",
   "quedan": 42
  },
- "actualizado": "18:05",
+ "actualizado": "18:10",
  "hl": {
   "dia": "2026-12-01",
   "usadas": 54,
@@ -1313,8 +1313,8 @@
   "quedan": 39
  },
  "ss": {
-  "ultima": "2026-12-01T18:05:11.342070-05:00",
-  "leidos": 206
+  "ultima": "2026-12-01T18:10:11.968289-05:00",
+  "leidos": 207
  },
  "videos": {
   "ayer": true,
