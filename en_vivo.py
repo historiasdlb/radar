@@ -270,6 +270,7 @@ def cerrar_historial(dia, hoy):
 
 
 # ---------- marcadores de las ligas que ESPN no cubre (API-Football, 1 consulta trae todo el dia) ----------
+SS_CUBRE = set()           # partidos que SportScore ya sigue: no se gasta cuota de las otras en ellos
 API_FUTBOL = "https://v3.football.api-sports.io/fixtures"
 API_TOPE_DIA = 85          # maximo al dia desde aqui (el plan gratis da 100 y el robot diario usa unas 10)
 API_RESERVA = 12           # nunca se baja de esto: queda para el robot de medianoche
@@ -289,7 +290,7 @@ def api_futbol(dia, vivo, ahora):
     for p in dia["partidos"]:
         if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
             continue
-        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")):
+        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")) or p.get("id") in SS_CUBRE:
             continue                                  # de esos se encarga ESPN
         try:
             inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
@@ -382,7 +383,7 @@ def highlightly(dia, vivo, ahora):
     for p in dia["partidos"]:
         if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
             continue
-        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")):
+        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")) or p.get("id") in SS_CUBRE:
             continue
         try:
             inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
@@ -480,6 +481,101 @@ def highlightly(dia, vivo, ahora):
     return cambios
 
 
+SS_URL = "https://sportscore.com/api/v1/fixtures/"   # gratis, sin clave (pide el enlace "Powered by SportScore" en la app)
+
+
+def _ss_estado(m):
+    st, tx = (m.get("status") or "").lower(), (m.get("status_text") or "").lower()
+    if "postpon" in tx: return "PST"
+    if "cancel" in tx: return "CANC"
+    if "abandon" in tx or "interrupt" in tx: return "ABD"
+    if st == "live":
+        return "HT" if ("half-time" in tx or "halftime" in tx or "half time" in tx or tx == "ht") else "LIVE"
+    if st == "finished":
+        if "pen" in tx: return "PEN"
+        if "extra" in tx or "aet" in tx: return "AET"
+        return "FT"
+    return None
+
+
+def sportscore(dia, vivo, ahora):
+    """Tercera fuente: SportScore (sin cuota diaria fija). Una consulta de los que estan en vivo
+    y, si hace falta cerrar partidos, otra de los terminados del dia. Devuelve cuantos cambiaron."""
+    hoy = ahora.strftime("%Y-%m-%d")
+    pendientes = []
+    for p in dia["partidos"]:
+        if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
+            continue
+        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")) or p.get("id") in SS_CUBRE:
+            continue
+        try:
+            inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+        except Exception:
+            continue
+        if inicio <= ahora <= inicio + timedelta(hours=API_HORAS_ATRAS):
+            pendientes.append((p, inicio))
+    if not pendientes:
+        return 0
+    consultas = ["status=live"]
+    fechas = sorted({(i + timedelta(minutes=85)).astimezone(timezone.utc).strftime("%Y-%m-%d")
+                     for p, i in pendientes if ahora - i > timedelta(minutes=85)})
+    consultas += [f"status=finished&date={f}" for f in fechas]
+    partidos = []
+    for q in consultas:
+        try:
+            req = urllib.request.Request(f"{SS_URL}?sport=football&limit=200&{q}",
+                                         headers={"User-Agent": "Mozilla/5.0 RadarDePartidos"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                partidos += json.loads(r.read().decode("utf-8")).get("matches") or []
+        except Exception as e:
+            print("Aviso SportScore", q, e)
+    if not partidos:
+        return 0
+    vivo["ss"] = {"ultima": ahora.isoformat(), "leidos": len(partidos)}
+
+    cambios = 0
+    for p, inicio in pendientes:
+        mejor, nota = None, 0
+        for m in partidos:
+            try:
+                ini = datetime.fromisoformat(m["time"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            if abs((ini - inicio).total_seconds()) > 1800:
+                continue
+            n = min(parecido(p.get("local"), m.get("home")), parecido(p.get("visita"), m.get("away")))
+            if n > nota:
+                mejor, nota = m, n
+        if not mejor or nota < 0.6:
+            continue
+        est = _ss_estado(mejor)
+        if not est:
+            continue
+        SS_CUBRE.add(p.get("id"))
+        gl = gv = None
+        try:
+            gl, gv = int(mejor["home_score"]), int(mejor["away_score"])
+        except Exception:
+            pass
+        minuto = mejor.get("live_minute") if est == "LIVE" else None
+        if isinstance(minuto, str) and minuto.isdigit():
+            minuto = int(minuto)
+        if est == p.get("estado_partido") and gl == p.get("goles_local") and gv == p.get("goles_visita") \
+                and (minuto is None or minuto == p.get("minuto")):
+            continue
+        p["estado_partido"] = est
+        if minuto is not None:
+            p["minuto"] = minuto
+        if gl is not None:
+            p["goles_local"], p["goles_visita"] = gl, gv
+        if p.get("pick") and est in FINAL and gl is not None:
+            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+        vivo["partidos"][str(p["id"])] = {"estado": est, "minuto": p.get("minuto"), "gl": gl, "gv": gv}
+        cambios += 1
+    print(f"SportScore: {cambios} marcadores ({len(partidos)} partidos leidos)")
+    return cambios
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -492,6 +588,7 @@ def main():
     if vivo.get("fecha") != hoy:
         vivo = {"fecha": hoy, "partidos": {}}
 
+    otros = sportscore(dia, vivo, ahora)            # gratis y sin cuota: cada 5 min
     otros = api_futbol(dia, vivo, ahora)
     otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
 
@@ -514,7 +611,7 @@ def main():
         if otros:
             guardar(ruta_dia, dia, ascii_=False)
             vivo["actualizado"] = ahora.strftime("%H:%M")
-        if vivo.get("api") or vivo.get("hl"):
+        if vivo.get("api") or vivo.get("hl") or vivo.get("ss"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)          # por si hay picks de partidos ya terminados sin marcar
@@ -557,7 +654,7 @@ def main():
         print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
 
     if not cambios and not otros:
-        if vivo.get("api") or vivo.get("hl"):
+        if vivo.get("api") or vivo.get("hl") or vivo.get("ss"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)
@@ -577,7 +674,7 @@ def main():
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
     guardar("en_vivo.json", vivo, indent=1)
-    print(f"Listo: {cambios} marcadores de ESPN y {otros} de API-Football/Highlightly.")
+    print(f"Listo: {cambios} marcadores de ESPN y {otros} de SportScore/API-Football/Highlightly.")
 
 
 if __name__ == "__main__":
