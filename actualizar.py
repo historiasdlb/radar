@@ -393,6 +393,7 @@ def enriquecer(p, ligas_t):
         r = buscar_equipo(t, p.get(lado, ""))
         if r:
             p["pos_" + lado] = r.get("pos")
+            p["stats_" + lado] = {k: r.get(k, 0) for k in ("pos", "pj", "pg", "pe", "pp", "gf", "gc", "pts")}
             actual = p.get("escudo_" + lado) or ""
             if r.get("escudo") and (not actual or actual.endswith(".svg")):
                 p["escudo_" + lado] = r["escudo"]
