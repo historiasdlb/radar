@@ -898,8 +898,8 @@
   "1648188": {
    "estado": "LIVE",
    "minuto": "PEN",
-   "gl": 6,
-   "gv": 6
+   "gl": 7,
+   "gv": 8
   },
   "1648197": {
    "estado": "FT",
@@ -928,8 +928,8 @@
   "1648187": {
    "estado": "LIVE",
    "minuto": "PEN",
-   "gl": 5,
-   "gv": 5
+   "gl": 9,
+   "gv": 9
   },
   "1648190": {
    "estado": "FT",
@@ -1095,7 +1095,7 @@
   },
   "1564441": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
@@ -1203,13 +1203,13 @@
   },
   "1564450": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "1639884": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
@@ -1221,61 +1221,61 @@
   },
   "1651663": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": "90+",
    "gl": 1,
-   "gv": 2
+   "gv": 3
   },
   "1651664": {
    "estado": "LIVE",
-   "minuto": 84,
-   "gl": 3,
+   "minuto": 90,
+   "gl": 4,
    "gv": 3
   },
   "1651668": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 87,
    "gl": 2,
    "gv": 3
   },
   "1651672": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 88,
    "gl": 0,
    "gv": 2
   },
   "1651681": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": "90+",
    "gl": 0,
    "gv": 2
   },
   "1557491": {
    "estado": "LIVE",
-   "minuto": 86,
-   "gl": 1,
+   "minuto": 90,
+   "gl": 2,
    "gv": 0
   },
   "1648124": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 0,
    "gv": 2
   },
   "1648125": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 1,
    "gv": 0
   },
   "1648126": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 0,
    "gv": 0
   },
   "1645559": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   }
@@ -1286,7 +1286,7 @@
   "ultima": "2026-12-01T16:45:11.625383-05:00",
   "quedan": 50
  },
- "actualizado": "16:45",
+ "actualizado": "16:50",
  "hl": {
   "dia": "2026-12-01",
   "usadas": 42,
@@ -1295,8 +1295,8 @@
   "quedan": 51
  },
  "ss": {
-  "ultima": "2026-12-01T16:45:11.625383-05:00",
-  "leidos": 222
+  "ultima": "2026-12-01T16:50:14.907675-05:00",
+  "leidos": 217
  },
  "videos": {
   "ayer": true,
