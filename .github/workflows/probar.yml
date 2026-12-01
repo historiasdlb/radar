@@ -1,0 +1,12 @@
+name: probar
+on:
+  push:
+    branches: [probar-apis]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python probar.py
+        env:
+          HL_KEY: ${{ secrets.HL_KEY }}
