@@ -140,12 +140,15 @@ def cuotas(dia, vivo, ahora, parecido, cargar, guardar, BOGOTA):
                         mejor, nota = f, n
                 if not mejor or nota < 0.55:
                     continue
-                mk = ((mejor.get("bookmakerOdds") or {}).get(CASA) or {}).get("markets") or {}
+                bk = (mejor.get("bookmakerOdds") or {}).get(CASA) or {}
+                if bk.get("suspended"):
+                    continue
+                mk = bk.get("markets") or {}
                 cu = {}
                 for k, (mid, oid) in c["salidas"].items():
                     try:
                         precio = mk[mid]["outcomes"][oid]["players"]["0"]["price"]
-                        if precio and float(precio) > 1:
+                        if precio and float(precio) > 1.01:          # 1.01 = mercado cerrado
                             cu[k] = round(float(precio), 2)
                     except Exception:
                         pass
