@@ -361,6 +361,125 @@ def api_futbol(dia, vivo, ahora):
     return cambios
 
 
+# ---------- segunda fuente: Highlightly (100 consultas/dia gratis, datos cada minuto) ----------
+HL_URL = "https://soccer.highlightly.net/matches"
+HL_RESERVA = 3                 # se deja un poquito de margen
+HL_ESTADOS = {
+    "First half": "LIVE", "Second half": "LIVE", "Extra time": "LIVE", "Break time": "LIVE",
+    "Penalties": "LIVE", "In progress": "LIVE", "Half time": "HT",
+    "Finished": "FT", "Finished after penalties": "PEN", "Finished after extra time": "AET",
+    "Postponed": "PST", "Cancelled": "CANC", "Abandoned": "ABD", "Awarded": "AWD",
+}
+
+
+def highlightly(dia, vivo, ahora):
+    """Igual que api_futbol pero con Highlightly, con su propia cuota. Devuelve cuantos cambiaron."""
+    key = os.environ.get("HL_KEY", "")
+    if not key:
+        return 0
+    hoy = ahora.strftime("%Y-%m-%d")
+    pendientes = []
+    for p in dia["partidos"]:
+        if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
+            continue
+        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")):
+            continue
+        try:
+            inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+        except Exception:
+            continue
+        if inicio <= ahora <= inicio + timedelta(hours=API_HORAS_ATRAS):
+            pendientes.append((p, inicio))
+    if not pendientes:
+        return 0
+    ctl = vivo.get("hl") or {}
+    dia_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if ctl.get("dia") != dia_utc:
+        ctl = {"dia": dia_utc, "usadas": 0, "ultima": "", "paginas": 3}
+    libres = 100 - HL_RESERVA - ctl["usadas"]
+    if str(ctl.get("quedan", "")).isdigit():
+        libres = min(libres, int(ctl["quedan"]) - HL_RESERVA)
+    paginas = max(1, int(ctl.get("paginas", 3)))
+    vueltas = libres // paginas                     # cuantas veces mas se puede bajar el dia completo
+    if vueltas <= 0:
+        print("Highlightly: tope del dia alcanzado")
+        return 0
+    fin_dia = ahora.replace(hour=23, minute=0, second=0, microsecond=0)
+    minutos_restantes = max(30, (fin_dia - ahora).total_seconds() / 60)
+    cada = min(API_MAX_MIN, max(API_MIN_MIN, minutos_restantes / vueltas))
+    try:
+        ultima = datetime.fromisoformat(ctl["ultima"]) if ctl.get("ultima") else None
+    except Exception:
+        ultima = None
+    if ultima and ahora - ultima < timedelta(minutes=cada - 1):
+        print(f"Highlightly: siguiente consulta en {cada:.0f} min")
+        return 0
+    partidos, offset, total = [], 0, None
+    ctl["ultima"] = ahora.isoformat()
+    vivo["hl"] = ctl
+    try:
+        while total is None or offset < total:
+            req = urllib.request.Request(f"{HL_URL}?date={hoy}&timezone=America/Bogota&limit=100&offset={offset}",
+                                         headers={"x-rapidapi-key": key, "User-Agent": "RadarDePartidos"})
+            ctl["usadas"] += 1
+            with urllib.request.urlopen(req, timeout=40) as r:
+                quedan = r.headers.get("x-ratelimit-requests-remaining")
+                datos = json.loads(r.read().decode("utf-8"))
+            if quedan and quedan.isdigit():
+                ctl["quedan"] = int(quedan)
+            lote = datos.get("data") or []
+            partidos += lote
+            total = (datos.get("pagination") or {}).get("totalCount", 0)
+            if not lote or ctl.get("quedan", 99) <= HL_RESERVA:
+                break
+            offset += 100
+        ctl["paginas"] = max(1, -(-(total or 0) // 100))
+    except Exception as e:
+        print("Aviso Highlightly", e)
+        if not partidos:
+            return 0
+
+    cambios = 0
+    for p, inicio in pendientes:
+        mejor, nota = None, 0
+        for m in partidos:
+            try:
+                ini = datetime.fromisoformat(m["date"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            if abs((ini - inicio).total_seconds()) > 1800:
+                continue
+            n = min(parecido(p.get("local"), m["homeTeam"]["name"]), parecido(p.get("visita"), m["awayTeam"]["name"]))
+            if n > nota:
+                mejor, nota = m, n
+        if not mejor or nota < 0.6:
+            continue
+        st = mejor.get("state") or {}
+        est = HL_ESTADOS.get(st.get("description"))
+        if not est:
+            continue                                  # todavia no empieza
+        gl = gv = None
+        try:
+            gl, gv = [int(x) for x in ((st.get("score") or {}).get("current") or "").split("-")]
+        except Exception:
+            pass
+        minuto = st.get("clock")
+        if est == p.get("estado_partido") and gl == p.get("goles_local") and gv == p.get("goles_visita") \
+                and minuto == p.get("minuto"):
+            continue
+        p["estado_partido"] = est
+        if minuto is not None:
+            p["minuto"] = minuto
+        if gl is not None:
+            p["goles_local"], p["goles_visita"] = gl, gv
+        if p.get("pick") and est in FINAL and gl is not None:
+            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+        vivo["partidos"][str(p["id"])] = {"estado": est, "minuto": p.get("minuto"), "gl": gl, "gv": gv}
+        cambios += 1
+    print(f"Highlightly: {cambios} marcadores ({len(partidos)} partidos leidos, quedan {ctl.get('quedan')} consultas)")
+    return cambios
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -374,6 +493,7 @@ def main():
         vivo = {"fecha": hoy, "partidos": {}}
 
     otros = api_futbol(dia, vivo, ahora)
+    otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
 
     # partidos de ligas conocidas que ya empezaron y no han terminado
     revisar = {}
@@ -394,7 +514,7 @@ def main():
         if otros:
             guardar(ruta_dia, dia, ascii_=False)
             vivo["actualizado"] = ahora.strftime("%H:%M")
-        if vivo.get("api"):
+        if vivo.get("api") or vivo.get("hl"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)          # por si hay picks de partidos ya terminados sin marcar
@@ -437,7 +557,7 @@ def main():
         print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
 
     if not cambios and not otros:
-        if vivo.get("api"):
+        if vivo.get("api") or vivo.get("hl"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)
@@ -457,7 +577,7 @@ def main():
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
     guardar("en_vivo.json", vivo, indent=1)
-    print(f"Listo: {cambios} marcadores de ESPN y {otros} de API-Football.")
+    print(f"Listo: {cambios} marcadores de ESPN y {otros} de API-Football/Highlightly.")
 
 
 if __name__ == "__main__":
