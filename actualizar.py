@@ -344,8 +344,9 @@ def parecido(a, b):
 
 def cargar_ligas():
     datos = cargar("ligas.json", {"ligas": []})
+    extra = cargar("ligas_extra.json", {"ligas": []})      # ligas solo para calcular picks (tablas.py)
     salida = {}
-    for l in datos.get("ligas", []):
+    for l in datos.get("ligas", []) + extra.get("ligas", []):
         filas = [r for g in l.get("grupos", []) for r in g]
         jug = sum(r.get("pj") or 0 for r in filas)
         goles = sum(r.get("gf") or 0 for r in filas)
