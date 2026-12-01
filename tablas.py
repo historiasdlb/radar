@@ -35,7 +35,7 @@ LIGAS = [
 ]
 
 
-# Ligas extra: solo sirven para calcular picks (y escudos/posiciones); NO salen en la pestana Ligas de la app.
+# Ligas extra: salen en la pestana Ligas y tambien sirven para calcular picks.
 # (id de liga en API-Football, nombre, codigo ESPN). Si ESPN no tiene una, se salta sola.
 LIGAS_EXTRA = [
     (41, "League One", "eng.3"), (42, "League Two", "eng.4"), (43, "National League", "eng.5"),
@@ -56,6 +56,9 @@ LIGAS_EXTRA = [
     (323, "Indian Super League", "ind.1"), (274, "Liga 1 Indonesia", "idn.1"),
     (296, "Thai League", "tha.1"), (305, "Qatar Stars League", "qat.1"),
 ]
+
+
+PAIS_EXTRA = {'eng.3': 'Inglaterra', 'eng.4': 'Inglaterra', 'eng.5': 'Inglaterra', 'ger.2': 'Alemania', 'ger.3': 'Alemania', 'esp.2': 'España', 'ita.2': 'Italia', 'fra.2': 'Francia', 'tur.1': 'Turquía', 'sco.1': 'Escocia', 'bel.1': 'Bélgica', 'gre.1': 'Grecia', 'sui.1': 'Suiza', 'aut.1': 'Austria', 'den.1': 'Dinamarca', 'nor.1': 'Noruega', 'swe.1': 'Suecia', 'rus.1': 'Rusia', 'jpn.1': 'Japón', 'kor.1': 'Corea del Sur', 'chn.1': 'China', 'aus.1': 'Australia', 'bra.2': 'Brasil', 'sau.1': 'Arabia Saudita', 'ned.2': 'Países Bajos', 'por.2': 'Portugal', 'uefa.europa': 'Europa', 'uefa.europa.conf': 'Europa', 'conmebol.libertadores': 'Sudamérica', 'conmebol.sudamericana': 'Sudamérica', 'col.2': 'Colombia', 'arg.2': 'Argentina', 'pol.1': 'Polonia', 'cze.1': 'Chequia', 'cro.1': 'Croacia', 'srb.1': 'Serbia', 'rou.1': 'Rumania', 'ukr.1': 'Ucrania', 'egy.1': 'Egipto', 'rsa.1': 'Sudáfrica', 'usa.usl.1': 'Estados Unidos', 'ind.1': 'India', 'idn.1': 'Indonesia', 'tha.1': 'Tailandia', 'qat.1': 'Catar'}
 
 
 def bajar(url, headers=None):
@@ -169,20 +172,9 @@ def main():
             print(f"Aviso {nombre} ({codigo}): {e}")
             if liga_id in anterior and anterior[liga_id].get("grupos"):
                 salida.append(anterior[liga_id])      # se deja la tabla de ayer
-    if not salida:
-        print("No se obtuvo ninguna tabla; se deja ligas.json como estaba.")
-    else:
-        tmp = "ligas.json.tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": salida}, f,
-                      ensure_ascii=False, separators=(",", ":"))
-        os.replace(tmp, "ligas.json")
-        print(f"Listo: {len(salida)} ligas en ligas.json")
-
-    # ligas extra (solo para picks): archivo aparte, no toca ligas.json
+    # ligas extra (ESPN, gratis)
     try:
-        ant_x = {l["liga"]: l for l in (json.load(open("ligas_extra.json", encoding="utf-8")) if os.path.exists("ligas_extra.json")
-                                         else {"ligas": []}).get("ligas", [])}
+        ant_x = anterior
     except Exception:
         ant_x = {}
     extra = []
@@ -192,19 +184,26 @@ def main():
             time.sleep(0.5)
             if not grupos:
                 raise RuntimeError("tabla vacia")
-            extra.append({"liga": liga_id, "nombre": nombre, "pais": "", "temporada": temporada or ahora.year,
+            extra.append({"liga": liga_id, "nombre": nombre, "pais": PAIS_EXTRA.get(codigo, ""), "temporada": temporada or ahora.year,
                           "actualizado": hoy, "fuente": "espn", "grupos": grupos})
             print(f"[extra] {nombre}: {sum(len(g) for g in grupos)} equipos")
         except Exception as e:
             print(f"Aviso extra {nombre} ({codigo}): {e}")
             if liga_id in ant_x and ant_x[liga_id].get("grupos"):
                 extra.append(ant_x[liga_id])
-    if extra:
-        with open("ligas_extra.json.tmp", "w", encoding="utf-8") as f:
-            json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": extra}, f,
+    salida.extend(x for x in extra if x["liga"] not in {l["liga"] for l in salida})
+    print(f"Extra: {len(extra)} ligas")
+
+
+    if not salida:
+        print("No se obtuvo ninguna tabla; se deja ligas.json como estaba.")
+    else:
+        tmp = "ligas.json.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": salida}, f,
                       ensure_ascii=False, separators=(",", ":"))
-        os.replace("ligas_extra.json.tmp", "ligas_extra.json")
-        print(f"Listo: {len(extra)} ligas extra")
+        os.replace(tmp, "ligas.json")
+        print(f"Listo: {len(salida)} ligas en ligas.json")
 
 
 if __name__ == "__main__":
