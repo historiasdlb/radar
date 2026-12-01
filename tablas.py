@@ -35,6 +35,29 @@ LIGAS = [
 ]
 
 
+# Ligas extra: solo sirven para calcular picks (y escudos/posiciones); NO salen en la pestana Ligas de la app.
+# (id de liga en API-Football, nombre, codigo ESPN). Si ESPN no tiene una, se salta sola.
+LIGAS_EXTRA = [
+    (41, "League One", "eng.3"), (42, "League Two", "eng.4"), (43, "National League", "eng.5"),
+    (79, "2. Bundesliga", "ger.2"), (80, "3. Liga", "ger.3"), (141, "Segunda Division", "esp.2"),
+    (136, "Serie B", "ita.2"), (62, "Ligue 2", "fra.2"), (203, "Super Lig", "tur.1"),
+    (179, "Scottish Premiership", "sco.1"), (144, "Pro League", "bel.1"), (197, "Super League", "gre.1"),
+    (207, "Super League", "sui.1"), (218, "Bundesliga", "aut.1"), (119, "Superliga", "den.1"),
+    (103, "Eliteserien", "nor.1"), (113, "Allsvenskan", "swe.1"), (235, "Premier League", "rus.1"),
+    (98, "J1 League", "jpn.1"), (292, "K League 1", "kor.1"), (169, "Super League", "chn.1"),
+    (188, "A-League", "aus.1"), (72, "Serie B Brasil", "bra.2"), (307, "Saudi Pro League", "sau.1"),
+    (89, "Eerste Divisie", "ned.2"), (95, "Liga Portugal 2", "por.2"), (3, "Europa League", "uefa.europa"),
+    (848, "Conference League", "uefa.europa.conf"), (13, "Libertadores", "conmebol.libertadores"),
+    (11, "Sudamericana", "conmebol.sudamericana"), (240, "Torneo BetPlay", "col.2"),
+    (129, "Primera Nacional", "arg.2"), (106, "Ekstraklasa", "pol.1"), (345, "Czech Liga", "cze.1"),
+    (210, "HNL", "cro.1"), (286, "Super Liga", "srb.1"), (283, "Liga I", "rou.1"),
+    (333, "Premier League Ucrania", "ukr.1"), (233, "Egyptian Premier League", "egy.1"),
+    (288, "Premier Soccer League", "rsa.1"), (255, "USL Championship", "usa.usl.1"),
+    (323, "Indian Super League", "ind.1"), (274, "Liga 1 Indonesia", "idn.1"),
+    (296, "Thai League", "tha.1"), (305, "Qatar Stars League", "qat.1"),
+]
+
+
 def bajar(url, headers=None):
     h = {"User-Agent": "Mozilla/5.0"}
     h.update(headers or {})
@@ -148,13 +171,40 @@ def main():
                 salida.append(anterior[liga_id])      # se deja la tabla de ayer
     if not salida:
         print("No se obtuvo ninguna tabla; se deja ligas.json como estaba.")
-        return
-    tmp = "ligas.json.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": salida}, f,
-                  ensure_ascii=False, separators=(",", ":"))
-    os.replace(tmp, "ligas.json")
-    print(f"Listo: {len(salida)} ligas en ligas.json")
+    else:
+        tmp = "ligas.json.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": salida}, f,
+                      ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, "ligas.json")
+        print(f"Listo: {len(salida)} ligas en ligas.json")
+
+    # ligas extra (solo para picks): archivo aparte, no toca ligas.json
+    try:
+        ant_x = {l["liga"]: l for l in (json.load(open("ligas_extra.json", encoding="utf-8")) if os.path.exists("ligas_extra.json")
+                                         else {"ligas": []}).get("ligas", [])}
+    except Exception:
+        ant_x = {}
+    extra = []
+    for liga_id, nombre, codigo in LIGAS_EXTRA:
+        try:
+            temporada, grupos = tabla_espn(codigo)
+            time.sleep(0.5)
+            if not grupos:
+                raise RuntimeError("tabla vacia")
+            extra.append({"liga": liga_id, "nombre": nombre, "pais": "", "temporada": temporada or ahora.year,
+                          "actualizado": hoy, "fuente": "espn", "grupos": grupos})
+            print(f"[extra] {nombre}: {sum(len(g) for g in grupos)} equipos")
+        except Exception as e:
+            print(f"Aviso extra {nombre} ({codigo}): {e}")
+            if liga_id in ant_x and ant_x[liga_id].get("grupos"):
+                extra.append(ant_x[liga_id])
+    if extra:
+        with open("ligas_extra.json.tmp", "w", encoding="utf-8") as f:
+            json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": extra}, f,
+                      ensure_ascii=False, separators=(",", ":"))
+        os.replace("ligas_extra.json.tmp", "ligas_extra.json")
+        print(f"Listo: {len(extra)} ligas extra")
 
 
 if __name__ == "__main__":
