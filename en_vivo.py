@@ -17,6 +17,12 @@ from datetime import datetime, timedelta, timezone
 from actualizar import gana
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
+ESPN_RESUMEN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/summary?event={}"
+
+# estadisticas que se muestran en la app (nombre ESPN -> etiqueta)
+STATS = [("possessionPct", "Posesión %"), ("totalShots", "Tiros"), ("shotsOnTarget", "Tiros al arco"),
+         ("wonCorners", "Tiros de esquina"), ("foulsCommitted", "Faltas"), ("offsides", "Fueras de juego"),
+         ("yellowCards", "Amarillas"), ("redCards", "Rojas"), ("saves", "Atajadas")]
 BOGOTA = timezone(timedelta(hours=-5))
 FINAL = ("FT", "AET", "PEN")
 ANULADO = ("PST", "CANC", "ABD", "AWD", "WO")
@@ -85,6 +91,97 @@ def estado_espn(ev):
     return "NS", None
 
 
+# ---------- estadisticas y goleadores (ESPN, gratis) ----------
+def _num(v):
+    v = str(v if v is not None else "").replace("%", "").strip()
+    try:
+        f = float(v)
+        return str(int(f)) if f == int(f) else str(round(f, 1))
+    except ValueError:
+        return ""
+
+
+def stats_de(lista):
+    """[{name, displayValue}] -> {name: valor}"""
+    out = {}
+    for st in lista or []:
+        if isinstance(st, dict) and st.get("name"):
+            val = _num(st.get("displayValue", st.get("value")))
+            if val != "":
+                out[st["name"]] = val
+    return out
+
+
+def tabla_stats(sl, sv):
+    filas = []
+    for clave, etiqueta in STATS:
+        if clave in sl or clave in sv:
+            filas.append({"nombre": etiqueta, "l": sl.get(clave, "0"), "v": sv.get(clave, "0")})
+    return filas
+
+
+def tipo_evento(d, texto=""):
+    t = (texto or "").lower()
+    t = t.replace("-", " ")
+    if d.get("ownGoal") or "own goal" in t: return "autogol"
+    if "missed" in t or "saved" in t: return ""
+    if d.get("scoringPlay") or "goal" in t or "penalty   scored" in t or "penalty scored" in t:
+        return "penal" if (d.get("penaltyKick") or "penalty" in t) else "gol"
+    if d.get("redCard") or "red card" in t: return "roja"
+    if d.get("yellowCard") or "yellow card" in t: return "amarilla"
+    return ""
+
+
+def eventos_scoreboard(comp, id_local):
+    salida = []
+    for d in comp.get("details") or []:
+        if d.get("shootout"):
+            continue
+        tipo = tipo_evento(d, ((d.get("type") or {}).get("text") or ""))
+        if not tipo:
+            continue
+        atletas = d.get("athletesInvolved") or []
+        jugador = (atletas[0].get("displayName") or atletas[0].get("shortName") or "") if atletas else ""
+        equipo = str((d.get("team") or {}).get("id", ""))
+        salida.append({"min": (d.get("clock") or {}).get("displayValue", ""), "tipo": tipo,
+                       "lado": "L" if equipo == id_local else "V", "jugador": jugador or ""})
+    return salida
+
+
+def detalle_scoreboard(comp, casa, fuera):
+    id_local = str((casa.get("team") or {}).get("id", ""))
+    return {"eventos": eventos_scoreboard(comp, id_local),
+            "stats": tabla_stats(stats_de(casa.get("statistics")), stats_de(fuera.get("statistics")))}
+
+
+def detalle_resumen(codigo, evento_id):
+    """Plan B cuando el scoreboard no trae estadisticas: endpoint summary (1 llamada por partido)."""
+    req = urllib.request.Request(ESPN_RESUMEN.format(codigo, evento_id), headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        js = json.loads(r.read().decode("utf-8"))
+    comp = ((js.get("header") or {}).get("competitions") or [{}])[0]
+    lado = {str((c.get("team") or {}).get("id", "")): c.get("homeAway") for c in comp.get("competitors") or []}
+    sl, sv = {}, {}
+    for t in (js.get("boxscore") or {}).get("teams") or []:
+        st = stats_de(t.get("statistics"))
+        if lado.get(str((t.get("team") or {}).get("id", ""))) == "away" or t.get("homeAway") == "away":
+            sv = st
+        else:
+            sl = st
+    eventos = []
+    for k in js.get("keyEvents") or []:
+        ty = k.get("type") or {}
+        tipo = tipo_evento({"scoringPlay": k.get("scoringPlay")}, (ty.get("type") or "") + " " + (ty.get("text") or ""))
+        if not tipo or k.get("shootout"):
+            continue
+        part = k.get("participants") or []
+        jugador = ((part[0].get("athlete") or {}).get("displayName", "")) if part else ""
+        equipo = str((k.get("team") or {}).get("id", ""))
+        eventos.append({"min": (k.get("clock") or {}).get("displayValue", ""), "tipo": tipo,
+                        "lado": "V" if lado.get(equipo) == "away" else "L", "jugador": jugador})
+    return {"eventos": eventos, "stats": tabla_stats(sl, sv)}
+
+
 def pedir_liga(codigo, fechas):
     eventos = []
     for f in fechas:
@@ -102,8 +199,13 @@ def pedir_liga(codigo, fechas):
             gl = int(casa["score"]) if est != "NS" and str(casa.get("score", "")).isdigit() else None
             gv = int(fuera["score"]) if est != "NS" and str(fuera.get("score", "")).isdigit() else None
             nombres = lambda c: [c["team"].get(k, "") for k in ("displayName", "shortDisplayName", "name") if c["team"].get(k)]
+            try:
+                detalle = detalle_scoreboard(comp, casa, fuera)
+            except Exception:
+                detalle = {"eventos": [], "stats": []}
             salida.append({"inicio": inicio, "local": nombres(casa), "visita": nombres(fuera),
-                           "estado": est, "minuto": minuto, "gl": gl, "gv": gv})
+                           "estado": est, "minuto": minuto, "gl": gl, "gv": gv,
+                           "espn_id": ev.get("id"), "detalle": detalle})
         except Exception:
             continue
     return salida
@@ -183,13 +285,16 @@ def main():
     revisar = {}
     for p in dia["partidos"]:
         codigo = ESPN_LIGAS.get(p.get("liga_id"))
-        if not codigo or p.get("estado_partido") in FINAL + ANULADO:
+        if not codigo or p.get("estado_partido") in ANULADO:
+            continue
+        falta_detalle = p.get("estado_partido") in FINAL and "detalle" not in p
+        if p.get("estado_partido") in FINAL and not falta_detalle:
             continue
         try:
             inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
         except Exception:
             continue
-        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=4):
+        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=6 if falta_detalle else 4):
             revisar.setdefault(codigo, []).append((p, inicio.astimezone(timezone.utc)))
     if not revisar:
         marcar_dia(dia, ruta_dia)
@@ -215,6 +320,14 @@ def main():
             p["estado_partido"] = e["estado"]
             p["minuto"] = e["minuto"]
             p["goles_local"], p["goles_visita"] = e["gl"], e["gv"]
+            det = e.get("detalle") or {"eventos": [], "stats": []}
+            if e["estado"] in FINAL and not det["stats"] and e.get("espn_id"):
+                try:
+                    det = detalle_resumen(codigo, e["espn_id"])
+                except Exception as ex:
+                    print("Aviso resumen ESPN", codigo, ex)
+            if det["eventos"] or det["stats"] or e["estado"] in FINAL:
+                p["detalle"] = det
             if p.get("pick") and e["estado"] in FINAL and e["gl"] is not None:
                 p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
             vivo["partidos"][str(p["id"])] = {"estado": e["estado"], "minuto": e["minuto"],
