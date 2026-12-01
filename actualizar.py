@@ -17,7 +17,8 @@
 #   historial.json        -> picks con su resultado (pestana Aciertos)
 #   hoy.json, proximos.json -> igual que antes, para que la version vieja de la app siga funcionando
 #   tablas.json, predicciones.json -> memoria interna para no repetir consultas
-import json, math, os, glob, time, urllib.request, urllib.parse
+import json, math, os, glob, re, time, unicodedata, urllib.request, urllib.parse
+from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
 
 API = "https://v3.football.api-sports.io"
@@ -312,6 +313,88 @@ def tabla_vieja(tabla, hoy):
         return True
 
 
+# ---------- tablas gratis (ligas.json de tablas.py) ----------
+# Si los dos equipos se encuentran en la tabla de su liga, los goles esperados salen de ahi
+# (ataque y defensa de cada equipo frente al promedio de la liga). Asi no se gasta /predictions.
+RUIDO = {"fc", "cf", "cd", "sc", "ac", "afc", "club", "de", "deportivo", "atletico", "atl", "the",
+         "ca", "cs", "sd", "ud", "rc", "fk", "sk", "ss", "us", "as", "if", "bk", "sporting", "ind"}
+PJ_MINIMO = 4             # partidos jugados minimos para confiar en la tabla
+LOCALIA = 1.10            # ventaja de jugar en casa
+
+
+def limpiar(nombre):
+    s = unicodedata.normalize("NFKD", nombre or "").encode("ascii", "ignore").decode().lower()
+    palabras = [w for w in re.split(r"[^a-z0-9]+", s) if w]
+    utiles = [w for w in palabras if w not in RUIDO]
+    return " ".join(utiles or palabras)
+
+
+def parecido(a, b):
+    a, b = limpiar(a), limpiar(b)
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if (a in b or b in a) and min(len(a), len(b)) >= 4:
+        return 0.92
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def cargar_ligas():
+    datos = cargar("ligas.json", {"ligas": []})
+    salida = {}
+    for l in datos.get("ligas", []):
+        filas = [r for g in l.get("grupos", []) for r in g]
+        jug = sum(r.get("pj") or 0 for r in filas)
+        goles = sum(r.get("gf") or 0 for r in filas)
+        if filas and jug > 0 and goles > 0:
+            salida[l["liga"]] = {"filas": filas, "media": goles / jug}
+    return salida
+
+
+def buscar_equipo(tabla, nombre):
+    puntos = []
+    for r in tabla["filas"]:
+        nombres = (r.get("nombres") or []) + [r.get("equipo", "")]
+        puntos.append((max(parecido(nombre, n) for n in nombres), r))
+    puntos.sort(key=lambda x: -x[0])
+    if not puntos or puntos[0][0] < 0.75:
+        return None
+    if len(puntos) > 1 and puntos[1][0] >= puntos[0][0] - 0.03 and puntos[1][1] is not puntos[0][1]:
+        return None                       # dos equipos parecidos: mejor no adivinar
+    return puntos[0][1]
+
+
+def goles_ligas(ligas_t, p):
+    t = ligas_t.get(p["liga_id"])
+    if not t:
+        return None
+    h, a = buscar_equipo(t, p["local"]), buscar_equipo(t, p["visita"])
+    if not h or not a or h is a or (h.get("pj") or 0) < PJ_MINIMO or (a.get("pj") or 0) < PJ_MINIMO:
+        return None
+    L = t["media"]
+    def fuerza(r, campo):
+        pj = r["pj"]
+        f = ((r.get(campo) or 0) / pj) / L
+        return (pj * f + 5 * 1.0) / (pj + 5)      # se acerca al promedio cuando hay pocos partidos
+    xl = L * fuerza(h, "gf") * fuerza(a, "gc") * LOCALIA
+    xv = L * fuerza(a, "gf") * fuerza(h, "gc") / LOCALIA
+    return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
+
+
+def enriquecer(p, ligas_t):
+    """Posicion y escudo de cada equipo (para la app), si se encuentran en la tabla."""
+    t = ligas_t.get(p.get("liga_id"))
+    if not t:
+        return
+    for lado in ("local", "visita"):
+        r = buscar_equipo(t, p.get(lado, ""))
+        if r:
+            p["pos_" + lado] = r.get("pos")
+            if r.get("escudo"):
+                p["escudo_" + lado] = r["escudo"]
+
+
 # ---------- partidos ----------
 CAMPOS_ANALISIS = ("p1", "px", "p2", "xg_local", "xg_visita", "mercados", "marcadores", "pick", "consejo")
 
@@ -330,8 +413,13 @@ def sin_analisis(p):
     return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
 
 
+LIGAS_T = {}              # se llena en main() con cargar_ligas()
+
+
 def analizar(p, tablas, preds, presu):
     xg = goles_tabla(tablas.get(f'{p["liga_id"]}-{p["temporada"]}'), p["id_local"], p["id_visita"])
+    if xg is None:
+        xg = goles_ligas(LIGAS_T, p)         # tablas gratis: 0 consultas
     consejo = ""
     if xg is None:
         fid = str(p["id"])
@@ -377,6 +465,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
     previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
     partidos = []
     for p in registros:
+        enriquecer(p, LIGAS_T)
         if p["principal"] and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
             if congelado and viejo and viejo.get("pick"):
@@ -474,6 +563,9 @@ def main():
     ayer = (ahora - timedelta(days=1)).strftime("%Y-%m-%d")
     fechas = [(ahora + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(DIAS_BARRA)]
 
+    global LIGAS_T
+    LIGAS_T = cargar_ligas()
+    print(f"Tablas gratis disponibles: {len(LIGAS_T)} ligas")
     tablas = cargar("tablas.json", {})
     preds = cargar("predicciones.json", {})
     hist = cargar("historial.json", {"picks": [], "resumen": {}})
