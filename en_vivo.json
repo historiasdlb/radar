@@ -1,80 +1,36 @@
 {
- "fecha": "2026-11-29",
+ "fecha": "2026-11-30",
  "partidos": {
-  "1575230": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 2
-  },
-  "1550209": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 0
-  },
-  "1552833": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 3
-  },
-  "1570471": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 4
-  },
-  "1575233": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 2
-  },
-  "1570465": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 5
-  },
-  "1552836": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 2
-  },
-  "1557477": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 2
-  },
-  "1575232": {
+  "1550208": {
    "estado": "FT",
    "minuto": 90,
    "gl": 0,
-   "gv": 4
+   "gv": 1
   },
-  "1550207": {
+  "1570467": {
+   "estado": "FT",
+   "minuto": 90,
+   "gl": 0,
+   "gv": 0
+  },
+  "1575547": {
    "estado": "FT",
    "minuto": 90,
    "gl": 4,
    "gv": 0
   },
-  "1570464": {
+  "1575548": {
    "estado": "FT",
    "minuto": 90,
    "gl": 1,
-   "gv": 2
+   "gv": 1
   },
-  "1651154": {
+  "1639841": {
    "estado": "FT",
    "minuto": 90,
    "gl": 1,
-   "gv": 0
+   "gv": 3
   }
  },
- "actualizado": "03:27",
- "quedan": 98,
- "quedan_dia": "2026-11-30"
+ "actualizado": "20:27"
 }
