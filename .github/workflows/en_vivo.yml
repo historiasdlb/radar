@@ -20,7 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pedir marcadores (ESPN, gratis)
+      - name: Pedir marcadores (ESPN gratis + API-Football para otras ligas)
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
         run: python en_vivo.py
       - name: Guardar marcadores
         run: |

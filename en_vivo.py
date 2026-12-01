@@ -269,6 +269,87 @@ def cerrar_historial(dia, hoy):
         print("Aciertos actualizados en historial.json")
 
 
+# ---------- marcadores de las ligas que ESPN no cubre (API-Football, 1 consulta trae todo el dia) ----------
+API_FUTBOL = "https://v3.football.api-sports.io/fixtures"
+API_CADA_MIN = 30          # una consulta cada 30 min como maximo
+API_TOPE_DIA = 30          # maximo de consultas al dia desde aqui (el plan gratis da 100 y el robot diario usa unas 10)
+EN_JUEGO_API = ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP")
+
+
+def api_futbol(dia, vivo, ahora):
+    """Pone estado y goles a los partidos que no salen en ESPN. Devuelve cuantos cambiaron."""
+    key = os.environ.get("API_KEY", "")
+    if not key:
+        return 0
+    hoy = ahora.strftime("%Y-%m-%d")
+    pendientes = []
+    for p in dia["partidos"]:
+        if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
+            continue
+        if p.get("espn") or ESPN_LIGAS.get(p.get("liga_id")):
+            continue                                  # de esos se encarga ESPN
+        try:
+            inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+        except Exception:
+            continue
+        if inicio <= ahora:
+            pendientes.append(p)
+    if not pendientes:
+        return 0
+    if 23 <= ahora.hour or ahora.hour < 1:          # se deja libre la cuota para el robot de medianoche
+        return 0
+    ctl = vivo.get("api") or {}
+    dia_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if ctl.get("dia") != dia_utc:
+        ctl = {"dia": dia_utc, "usadas": 0, "ultima": ""}
+    try:
+        ultima = datetime.fromisoformat(ctl["ultima"]) if ctl.get("ultima") else None
+    except Exception:
+        ultima = None
+    if ultima and ahora - ultima < timedelta(minutes=API_CADA_MIN - 2):
+        return 0
+    if ctl["usadas"] >= API_TOPE_DIA:
+        print("API-Football: tope del dia alcanzado")
+        return 0
+    try:
+        req = urllib.request.Request(f"{API_FUTBOL}?date={hoy}&timezone=America/Bogota",
+                                     headers={"x-apisports-key": key})
+        ctl["usadas"] += 1
+        ctl["ultima"] = ahora.isoformat()
+        vivo["api"] = ctl
+        with urllib.request.urlopen(req, timeout=30) as r:
+            quedan = r.headers.get("x-ratelimit-requests-remaining")
+            datos = json.loads(r.read().decode("utf-8"))
+        if quedan is not None and quedan.isdigit() and int(quedan) < 25:
+            ctl["usadas"] = API_TOPE_DIA            # se guarda el resto para el robot diario
+        if datos.get("errors"):
+            print("API-Football:", datos["errors"])
+            return 0
+    except Exception as e:
+        print("Aviso API-Football", e)
+        return 0
+    por_id = {f["fixture"]["id"]: f for f in datos.get("response", [])}
+    cambios = 0
+    for p in pendientes:
+        f = por_id.get(p.get("id"))
+        if not f:
+            continue
+        est = f["fixture"]["status"]["short"]
+        gl, gv = f["goals"]["home"], f["goals"]["away"]
+        if est in ("NS", "TBD") or (est == p.get("estado_partido") and gl == p.get("goles_local")
+                                    and gv == p.get("goles_visita")):
+            continue
+        p["estado_partido"] = "LIVE" if est in EN_JUEGO_API and est != "HT" else est
+        p["minuto"] = f["fixture"]["status"].get("elapsed")
+        p["goles_local"], p["goles_visita"] = gl, gv
+        if p.get("pick") and est in FINAL and gl is not None:
+            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+        vivo["partidos"][str(p["id"])] = {"estado": p["estado_partido"], "minuto": p["minuto"], "gl": gl, "gv": gv}
+        cambios += 1
+    print(f"API-Football: {cambios} marcadores de otras ligas (quedan {quedan} consultas hoy)")
+    return cambios
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -280,6 +361,8 @@ def main():
     vivo = cargar("en_vivo.json", {})
     if vivo.get("fecha") != hoy:
         vivo = {"fecha": hoy, "partidos": {}}
+
+    otros = api_futbol(dia, vivo, ahora)
 
     # partidos de ligas conocidas que ya empezaron y no han terminado
     revisar = {}
@@ -297,9 +380,14 @@ def main():
         if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=14 if falta_detalle else 4):
             revisar.setdefault(codigo, []).append((p, inicio.astimezone(timezone.utc)))
     if not revisar:
+        if otros:
+            guardar(ruta_dia, dia, ascii_=False)
+            vivo["actualizado"] = ahora.strftime("%H:%M")
+        if vivo.get("api"):
+            guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)          # por si hay picks de partidos ya terminados sin marcar
-        print("No hay partidos en juego ahora.")
+        print("No hay partidos de ESPN en juego ahora.")
         return
 
     fechas = [ahora.strftime("%Y%m%d")]
@@ -337,7 +425,9 @@ def main():
             cambios += 1
         print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
 
-    if not cambios:
+    if not cambios and not otros:
+        if vivo.get("api"):
+            guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)
         print("ESPN no devolvio marcadores para nuestros partidos.")
@@ -356,7 +446,7 @@ def main():
 
     vivo["actualizado"] = ahora.strftime("%H:%M")
     guardar("en_vivo.json", vivo, indent=1)
-    print(f"Listo: {cambios} marcadores actualizados (0 consultas de API-Football).")
+    print(f"Listo: {cambios} marcadores de ESPN y {otros} de API-Football.")
 
 
 if __name__ == "__main__":
