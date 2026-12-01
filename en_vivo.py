@@ -294,7 +294,7 @@ def main():
             inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
         except Exception:
             continue
-        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=6 if falta_detalle else 4):
+        if inicio - timedelta(minutes=5) <= ahora <= inicio + timedelta(hours=14 if falta_detalle else 4):
             revisar.setdefault(codigo, []).append((p, inicio.astimezone(timezone.utc)))
     if not revisar:
         marcar_dia(dia, ruta_dia)
