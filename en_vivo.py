@@ -271,8 +271,11 @@ def cerrar_historial(dia, hoy):
 
 # ---------- marcadores de las ligas que ESPN no cubre (API-Football, 1 consulta trae todo el dia) ----------
 API_FUTBOL = "https://v3.football.api-sports.io/fixtures"
-API_CADA_MIN = 15          # una consulta cada 15 min como maximo (igual que el disparador)
-API_TOPE_DIA = 50          # maximo al dia desde aqui; ademas se frena si quedan menos de 30 (el robot diario usa unas 10)
+API_TOPE_DIA = 85          # maximo al dia desde aqui (el plan gratis da 100 y el robot diario usa unas 10)
+API_RESERVA = 12           # nunca se baja de esto: queda para el robot de medianoche
+API_MIN_MIN = 5            # lo mas seguido que se pregunta (si hay cuota de sobra)
+API_MAX_MIN = 20           # lo mas espaciado (si queda poca cuota)
+API_HORAS_ATRAS = 6        # se sigue preguntando por partidos que empezaron hasta hace 6 h
 EN_JUEGO_API = ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP")
 
 
@@ -292,7 +295,7 @@ def api_futbol(dia, vivo, ahora):
             inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
         except Exception:
             continue
-        if inicio <= ahora:
+        if inicio <= ahora <= inicio + timedelta(hours=API_HORAS_ATRAS):
             pendientes.append(p)
     if not pendientes:
         return 0
@@ -306,10 +309,18 @@ def api_futbol(dia, vivo, ahora):
         ultima = datetime.fromisoformat(ctl["ultima"]) if ctl.get("ultima") else None
     except Exception:
         ultima = None
-    if ultima and ahora - ultima < timedelta(minutes=API_CADA_MIN - 2):
-        return 0
-    if ctl["usadas"] >= API_TOPE_DIA:
+    # la cuota que queda se reparte en lo que falta del dia: con mucha cuota se pregunta seguido
+    libres = API_TOPE_DIA - ctl["usadas"]
+    if str(ctl.get("quedan", "")).isdigit():
+        libres = min(libres, int(ctl["quedan"]) - API_RESERVA)
+    if libres <= 0:
         print("API-Football: tope del dia alcanzado")
+        return 0
+    fin_dia = ahora.replace(hour=23, minute=0, second=0, microsecond=0)
+    minutos_restantes = max(30, (fin_dia - ahora).total_seconds() / 60)
+    cada = min(API_MAX_MIN, max(API_MIN_MIN, minutos_restantes / libres))
+    if ultima and ahora - ultima < timedelta(minutes=cada - 1):
+        print(f"API-Football: siguiente consulta en {cada:.0f} min (quedan {libres} para hoy)")
         return 0
     try:
         req = urllib.request.Request(f"{API_FUTBOL}?date={hoy}&timezone=America/Bogota",
@@ -320,8 +331,8 @@ def api_futbol(dia, vivo, ahora):
         with urllib.request.urlopen(req, timeout=30) as r:
             quedan = r.headers.get("x-ratelimit-requests-remaining")
             datos = json.loads(r.read().decode("utf-8"))
-        if quedan is not None and quedan.isdigit() and int(quedan) < 30:
-            ctl["usadas"] = API_TOPE_DIA            # se guarda el resto para el robot diario
+        if quedan is not None and quedan.isdigit():
+            ctl["quedan"] = int(quedan)
         if datos.get("errors"):
             print("API-Football:", datos["errors"])
             return 0
