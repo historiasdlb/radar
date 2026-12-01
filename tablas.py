@@ -56,6 +56,8 @@ def tabla_fd(codigo):
             eq = t.get("team") or {}
             g.append({"pos": t.get("position"), "id": eq.get("id"),
                       "equipo": eq.get("shortName") or eq.get("name") or "",
+                      "nombres": [n for n in (eq.get("name"), eq.get("shortName"), eq.get("tla")) if n],
+                      "escudo": eq.get("crest") or "",
                       "pj": t.get("playedGames"), "pg": t.get("won"), "pe": t.get("draw"), "pp": t.get("lost"),
                       "gf": t.get("goalsFor"), "gc": t.get("goalsAgainst"),
                       "pts": t.get("points"), "dg": t.get("goalDifference"),
@@ -92,8 +94,12 @@ def tabla_espn(codigo):
             for s in e.get("stats", []):
                 if s.get("name") is not None and s.get("value") is not None:
                     stats[s["name"]] = s["value"]
+            logos = eq.get("logos") or []
             filas.append({"pos": _num(stats, "rank"), "id": eq.get("id"),
                           "equipo": eq.get("shortDisplayName") or eq.get("displayName") or eq.get("name") or "",
+                          "nombres": [n for n in (eq.get("displayName"), eq.get("shortDisplayName"), eq.get("name"),
+                                                  eq.get("location"), eq.get("abbreviation")) if n],
+                          "escudo": (logos[0].get("href") if logos and isinstance(logos[0], dict) else "") or "",
                           "pj": _num(stats, "gamesPlayed"), "pg": _num(stats, "wins"),
                           "pe": _num(stats, "ties"), "pp": _num(stats, "losses"),
                           "gf": _num(stats, "pointsFor"), "gc": _num(stats, "pointsAgainst"),
