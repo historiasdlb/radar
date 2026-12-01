@@ -320,6 +320,8 @@ def main():
             p["estado_partido"] = e["estado"]
             p["minuto"] = e["minuto"]
             p["goles_local"], p["goles_visita"] = e["gl"], e["gv"]
+            if e.get("espn_id"):              # la app lo usa para la cancha 2D en vivo
+                p["espn"] = {"liga": codigo, "id": str(e["espn_id"])}
             det = e.get("detalle") or {"eventos": [], "stats": []}
             if e["estado"] in FINAL and not det["stats"] and e.get("espn_id"):
                 try:
