@@ -23,17 +23,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Tablas de posiciones (antes del modelo)
+        continue-on-error: true
+        env:
+          FD_TOKEN: ${{ secrets.FD_TOKEN }}
+        run: python tablas.py
+
       - name: Ejecutar actualizar.py
         env:
           API_KEY: ${{ secrets.API_KEY }}
           FD_TOKEN: ${{ secrets.FD_TOKEN }}
         run: python actualizar.py
-
-      - name: Tablas de posiciones (football-data.org + ESPN)
-        continue-on-error: true
-        env:
-          FD_TOKEN: ${{ secrets.FD_TOKEN }}
-        run: python tablas.py
 
       - name: Guardar cambios en el repositorio
         run: |
