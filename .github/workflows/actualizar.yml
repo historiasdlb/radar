@@ -29,6 +29,12 @@ jobs:
           FD_TOKEN: ${{ secrets.FD_TOKEN }}
         run: python actualizar.py
 
+      - name: Tablas de posiciones (football-data.org + ESPN)
+        continue-on-error: true
+        env:
+          FD_TOKEN: ${{ secrets.FD_TOKEN }}
+        run: python tablas.py
+
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "radar-bot"

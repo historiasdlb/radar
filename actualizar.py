@@ -46,6 +46,8 @@ DIAS_TABLA_VIEJA = 7      # refrescar una tabla si tiene mas de 7 dias
 MAX_PREDICCIONES = 25     # consultas /predictions por corrida (copas sin tabla)
 MAX_CONSULTAS = 90        # tope de seguridad por corrida (el plan da 100 al dia)
 PAUSA = 7                 # segundos entre consultas (limite por minuto)
+PEDIR_TABLAS = False      # el plan gratis NO da las tablas de la temporada actual (llegaban vacias).
+                          # Las tablas de la pestana Ligas ahora salen de tablas.py (football-data.org + ESPN).
 BOGOTA = timezone(timedelta(hours=-5))
 TERMINADOS = ("FT", "AET", "PEN")
 ANULADOS = ("PST", "CANC", "ABD", "AWD", "WO")
@@ -534,7 +536,7 @@ def main():
             if p["principal"] and p.get("fuente") != "fd" and clave not in pendientes:
                 if clave not in tablas or clave in jugaron or tabla_vieja(tablas[clave], hoy):
                     pendientes.append(clave)
-    for clave in pendientes:
+    for clave in (pendientes if PEDIR_TABLAS else []):
         liga, temporada = clave.split("-")
         try:
             actualizar_tabla(tablas, int(liga), int(temporada), hoy)
@@ -580,14 +582,7 @@ def main():
                             "con_datos": [f for f in fechas if os.path.exists(ruta_dia(f))],
                             "calendario": sorted(pasados, reverse=True)})
 
-    # 8. ligas.json para la pestana Ligas (temporada mas reciente de cada liga principal)
-    ultimas = {}
-    for t in tablas.values():
-        if t.get("grupos") and (t["liga"] not in ultimas or t["temporada"] > ultimas[t["liga"]]["temporada"]):
-            ultimas[t["liga"]] = t
-    guardar("ligas.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"),
-                           "ligas": [{k: t[k] for k in ("liga", "nombre", "pais", "temporada", "actualizado", "grupos")}
-                                     for t in sorted(ultimas.values(), key=lambda t: list(LIGAS).index(t["liga"]) if t["liga"] in LIGAS else 999)]})
+    # 8. ligas.json ahora lo genera tablas.py (football-data.org + ESPN)
 
     # 9. compatibilidad con la version vieja de la app
     if dia_hoy:
