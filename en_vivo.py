@@ -16,6 +16,7 @@ from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
 from actualizar import gana
 from cuotas import cuotas
+from extras import extras
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 ESPN_RESUMEN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/summary?event={}"
@@ -699,6 +700,7 @@ def main():
         vivo = {"fecha": hoy, "partidos": {}}
 
     otros = cuotas(dia, vivo, ahora, parecido, cargar, guardar, BOGOTA)   # cuotas reales, 1 vez al dia
+    otros += extras(dia, vivo, ahora, parecido, cargar, guardar, BOGOTA)   # slugs SportScore + clima, cada 3 h
     otros += sportscore(dia, vivo, ahora)            # gratis y sin cuota: cada 5 min
     otros += api_futbol(dia, vivo, ahora)
     otros += videos(dia, vivo, ahora)              # goles y resumen en video
@@ -723,7 +725,7 @@ def main():
         if otros:
             guardar(ruta_dia, dia, ascii_=False)
             vivo["actualizado"] = ahora.strftime("%H:%M")
-        if vivo.get("api") or vivo.get("hl") or vivo.get("ss") or vivo.get("videos") or vivo.get("cuotas"):
+        if vivo.get("api") or vivo.get("hl") or vivo.get("ss") or vivo.get("videos") or vivo.get("cuotas") or vivo.get("extras"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)          # por si hay picks de partidos ya terminados sin marcar
@@ -766,7 +768,7 @@ def main():
         print(f"{codigo}: {len(lista)} en juego, {len(eventos)} partidos en ESPN")
 
     if not cambios and not otros:
-        if vivo.get("api") or vivo.get("hl") or vivo.get("ss") or vivo.get("videos") or vivo.get("cuotas"):
+        if vivo.get("api") or vivo.get("hl") or vivo.get("ss") or vivo.get("videos") or vivo.get("cuotas") or vivo.get("extras"):
             guardar("en_vivo.json", vivo, indent=1)
         marcar_dia(dia, ruta_dia)
         cerrar_historial(dia, hoy)
