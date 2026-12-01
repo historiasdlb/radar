@@ -421,7 +421,8 @@ def base(f):
             "goles_local": f["goals"]["home"], "goles_visita": f["goals"]["away"],
             "escudo_local": tm["home"].get("logo") or MEDIA + f'teams/{tm["home"]["id"]}.png',
             "escudo_visita": tm["away"].get("logo") or MEDIA + f'teams/{tm["away"]["id"]}.png',
-            "logo_liga": lg.get("logo") or logo_liga(lg["id"])}
+            "logo_liga": lg.get("logo") or logo_liga(lg["id"]),
+            "estadio": (fx.get("venue") or {}).get("name") or "", "ciudad": (fx.get("venue") or {}).get("city") or ""}
 
 
 def sin_analisis(p):
@@ -481,6 +482,10 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
     partidos = []
     for p in registros:
         enriquecer(p, LIGAS_T)
+        viejo = previos.get(p["id"]) or {}
+        for k in ("ss", "clima", "clima_aviso", "cuotas", "videos"):     # datos que pone en_vivo.py
+            if k in viejo and k not in p:
+                p[k] = viejo[k]
         if p["principal"] and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
             if congelado and viejo and viejo.get("pick"):
