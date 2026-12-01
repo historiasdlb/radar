@@ -271,8 +271,8 @@ def cerrar_historial(dia, hoy):
 
 # ---------- marcadores de las ligas que ESPN no cubre (API-Football, 1 consulta trae todo el dia) ----------
 API_FUTBOL = "https://v3.football.api-sports.io/fixtures"
-API_CADA_MIN = 30          # una consulta cada 30 min como maximo
-API_TOPE_DIA = 30          # maximo de consultas al dia desde aqui (el plan gratis da 100 y el robot diario usa unas 10)
+API_CADA_MIN = 15          # una consulta cada 15 min como maximo (igual que el disparador)
+API_TOPE_DIA = 50          # maximo al dia desde aqui; ademas se frena si quedan menos de 30 (el robot diario usa unas 10)
 EN_JUEGO_API = ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP")
 
 
@@ -320,7 +320,7 @@ def api_futbol(dia, vivo, ahora):
         with urllib.request.urlopen(req, timeout=30) as r:
             quedan = r.headers.get("x-ratelimit-requests-remaining")
             datos = json.loads(r.read().decode("utf-8"))
-        if quedan is not None and quedan.isdigit() and int(quedan) < 25:
+        if quedan is not None and quedan.isdigit() and int(quedan) < 30:
             ctl["usadas"] = API_TOPE_DIA            # se guarda el resto para el robot diario
         if datos.get("errors"):
             print("API-Football:", datos["errors"])
