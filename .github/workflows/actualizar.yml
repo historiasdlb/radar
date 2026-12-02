@@ -35,6 +35,10 @@ jobs:
           FD_TOKEN: ${{ secrets.FD_TOKEN }}
         run: python actualizar.py
 
+      - name: Picks de baloncesto (NBA, ESPN)
+        continue-on-error: true
+        run: python baloncesto.py
+
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "radar-bot"
