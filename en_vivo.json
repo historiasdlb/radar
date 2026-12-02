@@ -9,7 +9,7 @@
   },
   "1648394": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 0,
    "gv": 3
   },
@@ -32,7 +32,7 @@
    "gv": null
   },
   "1648390": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 1,
    "gv": 0
@@ -49,9 +49,9 @@
   "quedan": 47
  },
  "videos": {},
- "actualizado": "04:45",
+ "actualizado": "04:50",
  "ss": {
-  "ultima": "2026-12-02T04:45:20.589323-05:00",
+  "ultima": "2026-12-02T04:50:13.468455-05:00",
   "leidos": 49
  },
  "api": {
