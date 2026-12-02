@@ -270,12 +270,79 @@ def texto(clave, local, visita):
             "BTTS_SI": "Ambos marcan: sí", "BTTS_NO": "Ambos marcan: no"}[clave]
 
 
-def mejor_pick(mk, local, visita):
-    # el mercado mas probable con cuota justa de al menos 1.20
-    cand = sorted([(k, v) for k, v in mk.items() if v <= 0.84], key=lambda x: -x[1])
-    if not cand: cand = sorted(mk.items(), key=lambda x: x[1])
-    k, v = cand[0]
-    return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "cuota": round(1 / v, 2)}
+AUTO = {"f_m": {}, "f_l": {}, "g0": 1.0}      # factores de autoanalisis (se llenan en main con el historial)
+ETIQUETA = {"1": "Gana local", "X": "Empate", "2": "Gana visita", "1X": "Local o empate", "X2": "Visita o empate",
+            "O15": "Más de 1.5 goles", "O25": "Más de 2.5 goles", "U25": "Menos de 2.5 goles",
+            "U35": "Menos de 3.5 goles", "BTTS_SI": "Ambos marcan: sí", "BTTS_NO": "Ambos marcan: no"}
+
+
+def factor_historial(mercado, liga):
+    """Cuanto se confia en este tipo de pick y en esta liga segun lo que ya acerto (1 = sin cambio)."""
+    g0 = AUTO["g0"]           # lo desconocido se trata como el promedio general, no como "perfecto"
+    f = AUTO["f_m"].get(mercado, g0) * AUTO["f_l"].get(liga, g0) / g0
+    return max(0.4, min(1.15, f))
+
+
+def mejor_pick(mk, local, visita, liga=""):
+    # el mercado mas probable con cuota justa de al menos 1.20, ajustado por lo que el historial dice que si acierta
+    cand = [(k, v) for k, v in mk.items() if v <= 0.84]
+    if not cand: cand = sorted(mk.items(), key=lambda x: x[1])[:1]
+    k, v = max(cand, key=lambda kv: kv[1] * factor_historial(kv[0], liga))
+    aj = min(0.95, v * factor_historial(k, liga))
+    return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "prob_aj": round(aj, 3), "cuota": round(1 / v, 2)}
+
+
+# ---------- autoanalisis: donde acierta y donde falla la app ----------
+def autoanalisis(hist, ahora):
+    cerr = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
+
+    def grupo(clave):
+        d = {}
+        for h in cerr:
+            g = d.setdefault(clave(h), {"n": 0, "g": 0, "esp": 0.0})
+            g["n"] += 1; g["g"] += h["estado"] == "ganado"; g["esp"] += h["prob"]
+        return d
+
+    def factor(g, k):                    # real vs esperado, suavizado para pocas muestras
+        esp = g["esp"] / g["n"]
+        return max(0.6, min(1.1, ((g["g"] + k * esp) / (g["n"] + k)) / esp))
+
+    pm, pl = grupo(lambda h: h["mercado"]), grupo(lambda h: h["liga"])
+    f_m = {k: round(factor(g, 8), 3) for k, g in pm.items()}
+    f_l = {k: round(factor(g, 6), 3) for k, g in pl.items()}
+    n = len(cerr)
+    ganados = sum(1 for h in cerr if h["estado"] == "ganado")
+    esperado = sum(h["prob"] for h in cerr) / n if n else 0
+    g0 = max(0.6, min(1.0, (ganados / n) / esperado)) if n >= 10 else 1.0
+
+    def fila(tipo, nombre, g):
+        return {"tipo": tipo, "nombre": ETIQUETA.get(nombre, nombre), "n": g["n"], "g": g["g"],
+                "real": round(g["g"] / g["n"], 3), "esperado": round(g["esp"] / g["n"], 3)}
+
+    filas = [fila("tipo", k, g) for k, g in pm.items()] + [fila("liga", k, g) for k, g in pl.items()]
+    fuertes = sorted([f for f in filas if f["n"] >= 4 and f["real"] >= 0.65], key=lambda f: (-f["real"], -f["n"]))[:5]
+    debiles = sorted([f for f in filas if f["n"] >= 5 and f["real"] <= 0.5], key=lambda f: (f["real"], -f["n"]))[:5]
+    # calibracion: lo que la app dice vs lo que pasa
+    cal = []
+    for lo, hi in ((0.5, 0.65), (0.65, 0.75), (0.75, 0.85), (0.85, 1.01)):
+        b = [h for h in cerr if lo <= h["prob"] < hi]
+        if len(b) >= 3:
+            cal.append({"rango": f"{round(lo * 100)}-{min(100, round(hi * 100))}%", "n": len(b),
+                        "dicho": round(sum(h["prob"] for h in b) / len(b), 3),
+                        "real": round(sum(h["estado"] == "ganado" for h in b) / len(b), 3)})
+
+    def etiqueta(f): return f'{f["nombre"]} ({round(f["real"] * 100)}%, {f["g"]}/{f["n"]})'
+    consejos = []
+    if n >= 10 and esperado - ganados / n > 0.08:
+        consejos.append(f"La app es demasiado optimista: promete {round(esperado * 100)}% y acierta {round(ganados / n * 100)}%. "
+                        "Por eso ahora baja la confianza en lo que más falla.")
+    if fuertes: consejos.append("Donde mejor le va: " + ", ".join(etiqueta(f) for f in fuertes) + ".")
+    if debiles: consejos.append("Donde más falla: " + ", ".join(etiqueta(f) for f in debiles) + ". Se eligen menos.")
+    if n < 30: consejos.append("Todavía hay pocos picks cerrados; las conclusiones mejoran con los días.")
+    salida = {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "muestras": n,
+              "acierto": round(ganados / n, 3) if n else 0, "esperado": round(esperado, 3),
+              "fuertes": fuertes, "debiles": debiles, "calibracion": cal, "consejos": consejos}
+    return {"f_m": f_m, "f_l": f_l, "g0": round(g0, 3), "salida": salida}
 
 
 def gana(clave, gl, gv):
@@ -462,12 +529,12 @@ def analizar(p, tablas, preds, presu):
     xl, xv, mk, marc = mercados(*xg)
     return {"p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
             "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
-            "pick": mejor_pick(mk, p["local"], p["visita"]), "consejo": consejo}
+            "pick": mejor_pick(mk, p["local"], p["visita"], p["liga"]), "consejo": consejo}
 
 
 def destacados(partidos):
     con_pick = [p for p in partidos if p.get("pick") and p.get("estado_partido") in SIN_EMPEZAR]
-    orden = sorted(con_pick, key=lambda p: -p["pick"]["prob"])
+    orden = sorted(con_pick, key=lambda p: -p["pick"].get("prob_aj", p["pick"]["prob"]))
     pick_dia = None
     if orden:
         p = orden[0]
@@ -606,6 +673,13 @@ def main():
 
     # 2. historial
     hist = revisar_historial(hist, hoy)
+    global AUTO
+    try:
+        AUTO = autoanalisis(hist, ahora)
+        guardar("autoanalisis.json", AUTO["salida"])
+        print("Autoanalisis:", " | ".join(AUTO["salida"]["consejos"]))
+    except Exception as e:
+        print("Aviso autoanalisis:", e)
 
     # 3. partidos de la barra: se pide HOY (refresco) y el DIA NUEVO (el ultimo que permite el plan).
     #    Los dias ya guardados en la nube no se vuelven a pedir.
