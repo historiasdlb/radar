@@ -38,6 +38,10 @@ LIGAS = {
     39: "Premier League", 140: "La Liga", 135: "Serie A", 78: "Bundesliga", 61: "Ligue 1",
     2: "Champions League", 3: "Europa League", 848: "Conference League",
     94: "Primeira Liga", 88: "Eredivisie",
+    # Copas de las grandes ligas (populares)
+    143: "Copa del Rey", 45: "FA Cup", 48: "EFL Cup", 81: "DFB Pokal",
+    137: "Coppa Italia", 66: "Coupe de France", 90: "KNVB Beker", 96: "Taca de Portugal",
+    206: "Turkiye Kupasi", 556: "Supercopa de Espana", 528: "Community Shield",
 }
 DIAS_BARRA = 6            # hoy + 5 dias
 PLAN_DIAS = 2             # plan GRATIS de API-Football: solo deja pedir ayer, hoy y manana.
