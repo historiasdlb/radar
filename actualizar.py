@@ -293,7 +293,7 @@ def mejor_pick(mk, local, visita, liga=""):
 
 
 # ---------- autoanalisis: donde acierta y donde falla la app ----------
-def autoanalisis(hist, ahora):
+def autoanalisis(hist, ahora, por_liga=True):
     cerr = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
 
     def grupo(clave):
@@ -319,7 +319,7 @@ def autoanalisis(hist, ahora):
         return {"tipo": tipo, "nombre": ETIQUETA.get(nombre, nombre), "n": g["n"], "g": g["g"],
                 "real": round(g["g"] / g["n"], 3), "esperado": round(g["esp"] / g["n"], 3)}
 
-    filas = [fila("tipo", k, g) for k, g in pm.items()] + [fila("liga", k, g) for k, g in pl.items()]
+    filas = [fila("tipo", k, g) for k, g in pm.items()] + ([fila("liga", k, g) for k, g in pl.items()] if por_liga else [])
     fuertes = sorted([f for f in filas if f["n"] >= 4 and f["real"] >= 0.65], key=lambda f: (-f["real"], -f["n"]))[:5]
     debiles = sorted([f for f in filas if f["n"] >= 5 and f["real"] <= 0.5], key=lambda f: (f["real"], -f["n"]))[:5]
     # calibracion: lo que la app dice vs lo que pasa
