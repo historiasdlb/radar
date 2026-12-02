@@ -694,6 +694,28 @@ def videos(dia, vivo, ahora):
     return cambios
 
 
+def cerrar_atascados(dia, hoy, ahora):
+    """Un partido no dura mas de ~4 h 30 min (con prorroga y penales). Si sigue 'en vivo' pasado ese tiempo,
+    es que ninguna fuente lo volvio a reportar: se cierra con el ultimo marcador conocido."""
+    n = 0
+    for p in dia["partidos"]:
+        if p.get("estado_partido") not in ("LIVE", "HT"):
+            continue
+        try:
+            inicio = datetime.strptime(hoy + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+        except Exception:
+            continue
+        if ahora - inicio < timedelta(hours=4, minutes=30):
+            continue
+        p["estado_partido"] = "FT"
+        p["minuto"] = None
+        if p.get("pick") and p.get("goles_local") is not None and p.get("goles_visita") is not None:
+            p["acierto"] = gana(p["pick"]["mercado"], p["goles_local"], p["goles_visita"])
+        print(f'Cerrado por tiempo: {p.get("local")} vs {p.get("visita")} ({p.get("goles_local")}-{p.get("goles_visita")})')
+        n += 1
+    return n
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -712,6 +734,7 @@ def main():
     otros += api_futbol(dia, vivo, ahora)
     otros += videos(dia, vivo, ahora)              # goles y resumen en video
     otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
+    otros += cerrar_atascados(dia, hoy, ahora)
 
     # partidos de ligas conocidas que ya empezaron y no han terminado
     revisar = {}
