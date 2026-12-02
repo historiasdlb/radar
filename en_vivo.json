@@ -1305,26 +1305,26 @@
   },
   "1653494": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 0,
-   "gv": 5
+   "gv": 6
   },
   "1653473": {
    "estado": "LIVE",
-   "minuto": 64,
-   "gl": 1,
+   "minuto": 70,
+   "gl": 2,
    "gv": 1
   },
   "1632078": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 74,
    "gl": 1,
    "gv": 1
   },
   "1651872": {
    "estado": "LIVE",
-   "minuto": 61,
-   "gl": 0,
+   "minuto": 68,
+   "gl": 1,
    "gv": 3
   },
   "1645562": {
@@ -1335,25 +1335,25 @@
   },
   "1650306": {
    "estado": "LIVE",
-   "minuto": 19,
-   "gl": 0,
+   "minuto": 26,
+   "gl": 1,
    "gv": 0
   },
   "1653366": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1653367": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
   "1651157": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 10,
    "gl": 0,
    "gv": 0
   }
@@ -1372,15 +1372,15 @@
   "hoy": "2026-12-02T17:20:13.456375-05:00",
   "ayer": true
  },
- "actualizado": "18:25",
+ "actualizado": "18:30",
  "ss": {
-  "ultima": "2026-12-02T18:25:12.951222-05:00",
-  "leidos": 215
+  "ultima": "2026-12-02T18:30:17.443810-05:00",
+  "leidos": 214
  },
  "api": {
   "dia": "2026-12-02",
-  "usadas": 62,
-  "ultima": "2026-12-02T18:15:13.903440-05:00",
+  "usadas": 63,
+  "ultima": "2026-12-02T18:30:17.443810-05:00",
   "quedan": 99
  },
  "cuotas": {
