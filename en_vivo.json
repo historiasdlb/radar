@@ -9,7 +9,7 @@
   },
   "1648394": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": "90+",
    "gl": 0,
    "gv": 4
   },
@@ -21,7 +21,7 @@
   },
   "1645470": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 76,
    "gl": 1,
    "gv": 0
   },
@@ -33,7 +33,7 @@
   },
   "1648390": {
    "estado": "LIVE",
-   "minuto": 62,
+   "minuto": 66,
    "gl": 1,
    "gv": 1
   },
@@ -45,85 +45,91 @@
   },
   "1635029": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 26,
    "gl": 0,
    "gv": 0
   },
   "1635030": {
    "estado": "LIVE",
-   "minuto": 21,
+   "minuto": 25,
    "gl": 0,
    "gv": 1
   },
   "1649102": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 1
   },
   "1605158": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "1605161": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1611784": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
   },
   "1629997": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1630420": {
    "estado": "LIVE",
-   "minuto": 20,
-   "gl": 0,
+   "minuto": 24,
+   "gl": 1,
    "gv": 1
   },
   "1637496": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1653488": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1653489": {
    "estado": "LIVE",
-   "minuto": 20,
-   "gl": 0,
+   "minuto": 24,
+   "gl": 1,
    "gv": 1
   },
   "1605219": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1653466": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "1648461": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 9,
+   "gl": 0,
+   "gv": 0
+  },
+  "1611804": {
+   "estado": "LIVE",
+   "minuto": 1,
    "gl": 0,
    "gv": 0
   }
@@ -141,10 +147,10 @@
  "videos": {
   "hoy": "2026-12-02T05:05:18.304668-05:00"
  },
- "actualizado": "05:20",
+ "actualizado": "05:25",
  "ss": {
-  "ultima": "2026-12-02T05:20:17.863636-05:00",
-  "leidos": 65
+  "ultima": "2026-12-02T05:25:14.373968-05:00",
+  "leidos": 66
  },
  "api": {
   "dia": "2026-12-02",
