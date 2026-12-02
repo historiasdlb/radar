@@ -639,43 +639,43 @@
   },
   "1648044": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "1648043": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "1648049": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
   "1651127": {
    "estado": "LIVE",
-   "minuto": 83,
+   "minuto": 88,
    "gl": 1,
    "gv": 1
   },
   "1649291": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 76,
    "gl": 0,
    "gv": 1
   },
   "1598757": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 0,
    "gv": 0
   },
   "1648048": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 63,
    "gl": 1,
    "gv": 0
   },
@@ -686,80 +686,80 @@
    "gv": 0
   },
   "1651864": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 42,
    "gl": 0,
    "gv": 1
   },
   "1651866": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 43,
    "gl": 0,
    "gv": 0
   },
   "1651868": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 41,
    "gl": 0,
    "gv": 0
   },
   "1649103": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1590108": {
    "estado": "LIVE",
-   "minuto": 12,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "1628581": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 16,
    "gl": 0,
    "gv": 0
   },
   "1640306": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 16,
    "gl": 0,
    "gv": 1
   },
   "1640310": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
   },
   "1648463": {
    "estado": "LIVE",
-   "minuto": 12,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "1648467": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 16,
    "gl": 0,
-   "gv": 0
+   "gv": 2
   },
   "1649633": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 1,
    "gv": 0
   },
   "1651870": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 17,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "1598755": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 16,
    "gl": 0,
    "gv": 0
   }
@@ -778,10 +778,10 @@
   "hoy": "2026-12-02T08:10:12.614526-05:00",
   "ayer": true
  },
- "actualizado": "10:15",
+ "actualizado": "10:20",
  "ss": {
-  "ultima": "2026-12-02T10:15:15.450494-05:00",
-  "leidos": 213
+  "ultima": "2026-12-02T10:20:12.724369-05:00",
+  "leidos": 212
  },
  "api": {
   "dia": "2026-12-02",
