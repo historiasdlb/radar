@@ -8,7 +8,7 @@
    "gv": 0
   },
   "1648394": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 3
@@ -21,7 +21,7 @@
   },
   "1645470": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 36,
    "gl": 0,
    "gv": 0
   },
@@ -33,7 +33,7 @@
   },
   "1648390": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   }
@@ -49,10 +49,10 @@
   "quedan": 50
  },
  "videos": {},
- "actualizado": "04:20",
+ "actualizado": "04:25",
  "ss": {
-  "ultima": "2026-12-02T04:20:13.971260-05:00",
-  "leidos": 10
+  "ultima": "2026-12-02T04:25:18.699586-05:00",
+  "leidos": 44
  },
  "api": {
   "dia": "2026-12-02",
