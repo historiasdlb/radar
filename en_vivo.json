@@ -6,6 +6,12 @@
    "minuto": 20,
    "gl": 1,
    "gv": 0
+  },
+  "1648394": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -19,10 +25,10 @@
   "quedan": 59
  },
  "videos": {},
- "actualizado": "03:20",
+ "actualizado": "03:35",
  "ss": {
-  "ultima": "2026-12-02T03:30:15.098794-05:00",
-  "leidos": 9
+  "ultima": "2026-12-02T03:35:13.142779-05:00",
+  "leidos": 11
  },
  "api": {
   "dia": "2026-12-02",
