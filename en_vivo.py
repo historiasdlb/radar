@@ -561,6 +561,13 @@ def sportscore(dia, vivo, ahora):
             gl, gv = int(mejor["home_score"]), int(mejor["away_score"])
         except Exception:
             pass
+        tx = (mejor.get("status_text") or "").lower()
+        if "pen" in tx or str(mejor.get("live_minute") or "").lower().startswith("p"):
+            print("SportScore penales:", json.dumps(mejor, ensure_ascii=False)[:600])      # para ver como llega el dato
+        # la tanda de penales no son goles del partido: si el marcador salta 4+ goles de golpe, se ignora
+        if gl is not None and p.get("goles_local") is not None and p.get("goles_visita") is not None \
+                and (gl + gv) - (p["goles_local"] + p["goles_visita"]) >= 4:
+            gl, gv = p["goles_local"], p["goles_visita"]
         minuto = mejor.get("live_minute") if est == "LIVE" else None
         if isinstance(minuto, str) and minuto.isdigit():
             minuto = int(minuto)
