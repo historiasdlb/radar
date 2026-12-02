@@ -346,6 +346,18 @@ def autoanalisis(hist, ahora, por_liga=True):
     return {"f_m": f_m, "f_l": f_l, "g0": round(g0, 3), "salida": salida}
 
 
+def goles_90(estado, gl, gv, g90=None):
+    """Marcador con el que se califica un pick (90 minutos). None si todavia no se puede saber."""
+    if estado not in ("AET", "PEN"):
+        return (gl, gv) if gl is not None and gv is not None else None
+    return tuple(g90) if g90 and None not in g90 else None
+
+
+def calificar(mercado, estado, gl, gv, g90=None):
+    m = goles_90(estado, gl, gv, g90)
+    return gana(mercado, *m) if m else None
+
+
 def gana(clave, gl, gv):
     t = gl + gv
     return {"1": gl > gv, "X": gl == gv, "2": gl < gv, "1X": gl >= gv, "X2": gl <= gv,
@@ -594,12 +606,14 @@ def cerrar_dia(fecha, crudos, ahora):
         if f:
             p["estado_partido"] = f["fixture"]["status"]["short"]
             p["goles_local"], p["goles_visita"] = f["goals"]["home"], f["goals"]["away"]
+            ft = (f.get("score") or {}).get("fulltime") or {}
+            p["goles_90"] = [ft.get("home"), ft.get("away")]
         if p.get("pick"):
             gl, gv = p.get("goles_local"), p.get("goles_visita")
             if p["estado_partido"] in TERMINADOS and gl is not None and gv is not None:
-                p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
-                if p["acierto"]: g += 1
-                else: pe += 1
+                p["acierto"] = calificar(p["pick"]["mercado"], p["estado_partido"], gl, gv, p.get("goles_90"))
+                if p["acierto"] is True: g += 1
+                elif p["acierto"] is False: pe += 1
             else:
                 p["acierto"] = None
     por_id = {p["id"]: p for p in ant["partidos"]}
@@ -634,8 +648,11 @@ def revisar_historial(hist, hoy):
         est = f["fixture"]["status"]["short"]
         if est in TERMINADOS and f["goals"]["home"] is not None:
             gl, gv = f["goals"]["home"], f["goals"]["away"]
-            h["marcador"] = f"{gl}-{gv}"
-            h["estado"] = "ganado" if gana(h["mercado"], gl, gv) else "perdido"
+            ft = (f.get("score") or {}).get("fulltime") or {}
+            ok = calificar(h["mercado"], est, gl, gv, [ft.get("home"), ft.get("away")])
+            if ok is not None:
+                h["marcador"] = f"{gl}-{gv}"
+                h["estado"] = "ganado" if ok else "perdido"
         elif est in ANULADOS:
             h["estado"] = "anulado"
     return hist
