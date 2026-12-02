@@ -17,6 +17,7 @@
 #   historial.json        -> picks con su resultado (pestana Aciertos)
 #   hoy.json, proximos.json -> igual que antes, para que la version vieja de la app siga funcionando
 #   tablas.json, predicciones.json -> memoria interna para no repetir consultas
+import importancia
 import json, math, os, glob, re, time, unicodedata, urllib.request, urllib.parse
 from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
@@ -570,6 +571,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
                     a = None
                 if a: p.update(a)
         partidos.append(p)
+    importancia.poner(partidos)            # 'imp': que tan importante es el partido por el nivel de los equipos
     partidos.sort(key=lambda p: (p["hora"], not p["principal"]))
     if congelado:
         pick_dia, combinada = anterior.get("pick_dia"), anterior.get("combinada")
@@ -792,6 +794,10 @@ def main():
     vivos = {str(p["id"]) for fecha in fechas for p in (cargar(ruta_dia(fecha), {}) or {}).get("partidos", [])}
     guardar("predicciones.json", {k: v for k, v in preds.items() if k in vivos})
     guardar("tablas.json", tablas)
+    try:
+        importancia.poner_en_todos()
+    except Exception as e:
+        print("Aviso importancia:", e)
     print(f"Listo. Consultas usadas en esta corrida: {consultas}")
 
 
