@@ -1,0 +1,54 @@
+# Autoanalisis continuo (corre en cada vuelta del robot en vivo, cada ~10 min):
+#   1. Recalcula lo que la app aprendio de sus picks ya cerrados -> autoanalisis.json
+#   2. Con eso, vuelve a elegir el pick de los partidos que TODAVIA NO EMPIEZAN (hoy y proximos dias),
+#      asi no hay que esperar a la medianoche para corregir lo que se ve que falla.
+#      Los partidos ya empezados o terminados no se tocan.
+import glob, os
+from datetime import datetime
+import actualizar as fb
+
+
+def main():
+    ahora = datetime.now(fb.BOGOTA)
+    hoy = ahora.strftime("%Y-%m-%d")
+    hist = fb.cargar("historial.json", {"picks": [], "resumen": {}})
+    fb.AUTO = fb.autoanalisis(hist, ahora)
+    fb.guardar("autoanalisis.json", fb.AUTO["salida"])
+    print("Autoanalisis:", fb.AUTO["salida"]["muestras"], "picks cerrados |", " | ".join(fb.AUTO["salida"]["consejos"]))
+
+    cambios_hist = False
+    for ruta in sorted(glob.glob("dias/*.json")):
+        fecha = os.path.basename(ruta)[:-5]
+        if fecha < hoy:
+            continue
+        dia = fb.cargar(ruta, None)
+        if not dia:
+            continue
+        cambio = 0
+        for p in dia.get("partidos", []):
+            pk, mk = p.get("pick"), p.get("mercados")
+            if not pk or not mk or p.get("estado_partido") not in fb.SIN_EMPEZAR:
+                continue
+            nuevo = fb.mejor_pick(mk, p["local"], p["visita"], p.get("liga", ""))
+            if nuevo["mercado"] == pk.get("mercado"):
+                if pk.get("prob_aj") != nuevo["prob_aj"]:
+                    pk["prob_aj"] = nuevo["prob_aj"]
+                    cambio += 1
+                continue
+            p["pick"] = nuevo
+            cambio += 1
+            print(f'  {fecha} {p["local"]} vs {p["visita"]}: {pk.get("mercado")} -> {nuevo["mercado"]}')
+            for h in hist["picks"]:            # el historial de hoy sigue al pick mientras no empiece el partido
+                if h["fecha"] == fecha and h["id"] == p["id"] and h["estado"] == "pendiente":
+                    h.update({"mercado": nuevo["mercado"], "texto": nuevo["texto"], "prob": nuevo["prob"]})
+                    cambios_hist = True
+        if cambio:
+            dia["pick_dia"], dia["combinada"] = fb.destacados(dia["partidos"])
+            fb.guardar(ruta, dia)
+            print(f"{fecha}: {cambio} picks reajustados")
+    if cambios_hist:
+        fb.guardar("historial.json", hist)
+
+
+if __name__ == "__main__":
+    main()
