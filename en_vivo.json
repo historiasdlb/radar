@@ -777,24 +777,24 @@
   },
   "1651867": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 4,
    "gv": 1
   },
   "1603623": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 0,
    "gv": 3
   },
   "1632479": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 62,
    "gl": 1,
    "gv": 0
   },
   "1648351": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 2
@@ -812,19 +812,19 @@
    "gv": 0
   },
   "1586588": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
   },
   "1603621": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "1603625": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 2
@@ -842,7 +842,7 @@
    "gv": 0
   },
   "1635515": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 0
@@ -866,7 +866,7 @@
    "gv": 0
   },
   "1635519": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
@@ -884,7 +884,7 @@
    "gv": 1
   },
   "1635514": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
@@ -897,43 +897,43 @@
   },
   "1649085": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "1651665": {
    "estado": "LIVE",
-   "minuto": 18,
-   "gl": 0,
+   "minuto": 22,
+   "gl": 1,
    "gv": 0
   },
   "1590109": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   },
   "1632283": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   },
   "1632285": {
    "estado": "LIVE",
-   "minuto": 20,
-   "gl": 0,
-   "gv": 0
+   "minuto": 24,
+   "gl": 1,
+   "gv": 1
   },
   "1632287": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   },
   "1648195": {
    "estado": "LIVE",
-   "minuto": 3,
+   "minuto": 7,
    "gl": 0,
    "gv": 0
   }
@@ -952,9 +952,9 @@
   "hoy": "2026-12-02T11:10:22.334774-05:00",
   "ayer": true
  },
- "actualizado": "12:50",
+ "actualizado": "12:55",
  "ss": {
-  "ultima": "2026-12-02T12:50:13.291315-05:00",
+  "ultima": "2026-12-02T12:55:09.801755-05:00",
   "leidos": 238
  },
  "api": {
