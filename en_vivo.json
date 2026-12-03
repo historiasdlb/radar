@@ -561,8 +561,8 @@
   },
   "1653798": {
    "estado": "LIVE",
-   "minuto": "90+",
-   "gl": 1,
+   "minuto": "PEN",
+   "gl": 2,
    "gv": 1
   },
   "1653644": {
@@ -573,103 +573,103 @@
   },
   "1617107": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "1617112": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 2,
    "gv": 0
   },
   "1649290": {
    "estado": "LIVE",
-   "minuto": 74,
-   "gl": 0,
+   "minuto": 80,
+   "gl": 1,
    "gv": 1
   },
   "1615888": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 76,
    "gl": 1,
    "gv": 1
   },
   "1648199": {
    "estado": "LIVE",
-   "minuto": 57,
-   "gl": 1,
+   "minuto": 63,
+   "gl": 2,
    "gv": 1
   },
   "1623292": {
    "estado": "LIVE",
-   "minuto": 50,
+   "minuto": 56,
    "gl": 3,
    "gv": 3
   },
   "1648692": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 3,
    "gv": 0
   },
   "1653468": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 58,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "1646673": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 43,
    "gl": 0,
    "gv": 3
   },
   "1574797": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   },
   "1638134": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
   },
   "1648189": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 17,
    "gl": 0,
    "gv": 0
   },
   "1651658": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   },
   "1651662": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1651670": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 17,
    "gl": 0,
    "gv": 0
   },
   "1651683": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   },
   "1557496": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   }
@@ -688,10 +688,10 @@
   "ayer": true,
   "hoy": "2026-12-03T15:15:14.112667-05:00"
  },
- "actualizado": "15:15",
+ "actualizado": "15:20",
  "ss": {
-  "ultima": "2026-12-03T15:15:14.112667-05:00",
-  "leidos": 219
+  "ultima": "2026-12-03T15:20:12.508528-05:00",
+  "leidos": 220
  },
  "api": {
   "dia": "2026-12-03",
