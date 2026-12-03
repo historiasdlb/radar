@@ -315,43 +315,43 @@
   },
   "1603095": {
    "estado": "LIVE",
-   "minuto": 84,
+   "minuto": 90,
    "gl": 0,
    "gv": 0
   },
   "1603096": {
    "estado": "LIVE",
-   "minuto": 80,
+   "minuto": 86,
    "gl": 2,
    "gv": 1
   },
   "1649086": {
    "estado": "LIVE",
-   "minuto": 63,
+   "minuto": 69,
    "gl": 0,
    "gv": 2
   },
   "1617108": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 0,
    "gv": 3
   },
   "1653633": {
    "estado": "LIVE",
-   "minuto": 69,
+   "minuto": 75,
    "gl": 0,
    "gv": 0
   },
   "1640309": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
   "1642135": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 0
   },
@@ -387,55 +387,55 @@
   },
   "1603622": {
    "estado": "LIVE",
-   "minuto": 23,
+   "minuto": 29,
    "gl": 1,
    "gv": 0
   },
   "1617105": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "1621690": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 28,
    "gl": 0,
    "gv": 1
   },
   "1621692": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 28,
    "gl": 0,
    "gv": 0
   },
   "1635348": {
    "estado": "LIVE",
-   "minuto": 21,
+   "minuto": 27,
    "gl": 0,
    "gv": 0
   },
   "1649635": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 1,
    "gv": 0
   },
   "1651262": {
    "estado": "LIVE",
-   "minuto": 23,
+   "minuto": 29,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "1653634": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 31,
    "gl": 1,
    "gv": 0
   },
   "1649293": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 26,
    "gl": 0,
    "gv": 1
   }
@@ -454,10 +454,10 @@
   "ayer": true,
   "hoy": "2026-12-03T09:05:14.446854-05:00"
  },
- "actualizado": "11:25",
+ "actualizado": "11:30",
  "ss": {
-  "ultima": "2026-12-03T11:25:11.257522-05:00",
-  "leidos": 176
+  "ultima": "2026-12-03T11:30:14.242190-05:00",
+  "leidos": 178
  },
  "api": {
   "dia": "2026-12-03",
