@@ -23,10 +23,7 @@ def partido(e):
         else: vis = c
     if not loc or not vis: return None
     est = ((e.get("status") or {}).get("type") or {}).get("state", "pre")
-    ronda = ""
-    notas = co.get("notes") or []
-    if notas: ronda = notas[0].get("headline", "")
-    if not ronda: ronda = (e.get("season") or {}).get("slug", "").replace("-", " ")
+    ronda = (e.get("season") or {}).get("slug", "").replace("-", " ")   # la ronda; las notas traen ida/vuelta y penales
     def n(c): return (c.get("team") or {}).get("shortDisplayName") or (c.get("team") or {}).get("displayName", "")
     def g(c):
         try: return int(c.get("score"))
