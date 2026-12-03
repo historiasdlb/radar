@@ -42,19 +42,18 @@ def main():
     salida = {"actualizado": hoy.strftime("%Y-%m-%d %H:%M"), "temporada": temporada, "copas": {}}
     for lid, (nombre, cod) in COPAS.items():
         vistos, partidos = set(), []
-        for k in range(11):                       # agosto .. junio, mes por mes
-            mes = (7 + k) % 12 + 1
-            anio = temporada + (1 if mes < 8 else 0)
-            ult = calendar.monthrange(anio, mes)[1]
-            url = "%s%s/scoreboard?limit=100&dates=%d%02d01-%d%02d%02d" % (BASE, cod, anio, mes, anio, mes, ult)
+        for anio in (temporada, temporada + 1):   # ESPN no acepta rangos: se pide el año entero
+            url = "%s%s/scoreboard?limit=1000&dates=%d" % (BASE, cod, anio)
             try:
                 for e in pedir(url).get("events", []):
                     if e.get("id") in vistos: continue
+                    f = e.get("date", "")[:7]
+                    if not ("%d-08" % temporada <= f <= "%d-07" % (temporada + 1)): continue   # solo esta temporada
                     vistos.add(e.get("id"))
                     p = partido(e)
                     if p: partidos.append(p)
             except Exception as ex:
-                print("  ", nombre, anio, mes, "->", ex)
+                print("  ", nombre, anio, "->", ex)
             time.sleep(0.3)
         partidos.sort(key=lambda p: p["fecha"])
         print(nombre, cod, len(partidos), "partidos")
