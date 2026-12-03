@@ -35,6 +35,12 @@ jobs:
           FD_TOKEN: ${{ secrets.FD_TOKEN }}
         run: python actualizar.py
 
+      - name: Fixture de las copas
+        continue-on-error: true
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: python copas.py
+
       - name: Picks de baloncesto (NBA, ESPN)
         continue-on-error: true
         run: python baloncesto.py
