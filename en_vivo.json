@@ -164,86 +164,86 @@
    "gv": 0
   },
   "1630586": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
   "1648399": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 3
   },
   "1630425": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 87,
    "gl": 2,
    "gv": 0
   },
   "1630426": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 88,
    "gl": 0,
    "gv": 2
   },
   "1642080": {
    "estado": "LIVE",
-   "minuto": 75,
-   "gl": 1,
+   "minuto": 81,
+   "gl": 2,
    "gv": 1
   },
   "1649094": {
    "estado": "LIVE",
-   "minuto": 66,
+   "minuto": 72,
    "gl": 0,
    "gv": 2
   },
   "1594923": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 63,
    "gl": 1,
    "gv": 0
   },
   "1594922": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 60,
    "gl": 1,
    "gv": 2
   },
   "1594924": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 58,
    "gl": 2,
    "gv": 0
   },
   "1653796": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
   "1594925": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 0,
    "gv": 1
   },
   "1643069": {
    "estado": "LIVE",
-   "minuto": 46,
+   "minuto": 52,
    "gl": 0,
    "gv": 1
   },
   "1649603": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 1
   },
   "1642082": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 0
   },
@@ -278,7 +278,7 @@
    "gv": 0
   },
   "1649297": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
@@ -310,10 +310,10 @@
   "ayer": true,
   "hoy": "2026-12-03T06:00:20.405344-05:00"
  },
- "actualizado": "08:55",
+ "actualizado": "09:00",
  "ss": {
-  "ultima": "2026-12-03T08:55:12.030362-05:00",
-  "leidos": 139
+  "ultima": "2026-12-03T09:00:18.284295-05:00",
+  "leidos": 143
  },
  "api": {
   "dia": "2026-12-03",
