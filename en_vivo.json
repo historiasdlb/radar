@@ -3,19 +3,19 @@
  "partidos": {
   "1516207": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 68,
    "gl": 1,
    "gv": 1
   },
   "1634852": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 78,
    "gl": 3,
    "gv": 6
   },
   "1648397": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 75,
    "gl": 0,
    "gv": 1
   },
@@ -33,25 +33,25 @@
   },
   "1581906": {
    "estado": "LIVE",
-   "minuto": 29,
-   "gl": 0,
+   "minuto": 33,
+   "gl": 1,
    "gv": 1
   },
   "1630421": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 2
   },
   "1630423": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 1
   },
   "1630424": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
@@ -73,10 +73,10 @@
   "quedan": 28
  },
  "videos": {},
- "actualizado": "05:30",
+ "actualizado": "05:35",
  "ss": {
-  "ultima": "2026-12-03T05:30:14.613641-05:00",
-  "leidos": 63
+  "ultima": "2026-12-03T05:35:11.557504-05:00",
+  "leidos": 66
  },
  "api": {
   "dia": "2026-12-03",
