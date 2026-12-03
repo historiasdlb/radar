@@ -27,9 +27,11 @@ def main():
         cambio = 0
         for p in dia.get("partidos", []):
             pk, mk = p.get("pick"), p.get("mercados")
-            if not pk or not mk or p.get("estado_partido") not in fb.SIN_EMPEZAR:
+            if not mk or p.get("estado_partido") not in fb.SIN_EMPEZAR:
                 continue
             nuevo = fb.mejor_pick(mk, p["local"], p["visita"], p.get("liga", ""))
+            if nuevo is None and not pk:
+                continue
             if nuevo is None:                     # ya no hay pick claro: se quita del dia y del historial pendiente
                 p["pick"] = None
                 cambio += 1
@@ -38,14 +40,14 @@ def main():
                 hist["picks"] = [h for h in hist["picks"] if not (h["fecha"] == fecha and h["id"] == p["id"] and h["estado"] == "pendiente")]
                 if len(hist["picks"]) != n0: cambios_hist = True
                 continue
-            if nuevo["mercado"] == pk.get("mercado"):
+            if pk and nuevo["mercado"] == pk.get("mercado"):
                 if pk.get("prob_aj") != nuevo["prob_aj"]:
                     pk["prob_aj"] = nuevo["prob_aj"]
                     cambio += 1
                 continue
             p["pick"] = nuevo
             cambio += 1
-            print(f'  {fecha} {p["local"]} vs {p["visita"]}: {pk.get("mercado")} -> {nuevo["mercado"]}')
+            print(f'  {fecha} {p["local"]} vs {p["visita"]}: {(pk or {}).get("mercado")} -> {nuevo["mercado"]}')
             for h in hist["picks"]:            # el historial de hoy sigue al pick mientras no empiece el partido
                 if h["fecha"] == fecha and h["id"] == p["id"] and h["estado"] == "pendiente":
                     h.update({"mercado": nuevo["mercado"], "texto": nuevo["texto"], "prob": nuevo["prob"]})

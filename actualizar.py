@@ -292,6 +292,9 @@ def mejor_pick(mk, local, visita, liga=""):
     if mk.get("1", 0) < 0.15: cand = [(k, v) for k, v in cand if k != "1X"]
     if mk.get("2", 0) < 0.15: cand = [(k, v) for k, v in cand if k != "X2"]
     cand = [(k, v) for k, v in cand if v >= 0.55]
+    if not cand:                       # no hay uno de cuota decente: se recomienda el mas seguro (hasta 97%)
+        cand = [(k, v) for k, v in mk.items() if 0.84 < v <= 0.97
+                and not (k == "1X" and mk.get("1", 0) < 0.15) and not (k == "X2" and mk.get("2", 0) < 0.15)]
     if not cand: return None
     k, v = max(cand, key=lambda kv: kv[1] * factor_historial(kv[0], liga))
     aj = min(0.95, v * factor_historial(k, liga))
