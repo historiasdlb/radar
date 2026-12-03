@@ -757,7 +757,7 @@ def main():
                 hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": f'{p["local"]} vs {p["visita"]}',
                                       "liga": p["liga"], "mercado": p["pick"]["mercado"],
                                       "texto": p["pick"]["texto"], "prob": p["pick"]["prob"],
-                                      "estado": "pendiente"})
+                                      "hora": p.get("hora", ""), "estado": "pendiente"})
     hist = resumir_historial(hist)
     guardar("historial.json", hist, ascii_=True)
 
