@@ -30,6 +30,14 @@ def main():
             if not pk or not mk or p.get("estado_partido") not in fb.SIN_EMPEZAR:
                 continue
             nuevo = fb.mejor_pick(mk, p["local"], p["visita"], p.get("liga", ""))
+            if nuevo is None:                     # ya no hay pick claro: se quita del dia y del historial pendiente
+                p["pick"] = None
+                cambio += 1
+                print(f'  {fecha} {p["local"]} vs {p["visita"]}: {pk.get("mercado")} -> sin pick')
+                n0 = len(hist["picks"])
+                hist["picks"] = [h for h in hist["picks"] if not (h["fecha"] == fecha and h["id"] == p["id"] and h["estado"] == "pendiente")]
+                if len(hist["picks"]) != n0: cambios_hist = True
+                continue
             if nuevo["mercado"] == pk.get("mercado"):
                 if pk.get("prob_aj") != nuevo["prob_aj"]:
                     pk["prob_aj"] = nuevo["prob_aj"]

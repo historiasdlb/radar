@@ -285,9 +285,14 @@ def factor_historial(mercado, liga):
 
 
 def mejor_pick(mk, local, visita, liga=""):
-    # el mercado mas probable con cuota justa de al menos 1.20, ajustado por lo que el historial dice que si acierta
+    # el mercado mas probable con cuota justa de al menos 1.20, ajustado por lo que el historial dice que si acierta.
+    # No se recomienda "equipo o empate" si ese equipo casi no tiene opciones (seria apostar al empate) y
+    # si nada llega a 55% no hay pick claro (devuelve None).
     cand = [(k, v) for k, v in mk.items() if v <= 0.84]
-    if not cand: cand = sorted(mk.items(), key=lambda x: x[1])[:1]
+    if mk.get("1", 0) < 0.15: cand = [(k, v) for k, v in cand if k != "1X"]
+    if mk.get("2", 0) < 0.15: cand = [(k, v) for k, v in cand if k != "X2"]
+    cand = [(k, v) for k, v in cand if v >= 0.55]
+    if not cand: return None
     k, v = max(cand, key=lambda kv: kv[1] * factor_historial(kv[0], liga))
     aj = min(0.95, v * factor_historial(k, liga))
     return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "prob_aj": round(aj, 3), "cuota": round(1 / v, 2)}
