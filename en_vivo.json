@@ -915,7 +915,7 @@
   },
   "1628626": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
@@ -938,8 +938,8 @@
    "gv": 1
   },
   "1642138": {
-   "estado": "LIVE",
-   "minuto": "90+",
+   "estado": "FT",
+   "minuto": 90,
    "gl": 1,
    "gv": 1
   },
@@ -968,26 +968,26 @@
    "gv": 1
   },
   "1643072": {
-   "estado": "LIVE",
-   "minuto": "90+",
+   "estado": "FT",
+   "minuto": 90,
    "gl": 0,
    "gv": 1
   },
   "1650310": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 1,
    "gv": 2
   },
   "1628060": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 2,
    "gv": 3
   },
   "1654040": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 0,
    "gv": 1
   },
@@ -1005,19 +1005,19 @@
   },
   "1648538": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 90,
    "gl": 0,
    "gv": 2
   },
   "1653802": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 61,
    "gl": 2,
    "gv": 1
   },
   "1654036": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 0,
    "gv": 2
   },
@@ -1029,141 +1029,147 @@
   },
   "1651410": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 90,
    "gl": 3,
    "gv": 0
   },
   "1560090": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 58,
    "gl": 0,
    "gv": 1
   },
   "1565551": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
   "1614357": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 60,
    "gl": 0,
    "gv": 0
   },
   "1647728": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
   "1649637": {
    "estado": "LIVE",
-   "minuto": 55,
-   "gl": 0,
+   "minuto": 60,
+   "gl": 1,
    "gv": 0
   },
   "1650872": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 63,
    "gl": 1,
    "gv": 1
   },
   "1653776": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 50,
    "gl": 2,
    "gv": 0
   },
   "1654038": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 60,
    "gl": 2,
    "gv": 0
   },
   "1653469": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 60,
    "gl": 1,
    "gv": 1
   },
   "1561461": {
    "estado": "LIVE",
-   "minuto": 42,
+   "minuto": "45+",
    "gl": 1,
    "gv": 1
   },
   "1622673": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "1611469": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
   "1611473": {
    "estado": "LIVE",
-   "minuto": 27,
+   "minuto": 32,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "1609570": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "1653645": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "1553251": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1558295": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1632553": {
    "estado": "LIVE",
-   "minuto": 12,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "1634140": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 17,
    "gl": 0,
    "gv": 0
   },
   "1649294": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "1651411": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   },
   "1584488": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
+  },
+  "1595873": {
+   "estado": "FT",
+   "minuto": 90,
+   "gl": 0,
+   "gv": 1
   }
  },
  "extras": {
@@ -1180,16 +1186,16 @@
   "hoy": "2026-12-04T10:05:20.478967-05:00",
   "ayer": true
  },
- "actualizado": "12:15",
+ "actualizado": "12:20",
  "ss": {
-  "ultima": "2026-12-04T12:15:12.768022-05:00",
-  "leidos": 249
+  "ultima": "2026-12-04T12:20:17.336109-05:00",
+  "leidos": 248
  },
  "api": {
   "dia": "2026-12-04",
-  "usadas": 27,
-  "ultima": "2026-12-04T12:00:20.834143-05:00",
-  "quedan": 49
+  "usadas": 28,
+  "ultima": "2026-12-04T12:20:17.336109-05:00",
+  "quedan": 48
  },
  "cuotas": {
   "dia": "2026-12-04"
