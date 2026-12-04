@@ -36,6 +36,11 @@ ESPN_LIGAS = {
     268: "uru.1", 250: "par.1", 299: "ven.1", 344: "bol.1", 253: "usa.1",
     39: "eng.1", 40: "eng.2", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1",
     2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf", 94: "por.1", 88: "ned.1",
+    # ligas y copas completas en ESPN (probado desde GitHub Actions)
+    41: "eng.3", 42: "eng.4", 45: "eng.fa", 48: "eng.league_cup", 143: "esp.copa_del_rey",
+    137: "ita.coppa_italia", 81: "ger.dfb_pokal", 90: "ned.cup", 141: "esp.2", 136: "ita.2",
+    79: "ger.2", 62: "fra.2", 89: "ned.2", 203: "tur.1", 179: "sco.1", 307: "ksa.1",
+    144: "bel.1", 98: "jpn.1", 129: "arg.2",
 }
 RUIDO = {"fc", "cf", "cd", "sc", "ac", "afc", "club", "de", "deportivo", "atletico", "the",
          "ca", "cs", "sd", "ud", "rc", "fk", "sk", "ss", "us", "as", "if", "bk", "real", "sporting"}
