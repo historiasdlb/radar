@@ -14,7 +14,7 @@
 import json, os, re, unicodedata, urllib.request
 from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
-from actualizar import gana
+from actualizar import calificar
 from cuotas import cuotas
 from extras import extras
 
@@ -237,7 +237,8 @@ def marcar_dia(dia, ruta_dia):
     for p in dia["partidos"]:
         if p.get("pick") and p.get("acierto") is None and p.get("estado_partido") in FINAL \
                 and p.get("goles_local") is not None:
-            p["acierto"] = gana(p["pick"]["mercado"], p["goles_local"], p["goles_visita"])
+            p["acierto"] = calificar(p["pick"]["mercado"], p["estado_partido"], p["goles_local"],
+                                     p["goles_visita"], p.get("goles_90"))
             cambio = True
     if cambio:
         por_id = {p["id"]: p for p in dia["partidos"]}
@@ -261,9 +262,11 @@ def cerrar_historial(dia, hoy):
         if not p:
             continue
         if p.get("estado_partido") in FINAL and p.get("goles_local") is not None:
-            h["marcador"] = f'{p["goles_local"]}-{p["goles_visita"]}'
-            h["estado"] = "ganado" if gana(h["mercado"], p["goles_local"], p["goles_visita"]) else "perdido"
-            cambio = True
+            ok = calificar(h["mercado"], p["estado_partido"], p["goles_local"], p["goles_visita"], p.get("goles_90"))
+            if ok is not None:
+                h["marcador"] = f'{p["goles_local"]}-{p["goles_visita"]}'
+                h["estado"] = "ganado" if ok else "perdido"
+                cambio = True
         elif p.get("estado_partido") in ANULADO:
             h["estado"] = "anulado"
             cambio = True
@@ -369,8 +372,10 @@ def api_futbol(dia, vivo, ahora):
         p["estado_partido"] = "LIVE" if est in EN_JUEGO_API and est != "HT" else est
         p["minuto"] = f["fixture"]["status"].get("elapsed")
         p["goles_local"], p["goles_visita"] = gl, gv
+        ft = (f.get("score") or {}).get("fulltime") or {}
+        p["goles_90"] = [ft.get("home"), ft.get("away")]
         if p.get("pick") and est in FINAL and gl is not None:
-            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+            p["acierto"] = calificar(p["pick"]["mercado"], est, gl, gv, p["goles_90"])
         vivo["partidos"][str(p["id"])] = {"estado": p["estado_partido"], "minuto": p["minuto"], "gl": gl, "gv": gv}
         cambios += 1
     print(f"API-Football: {cambios} marcadores de otras ligas (quedan {quedan} consultas hoy)")
@@ -491,7 +496,7 @@ def highlightly(dia, vivo, ahora):
         if gl is not None:
             p["goles_local"], p["goles_visita"] = gl, gv
         if p.get("pick") and est in FINAL and gl is not None:
-            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+            p["acierto"] = calificar(p["pick"]["mercado"], est, gl, gv, p.get("goles_90"))
         vivo["partidos"][str(p["id"])] = {"estado": est, "minuto": p.get("minuto"), "gl": gl, "gv": gv}
         cambios += 1
     print(f"Highlightly: {cambios} marcadores ({len(partidos)} partidos leidos, quedan {ctl.get('quedan')} consultas)")
@@ -568,6 +573,9 @@ def sportscore(dia, vivo, ahora):
         est = _ss_estado(mejor)
         if not est:
             continue
+        marca = f'{mejor.get("live_minute")} {mejor.get("status_text")}'.lower()
+        if est in ("AET", "PEN") or re.search(r"\bet\b|extra|pen|aet", marca):
+            continue                                  # su marcador en prorroga no es confiable: van las otras fuentes
         SS_CUBRE.add(p.get("id"))
         gl = gv = None
         try:
@@ -593,7 +601,7 @@ def sportscore(dia, vivo, ahora):
         if gl is not None:
             p["goles_local"], p["goles_visita"] = gl, gv
         if p.get("pick") and est in FINAL and gl is not None:
-            p["acierto"] = gana(p["pick"]["mercado"], gl, gv)
+            p["acierto"] = calificar(p["pick"]["mercado"], est, gl, gv, p.get("goles_90"))
         vivo["partidos"][str(p["id"])] = {"estado": est, "minuto": p.get("minuto"), "gl": gl, "gv": gv}
         cambios += 1
     print(f"SportScore: {cambios} marcadores ({len(partidos)} partidos leidos)")
@@ -804,7 +812,7 @@ def main():
             if det["eventos"] or det["stats"] or e["estado"] in FINAL:
                 p["detalle"] = det
             if p.get("pick") and e["estado"] in FINAL and e["gl"] is not None:
-                p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
+                p["acierto"] = calificar(p["pick"]["mercado"], e["estado"], e["gl"], e["gv"], p.get("goles_90"))
             vivo["partidos"][str(p["id"])] = {"estado": e["estado"], "minuto": e["minuto"],
                                               "gl": e["gl"], "gv": e["gv"]}
             cambios += 1
