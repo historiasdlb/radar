@@ -29,11 +29,14 @@ jobs:
       - name: Autoanalisis y reajuste de picks
         continue-on-error: true
         run: python reajustar.py
+      - name: Analisis de corners, tiros y porteros
+        continue-on-error: true
+        run: python analisis_stats.py
       - name: Guardar marcadores
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add en_vivo.json historial.json autoanalisis.json dias/ $(ls op_cache.json op_uso.json clima_geo.json 2>/dev/null)
+          git add en_vivo.json historial.json autoanalisis.json historial_stats.json autoanalisis_stats.json dias/ $(ls op_cache.json op_uso.json clima_geo.json 2>/dev/null)
           git commit -m "En vivo $(date -u +%H:%M)" || exit 0
           # si el robot diario subio cambios al mismo tiempo, se descarta esta vuelta (la siguiente lo corrige)
           git pull --rebase || { git rebase --abort; echo "Choque con otra actualizacion, se reintenta en 10 min"; exit 0; }

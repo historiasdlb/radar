@@ -115,15 +115,15 @@ def main():
     for p in partidos.values():
         for lado, rival, loc in (("L", "V", 1), ("V", "L", 0)):
             nom = p["l"] if lado == "L" else p["v"]
-            a = acum.setdefault(nom, {"n": 0, "liga": p["liga"]})
-            a["n"] += 1; a["liga"] = p["liga"]
+            a = acum.setdefault(nom, {"n": 0, "liga": p["liga"], "ligas": set()})
+            a["n"] += 1; a["liga"] = p["liga"]; a["ligas"].add(p["liga"])
             for c in ("c", "t", "a", "s", "f", "am"):
                 x, y = p[lado].get(c), p[rival].get(c)
                 if x is not None: a["f_" + c] = a.get("f_" + c, 0) + x; a["nf_" + c] = a.get("nf_" + c, 0) + 1
                 if y is not None: a["c_" + c] = a.get("c_" + c, 0) + y; a["nc_" + c] = a.get("nc_" + c, 0) + 1
     equipos = {}
     for nom, a in acum.items():
-        d = {"n": a["n"], "liga": a["liga"]}
+        d = {"n": a["n"], "liga": a["liga"], "ligas": sorted(a["ligas"])}
         for c in ("c", "t", "a", "s", "f", "am"):
             if a.get("nf_" + c): d["f_" + c] = round(a["f_" + c] / a["nf_" + c], 2)
             if a.get("nc_" + c): d["c_" + c] = round(a["c_" + c] / a["nc_" + c], 2)

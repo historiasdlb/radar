@@ -39,6 +39,10 @@ jobs:
         continue-on-error: true
         run: python copas.py
 
+      - name: Analisis de corners, tiros y porteros
+        continue-on-error: true
+        run: python analisis_stats.py
+
       - name: Picks de baloncesto (NBA, ESPN)
         continue-on-error: true
         run: python baloncesto.py
