@@ -723,21 +723,21 @@
   },
   "1652986": {
    "estado": "LIVE",
-   "minuto": 62,
+   "minuto": 70,
    "gl": 3,
    "gv": 1
   },
   "1645565": {
    "estado": "LIVE",
-   "minuto": 63,
+   "minuto": 68,
    "gl": 0,
    "gv": 0
   },
   "1653478": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 30,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -745,18 +745,18 @@
  },
  "hl": {
   "dia": "2026-12-04",
-  "usadas": 20,
-  "ultima": "2026-12-03T20:22:00.922868-05:00",
+  "usadas": 22,
+  "ultima": "2026-12-03T20:30:14.735382-05:00",
   "paginas": 2,
-  "quedan": 80
+  "quedan": 78
  },
  "videos": {
   "ayer": true,
   "hoy": "2026-12-03T18:15:19.364166-05:00"
  },
- "actualizado": "20:25",
+ "actualizado": "20:30",
  "ss": {
-  "ultima": "2026-12-03T20:25:12.641471-05:00",
+  "ultima": "2026-12-03T20:30:14.735382-05:00",
   "leidos": 3
  },
  "api": {
