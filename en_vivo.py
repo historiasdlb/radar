@@ -288,7 +288,7 @@ def api_futbol(dia, vivo, ahora):
     if not key:
         return 0
     hoy = ahora.strftime("%Y-%m-%d")
-    pendientes = []
+    pendientes, viejos = [], []
     for p in dia["partidos"]:
         if p.get("estado_partido") in FINAL or p.get("estado_partido") in ANULADO:
             continue
@@ -300,7 +300,9 @@ def api_futbol(dia, vivo, ahora):
             continue
         if inicio <= ahora <= inicio + timedelta(hours=API_HORAS_ATRAS):
             pendientes.append(p)
-    if not pendientes:
+        elif inicio + timedelta(hours=API_HORAS_ATRAS) < ahora <= inicio + timedelta(hours=30):
+            viejos.append(p)                          # se quedaron sin resultado: se recuperan con la misma consulta
+    if not pendientes and not viejos:
         return 0
     if 23 <= ahora.hour or ahora.hour < 1:          # se deja libre la cuota para el robot de medianoche
         return 0
@@ -317,8 +319,14 @@ def api_futbol(dia, vivo, ahora):
     if str(ctl.get("quedan", "")).isdigit():
         libres = min(libres, int(ctl["quedan"]) - API_RESERVA)
     if libres <= 0:
-        print("API-Football: tope del dia alcanzado")
-        return 0
+        # el dato de "quedan" puede ser viejo (la cuota se renueva a medianoche UTC): una consulta de prueba cada 90 min
+        if ultima and ahora - ultima >= timedelta(minutes=90):
+            libres = 1
+        else:
+            print("API-Football: tope del dia alcanzado")
+            return 0
+    if not pendientes and ultima and ahora - ultima < timedelta(minutes=60):
+        return 0                                      # solo hay partidos viejos por recuperar: con calma
     fin_dia = ahora.replace(hour=23, minute=0, second=0, microsecond=0)
     minutos_restantes = max(30, (fin_dia - ahora).total_seconds() / 60)
     cada = min(API_MAX_MIN, max(API_MIN_MIN, minutos_restantes / libres))
@@ -344,7 +352,7 @@ def api_futbol(dia, vivo, ahora):
         return 0
     por_id = {f["fixture"]["id"]: f for f in datos.get("response", [])}
     cambios = 0
-    for p in pendientes:
+    for p in pendientes + viejos:
         f = por_id.get(p.get("id"))
         if not f:
             continue
