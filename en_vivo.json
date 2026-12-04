@@ -15,37 +15,37 @@
   },
   "1640131": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 63,
    "gl": 0,
    "gv": 0
   },
   "1650725": {
    "estado": "LIVE",
-   "minuto": 73,
-   "gl": 2,
+   "minuto": 77,
+   "gl": 1,
    "gv": 1
   },
   "1650726": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 75,
    "gl": 1,
    "gv": 0
   },
   "1650727": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 75,
    "gl": 1,
    "gv": 1
   },
   "1650730": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 77,
    "gl": 0,
    "gv": 1
   },
   "1653365": {
    "estado": "LIVE",
-   "minuto": 68,
+   "minuto": 72,
    "gl": 0,
    "gv": 0
   },
@@ -63,67 +63,79 @@
   },
   "1650724": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 77,
    "gl": 0,
    "gv": 0
   },
   "1507270": {
    "estado": "LIVE",
-   "minuto": 28,
+   "minuto": 32,
    "gl": 1,
    "gv": 1
   },
   "1507271": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 33,
    "gl": 1,
    "gv": 0
   },
   "1507272": {
    "estado": "LIVE",
-   "minuto": 31,
-   "gl": 0,
+   "minuto": 35,
+   "gl": 1,
    "gv": 0
   },
   "1507273": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
   "1509233": {
    "estado": "LIVE",
-   "minuto": 28,
+   "minuto": 32,
    "gl": 0,
    "gv": 1
   },
   "1556171": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 31,
    "gl": 0,
    "gv": 0
   },
   "1507269": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 29,
    "gl": 0,
    "gv": 0
   },
   "1509236": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 30,
    "gl": 1,
    "gv": 1
   },
   "1621401": {
    "estado": "LIVE",
-   "minuto": 1,
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   },
   "1621691": {
    "estado": "LIVE",
-   "minuto": 1,
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "1621689": {
+   "estado": "LIVE",
+   "minuto": 2,
+   "gl": 0,
+   "gv": 0
+  },
+  "1629504": {
+   "estado": "LIVE",
+   "minuto": 3,
    "gl": 0,
    "gv": 0
   }
@@ -141,10 +153,10 @@
  "videos": {
   "hoy": "2026-12-04T04:00:19.969913-05:00"
  },
- "actualizado": "05:00",
+ "actualizado": "05:05",
  "ss": {
-  "ultima": "2026-12-04T05:00:18.771718-05:00",
-  "leidos": 47
+  "ultima": "2026-12-04T05:05:10.537585-05:00",
+  "leidos": 55
  },
  "api": {
   "dia": "2026-12-04",
