@@ -4598,7 +4598,7 @@
    "gv": 1
   },
   "1649673": {
-   "estado": "LIVE",
+   "estado": "PEN",
    "minuto": 120,
    "gl": 3,
    "gv": 3
@@ -4641,13 +4641,13 @@
   },
   "1632074": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 1,
-   "gv": 1
+   "gv": 2
   },
   "1632075": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
@@ -4659,25 +4659,25 @@
   },
   "1653683": {
    "estado": "LIVE",
-   "minuto": 86,
-   "gl": 4,
+   "minuto": 90,
+   "gl": 5,
    "gv": 0
   },
   "1505580": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
    "gv": 1
   },
   "1505581": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": 90,
    "gl": 0,
    "gv": 0
   },
   "1505582": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
    "gv": 0
   },
@@ -4685,51 +4685,51 @@
    "estado": "LIVE",
    "minuto": 90,
    "gl": 0,
-   "gv": 2
+   "gv": 3
   },
   "1648040": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 3,
    "gv": 2
   },
   "1653362": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 86,
    "gl": 1,
    "gv": 0
   },
   "1639812": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 57,
    "gl": 0,
    "gv": 0
   },
   "1639814": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 57,
    "gl": 0,
    "gv": 1
   },
   "1653792": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 1
   },
   "1647139": {
    "estado": "LIVE",
-   "minuto": 21,
+   "minuto": 25,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
   "ultima": "2026-12-05T15:15:11.384130-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T17:50:12.247553-05:00",
-  "leidos": 228
+  "ultima": "2026-12-05T17:55:11.108407-05:00",
+  "leidos": 226
  },
  "hl": {
   "dia": "2026-12-05",
@@ -4742,7 +4742,7 @@
   "hoy": "2026-12-05T17:15:11.946608-05:00",
   "ayer": true
  },
- "actualizado": "17:50",
+ "actualizado": "17:55",
  "api": {
   "dia": "2026-12-05",
   "usadas": 65,
