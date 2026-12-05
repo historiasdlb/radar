@@ -4401,7 +4401,7 @@
   },
   "1613129": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 2,
    "gv": 3
   },
@@ -4418,7 +4418,7 @@
    "gv": 2
   },
   "1601637": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 2,
    "gv": 1
@@ -4431,55 +4431,55 @@
   },
   "1582955": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 73,
    "gl": 0,
    "gv": 1
   },
   "1579882": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 4,
    "gv": 1
   },
   "1580035": {
    "estado": "LIVE",
-   "minuto": 64,
-   "gl": 3,
+   "minuto": 70,
+   "gl": 4,
    "gv": 1
   },
   "1647682": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 65,
    "gl": 2,
-   "gv": 1
+   "gv": 2
   },
   "1647726": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 63,
    "gl": 2,
    "gv": 0
   },
   "1639843": {
    "estado": "LIVE",
-   "minuto": 64,
-   "gl": 1,
+   "minuto": 70,
+   "gl": 2,
    "gv": 2
   },
   "1645287": {
    "estado": "LIVE",
-   "minuto": 61,
+   "minuto": 67,
    "gl": 3,
    "gv": 0
   },
   "1552244": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 60,
    "gl": 0,
    "gv": 1
   },
   "1553246": {
-   "estado": "HT",
-   "minuto": 42,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 1
   },
@@ -4502,7 +4502,7 @@
    "gv": 0
   },
   "1651249": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 1
@@ -4521,115 +4521,115 @@
   },
   "1646677": {
    "estado": "LIVE",
-   "minuto": 37,
+   "minuto": 43,
    "gl": 0,
-   "gv": 2
+   "gv": 3
   },
   "1646680": {
    "estado": "LIVE",
-   "minuto": 37,
+   "minuto": 43,
    "gl": 0,
    "gv": 0
   },
   "1550225": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 1
   },
   "1552837": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 1
   },
   "1552840": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 1,
    "gv": 1
   },
   "1552841": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "1552843": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "1552548": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 44,
    "gl": 0,
    "gv": 0
   },
   "1571238": {
    "estado": "LIVE",
-   "minuto": 23,
+   "minuto": 29,
    "gl": 0,
    "gv": 0
   },
   "1597836": {
    "estado": "LIVE",
-   "minuto": 21,
-   "gl": 0,
+   "minuto": 27,
+   "gl": 1,
    "gv": 0
   },
   "1653815": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 31,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "1552248": {
    "estado": "LIVE",
-   "minuto": 23,
+   "minuto": 28,
    "gl": 0,
    "gv": 0
   },
   "1557499": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "1649673": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "1570057": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 29,
    "gl": 1,
    "gv": 1
   },
   "1651258": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 26,
    "gl": 0,
    "gv": 0
   },
   "1570476": {
    "estado": "LIVE",
-   "minuto": 21,
+   "minuto": 26,
    "gl": 0,
    "gv": 0
   },
   "1647632": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 1,
    "gv": 0
   },
   "1646049": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 15,
    "gl": 0,
    "gv": 0
   }
@@ -4638,8 +4638,8 @@
   "ultima": "2026-12-05T15:15:11.384130-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T15:25:15.939088-05:00",
-  "leidos": 252
+  "ultima": "2026-12-05T15:30:14.302278-05:00",
+  "leidos": 243
  },
  "hl": {
   "dia": "2026-12-05",
@@ -4652,11 +4652,11 @@
   "hoy": "2026-12-05T14:15:11.692805-05:00",
   "ayer": true
  },
- "actualizado": "15:25",
+ "actualizado": "15:30",
  "api": {
   "dia": "2026-12-05",
-  "usadas": 55,
-  "ultima": "2026-12-05T15:15:11.384130-05:00",
+  "usadas": 56,
+  "ultima": "2026-12-05T15:30:14.302278-05:00",
   "quedan": 99
  },
  "cuotas": {
