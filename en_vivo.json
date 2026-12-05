@@ -2,7 +2,7 @@
  "fecha": "2026-12-05",
  "partidos": {
   "1555844": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
@@ -26,13 +26,13 @@
    "gv": 2
   },
   "1606799": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "1647402": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
@@ -50,7 +50,7 @@
    "gv": 0
   },
   "1556178": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 0
@@ -68,25 +68,25 @@
    "gv": 0
   },
   "1555850": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "1606796": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
   },
   "1606800": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "1606801": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 1
@@ -96,8 +96,8 @@
   "ultima": "2026-12-05T00:00:17.781234-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T00:50:10.550104-05:00",
-  "leidos": 21
+  "ultima": "2026-12-05T00:55:10.571167-05:00",
+  "leidos": 19
  },
  "hl": {
   "dia": "2026-12-05",
@@ -107,5 +107,5 @@
   "quedan": 23
  },
  "videos": {},
- "actualizado": "00:50"
+ "actualizado": "00:55"
 }
