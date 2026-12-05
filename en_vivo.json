@@ -3,13 +3,13 @@
  "partidos": {
   "1555844": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 0,
    "gv": 2
   },
   "1555849": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 3,
    "gv": 0
   },
@@ -27,20 +27,20 @@
   },
   "1606799": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "1647402": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "1647403": {
    "estado": "LIVE",
    "minuto": "90+",
-   "gl": 3,
+   "gl": 4,
    "gv": 1
   },
   "1647404": {
@@ -51,7 +51,7 @@
   },
   "1556178": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": 90,
    "gl": 0,
    "gv": 0
   },
@@ -63,31 +63,31 @@
   },
   "1555843": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
   "1555850": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "1606796": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 0,
    "gv": 1
   },
   "1606800": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "1606801": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 3,
    "gv": 1
   },
@@ -98,13 +98,13 @@
    "gv": 1
   },
   "1556172": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "1556180": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 0
@@ -114,8 +114,8 @@
   "ultima": "2026-12-05T00:00:17.781234-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T01:50:12.793994-05:00",
-  "leidos": 38
+  "ultima": "2026-12-05T01:55:09.932234-05:00",
+  "leidos": 36
  },
  "hl": {
   "dia": "2026-12-05",
@@ -125,11 +125,11 @@
   "quedan": 23
  },
  "videos": {},
- "actualizado": "01:50",
+ "actualizado": "01:55",
  "api": {
   "dia": "2026-12-05",
-  "usadas": 1,
-  "ultima": "2026-12-05T01:00:17.520048-05:00",
+  "usadas": 2,
+  "ultima": "2026-12-05T01:55:09.932234-05:00",
   "quedan": 99
  }
 }
