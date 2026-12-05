@@ -1,1 +1,1 @@
-{"SOT_O":{"n":7,"g":6,"acierto":0.778,"prob_media":0.789,"factor":0.985},"SOT_U":{"n":6,"g":5,"acierto":0.75,"prob_media":0.79,"factor":0.949},"COR_U":{"n":4,"g":4,"acierto":0.833,"prob_media":0.775,"factor":1.076},"COR_O":{"n":9,"g":7,"acierto":0.727,"prob_media":0.81,"factor":0.898}}
+{"SOT_O":{"n":7,"g":6,"acierto":0.778,"prob_media":0.789,"factor":0.985},"SOT_U":{"n":7,"g":6,"acierto":0.778,"prob_media":0.784,"factor":0.993},"COR_U":{"n":4,"g":4,"acierto":0.833,"prob_media":0.775,"factor":1.076},"COR_O":{"n":9,"g":7,"acierto":0.727,"prob_media":0.81,"factor":0.898}}
