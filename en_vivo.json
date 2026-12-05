@@ -3,109 +3,109 @@
  "partidos": {
   "1555844": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 0,
    "gv": 1
   },
   "1555849": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 3,
    "gv": 0
   },
   "1606797": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 82,
    "gl": 0,
    "gv": 1
   },
   "1606798": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 1,
    "gv": 3
   },
   "1606799": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 79,
    "gl": 1,
    "gv": 0
   },
   "1647402": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 78,
    "gl": 1,
    "gv": 0
   },
   "1647403": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 3,
    "gv": 1
   },
   "1647404": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 83,
    "gl": 3,
    "gv": 0
   },
   "1556178": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 79,
    "gl": 0,
    "gv": 0
   },
   "1556179": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 81,
    "gl": 1,
    "gv": 0
   },
   "1555843": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 0,
    "gv": 0
   },
   "1555850": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 1,
    "gv": 0
   },
   "1606796": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 78,
    "gl": 0,
    "gv": 1
   },
   "1606800": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 1,
    "gv": 0
   },
   "1606801": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 3,
    "gv": 1
   },
   "1641089": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 40,
    "gl": 2,
    "gv": 1
   },
   "1556172": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 37,
    "gl": 0,
    "gv": 0
   },
   "1556180": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 37,
    "gl": 0,
    "gv": 0
   }
@@ -114,8 +114,8 @@
   "ultima": "2026-12-05T00:00:17.781234-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T01:35:10.589312-05:00",
-  "leidos": 37
+  "ultima": "2026-12-05T01:40:12.875909-05:00",
+  "leidos": 38
  },
  "hl": {
   "dia": "2026-12-05",
@@ -125,7 +125,7 @@
   "quedan": 23
  },
  "videos": {},
- "actualizado": "01:35",
+ "actualizado": "01:40",
  "api": {
   "dia": "2026-12-05",
   "usadas": 1,
