@@ -2,7 +2,7 @@
  "fecha": "2026-12-05",
  "partidos": {
   "1555844": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 2
@@ -26,13 +26,13 @@
    "gv": 3
   },
   "1606799": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "1647402": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 0
@@ -68,25 +68,25 @@
    "gv": 0
   },
   "1555850": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "1606796": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 1
   },
   "1606800": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "1606801": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 3,
    "gv": 1
@@ -114,8 +114,8 @@
   "ultima": "2026-12-05T00:00:17.781234-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T02:00:19.113651-05:00",
-  "leidos": 30
+  "ultima": "2026-12-05T02:05:11.142774-05:00",
+  "leidos": 45
  },
  "hl": {
   "dia": "2026-12-05",
@@ -127,7 +127,7 @@
  "videos": {
   "hoy": "2026-12-05T02:00:19.113651-05:00"
  },
- "actualizado": "02:00",
+ "actualizado": "02:05",
  "api": {
   "dia": "2026-12-05",
   "usadas": 2,
