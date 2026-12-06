@@ -28,9 +28,9 @@ def _cargar():
     for m in sp.values():
         if m.get("gl") is None or m.get("gv") is None: continue
         t = m["gl"] + m["gv"]
-        for nom, gf, gc, sf, sa in ((m["l"], m["gl"], m["gv"], m["L"].get("a"), m["V"].get("a")),
-                                    (m["v"], m["gv"], m["gl"], m["V"].get("a"), m["L"].get("a"))):
-            _hist.setdefault(nom, []).append((m["f"], gf, gc, m["liga"], sf, sa))
+        for nom, gf, gc, sf, sa, ho in ((m["l"], m["gl"], m["gv"], m["L"].get("a"), m["V"].get("a"), 1),
+                                        (m["v"], m["gv"], m["gl"], m["V"].get("a"), m["L"].get("a"), 0)):
+            _hist.setdefault(nom, []).append((m["f"], gf, gc, m["liga"], sf, sa, ho))
         for i, v in enumerate((t > 1.5, t > 2.5, t > 3.5, m["gl"] > 0 and m["gv"] > 0)): tot[i] += v
         tot[6] += 1
     global _mg, _conv
@@ -42,7 +42,7 @@ def _cargar():
     _base = {"o15": tot[0] / n, "o25": tot[1] / n, "o35": tot[2] / n, "btts": tot[3] / n, "win": 0.40, "loss": 0.40}
     for v in _hist.values(): v.sort()
 
-def _tasas(nombre, fecha):
+def _tasas(nombre, fecha, ho=None):
     h = [x for x in _hist.get(nombre, []) if x[0] < fecha][-VENTANA:]
     n = len(h)
     if n < MIN_PJ: return None
@@ -55,6 +55,11 @@ def _tasas(nombre, fecha):
     if len(hs) >= 5:
         sf = (sum(x[4] for x in hs) / len(hs) * _conv * len(hs) + k * _mg) / (len(hs) + k)
         sa = (sum(x[5] for x in hs) / len(hs) * _conv * len(hs) + k * _mg) / (len(hs) + k)
+    if ho is not None:                      # como le va en casa (o de visita): ultimos 8 en esa condicion
+        hh = [x for x in _hist.get(nombre, []) if x[0] < fecha and x[6] == ho][-8:]
+        kk = 4
+        gf = 0.7 * gf + 0.3 * (sum(x[1] for x in hh) + kk * gf) / (len(hh) + kk)
+        gc = 0.7 * gc + 0.3 * (sum(x[2] for x in hh) + kk * gc) / (len(hh) + kk)
     return {"n": n, "gf": gf, "gc": gc, "sf": sf, "sa": sa,
             "o15": sm(sum(g + c > 1.5 for _, g, c, *_r in h), _base["o15"]),
             "o25": sm(sum(g + c > 2.5 for _, g, c, *_r in h), _base["o25"]),
@@ -93,7 +98,7 @@ def ajustar(mk, local, visita, liga_id, fecha=None, xg=None, fn_mercados=None):
         fecha = fecha or (datetime.now(timezone(timedelta(hours=-5))) + timedelta(days=0)).strftime("%Y-%m-%d")
         ln, vn = _nombre(local, cod), _nombre(visita, cod)
         if not ln or not vn or ln == vn: return mk, False
-        a, b = _tasas(ln, fecha), _tasas(vn, fecha)
+        a, b = _tasas(ln, fecha, 1), _tasas(vn, fecha, 0)
         if not a or not b: return mk, False
     except Exception:
         return mk, False
