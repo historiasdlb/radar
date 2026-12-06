@@ -68,6 +68,8 @@ def main():
                 r["pg"] += gf > gc; r["pp"] += gf < gc; r["pe"] += gf == gc
                 r["pts"] += 3 if gf > gc else (1 if gf == gc else 0)
                 r["vivo"] = True
+                r["marc"] = f"{gf}:{gc}"                         # marcador del partido que esta jugando
+                r["res"] = "g" if gf > gc else ("p" if gf < gc else "e")   # ganando / perdiendo / empatando
                 tocadas.add(id(r))
             usados += 1
         if not usados:
