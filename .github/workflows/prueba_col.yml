@@ -1,0 +1,16 @@
+name: prueba col
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -A "Mozilla/5.0" "https://site.api.espn.com/apis/site/v2/sports/soccer/col.1/scoreboard?dates=20261205" > /tmp/s.json
+          python3 - <<'P'
+          import json
+          d=json.load(open('/tmp/s.json'))
+          for e in d['events']:
+              c=e['competitions'][0]
+              print(e['id'],e['name'],e['status']['type']['name'],[ (x['homeAway'],x['score']) for x in c['competitors']],len(c.get('details',[])))
+              for x in c.get('details',[]): print('  ',x.get('clock',{}).get('displayValue'),x.get('type',{}).get('text'),x.get('scoringPlay'))
+          P
