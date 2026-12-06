@@ -39,6 +39,10 @@ jobs:
         continue-on-error: true
         run: python copas.py
 
+      - name: Posiciones actuales en cada partido
+        continue-on-error: true
+        run: python refrescar_tablas.py
+
       - name: Analisis de corners, tiros y porteros
         continue-on-error: true
         run: python analisis_stats.py
