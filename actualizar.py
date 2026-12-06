@@ -60,6 +60,7 @@ ANULADOS = ("PST", "CANC", "ABD", "AWD", "WO")
 SIN_EMPEZAR = ("NS", "TBD")
 
 consultas = 0
+API_CAIDA = False         # True si API-Football no responde (cuenta suspendida, sin cuota): se usa ESPN de respaldo
 
 # ---------- football-data.org (gratis, sin tope diario) ----------
 # API-Football gratis solo deja pedir hoy y manana. Los dias 3 a 6 de la barra se llenan
@@ -120,7 +121,9 @@ class SinCuota(ErrorAPI):
 
 
 def api(ruta, **params):
-    global consultas
+    global consultas, API_CAIDA
+    if API_CAIDA:
+        raise SinCuota("API-Football no disponible")
     if consultas >= MAX_CONSULTAS:
         raise SinCuota("tope interno de consultas")
     consultas += 1
@@ -133,6 +136,7 @@ def api(ruta, **params):
     if err:
         print("Aviso API:", ruta, params, err)
         if isinstance(err, dict) and any(k in err for k in ("requests", "rateLimit", "token", "access")):
+            API_CAIDA = True
             raise SinCuota(str(err))
         raise ErrorAPI(str(err))     # nunca guardar una respuesta con error como si estuviera vacia
     return datos.get("response", [])
@@ -751,6 +755,28 @@ def main():
         for i, fecha in enumerate(fechas):        # si falla, se dejan los datos que ya habia
             if i >= PLAN_DIAS and fecha not in registros and anteriores.get(fecha):
                 registros[fecha] = [sin_analisis(p) for p in anteriores[fecha]["partidos"]]
+
+    # 3c. respaldo: si API-Football no responde, los partidos de las ligas de ESPN se piden a ESPN
+    if API_CAIDA:
+        try:
+            import fuente_espn
+            from en_vivo import ESPN_LIGAS, parecido as par
+            lista = fuente_espn.partidos(fechas, ESPN_LIGAS, LIGAS, logo_liga, set(LIGAS))
+            for i, fecha in enumerate(fechas):
+                actual = [x for x in registros.get(fecha, [])
+                          if not (x.get("fuente") == "fd" and x.get("liga_id") in ESPN_LIGAS)]
+                nuevos = 0
+                for e in lista.get(fecha, []):
+                    if i > 0 and e["estado_partido"] not in SIN_EMPEZAR:
+                        continue
+                    if any(x["liga_id"] == e["liga_id"] and par(x["local"], e["local"]) >= 0.7
+                           and par(x["visita"], e["visita"]) >= 0.7 for x in actual):
+                        continue
+                    actual.append(e); nuevos += 1
+                registros[fecha] = actual
+                print(f"ESPN respaldo {fecha}: {nuevos} partidos nuevos, {len(actual)} en total")
+        except Exception as e:
+            print("Aviso respaldo ESPN:", e)
 
     # 4. tablas: solo ligas que jugaron ayer, que faltan o que estan viejas (prioridad: hoy primero)
     jugaron = {f'{f["league"]["id"]}-{f["league"]["season"]}' for f in crudos_ayer
