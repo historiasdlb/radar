@@ -3,19 +3,19 @@
  "partidos": {
   "90558815": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 75,
    "gl": 0,
    "gv": 1
   },
   "90558499": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 61,
    "gl": 1,
    "gv": 1
   },
   "90561987": {
    "estado": "LIVE",
-   "minuto": 43,
+   "minuto": 45,
    "gl": 1,
    "gv": 0
   }
@@ -33,7 +33,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "07:45",
+ "actualizado": "07:50",
  "cuotas": {
   "dia": "2026-12-06"
  }
