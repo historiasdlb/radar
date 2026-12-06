@@ -4736,8 +4736,8 @@
    "gv": 2
   },
   "1653816": {
-   "estado": "LIVE",
-   "minuto": 89,
+   "estado": "FT",
+   "minuto": 90,
    "gl": 1,
    "gv": 3
   },
@@ -4755,19 +4755,19 @@
   },
   "1653406": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 83,
    "gl": 2,
    "gv": 0
   },
   "1653642": {
    "estado": "LIVE",
-   "minuto": 83,
+   "minuto": 87,
    "gl": 2,
    "gv": 0
   },
   "1653684": {
    "estado": "LIVE",
-   "minuto": 80,
+   "minuto": 84,
    "gl": 3,
    "gv": 0
   },
@@ -4785,8 +4785,8 @@
   },
   "1648041": {
    "estado": "LIVE",
-   "minuto": 74,
-   "gl": 1,
+   "minuto": 78,
+   "gl": 2,
    "gv": 1
   },
   "1653974": {
@@ -4797,37 +4797,37 @@
   },
   "1639066": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 3,
    "gv": 0
   },
   "1639068": {
    "estado": "LIVE",
-   "minuto": 42,
+   "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "1639070": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 2,
    "gv": 0
   },
   "1653479": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "1639067": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "1639069": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 1,
    "gv": 0
   }
@@ -4836,25 +4836,25 @@
   "ultima": "2026-12-05T18:20:10.681104-05:00"
  },
  "ss": {
-  "ultima": "2026-12-05T20:40:11.140579-05:00",
+  "ultima": "2026-12-05T20:45:13.184729-05:00",
   "leidos": 221
  },
  "hl": {
   "dia": "2026-12-06",
-  "usadas": 31,
-  "ultima": "2026-12-05T20:25:11.851545-05:00",
+  "usadas": 37,
+  "ultima": "2026-12-05T20:45:13.184729-05:00",
   "paginas": 6,
-  "quedan": 63
+  "quedan": 57
  },
  "videos": {
   "hoy": "2026-12-05T20:20:11.395073-05:00",
   "ayer": true
  },
- "actualizado": "20:40",
+ "actualizado": "20:45",
  "api": {
   "dia": "2026-12-06",
-  "usadas": 20,
-  "ultima": "2026-12-05T20:40:11.140579-05:00",
+  "usadas": 21,
+  "ultima": "2026-12-05T20:45:13.184729-05:00",
   "quedan": 99
  },
  "cuotas": {
