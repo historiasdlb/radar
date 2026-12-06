@@ -729,26 +729,28 @@ def cerrar_atascados(dia, hoy, ahora):
     return n
 
 
-def corregir_ayer(ahora):
+def corregir_ayer(ahora, atras=1):
     """Partidos de AYER que se cerraron por tiempo sin que ESPN los confirmara (ESPN a veces tarda horas en
     poner el final). Se vuelven a pedir a ESPN y, si el marcador final es otro, se corrige el dia, el acierto y el historial."""
-    ayer = (ahora - timedelta(days=1)).strftime("%Y-%m-%d")
+    ayer = (ahora - timedelta(days=atras)).strftime("%Y-%m-%d")
     ruta = f"dias/{ayer}.json"
     dia = cargar(ruta, None)
-    if not dia or ahora.hour >= 14:
+    if not dia or (atras == 1 and ahora.hour >= 14):
         return 0
     pend = {}
     for p in dia["partidos"]:
         codigo = ESPN_LIGAS.get(p.get("liga_id"))
-        if codigo and p.get("estado_partido") in FINAL and not p.get("verif_espn"):
+        if codigo and (p.get("estado_partido") in FINAL or p.get("estado_partido") in ("NS", "LIVE", "HT", None)) and not p.get("verif_espn"):
             try:
                 ini = datetime.strptime(ayer + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
             except Exception:
                 continue
+            if p.get("estado_partido") not in FINAL and ahora - ini < timedelta(hours=3):
+                continue
             pend.setdefault(codigo, []).append((p, ini.astimezone(timezone.utc)))
     if not pend:
         return 0
-    fechas = [ayer.replace("-", ""), ahora.strftime("%Y%m%d")]
+    fechas = [ayer.replace("-", ""), (datetime.strptime(ayer, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y%m%d")]
     por_id = {p["id"]: p for p in dia["partidos"]}
     hist = cargar("historial.json", {"picks": [], "resumen": {}})
     cambios = 0
@@ -819,6 +821,7 @@ def main():
     otros += cerrar_atascados(dia, hoy, ahora)
     try:
         corregir_ayer(ahora)
+        corregir_ayer(ahora, 2)
     except Exception as e:
         print("Aviso corregir ayer", e)
 
