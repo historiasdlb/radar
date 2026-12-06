@@ -24,6 +24,8 @@ def guardar(n, d):
 
 def p_mas(media, linea):
     """P(X > linea) con Poisson algo mas abierta (corners y tiros varian mas que los goles)."""
+    if media <= 0.05:
+        return 0.0
     k = int(linea)                                  # "mas de 8.5" = 9 o mas
     var = 1.25                                       # dispersion
     # binomial negativa con varianza = var * media

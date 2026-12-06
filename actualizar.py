@@ -610,7 +610,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
         partidos.append(p)
     importancia.poner(partidos)            # 'imp': que tan importante es el partido por el nivel de los equipos
     partidos.sort(key=lambda p: (p["hora"], not p["principal"]))
-    if congelado:
+    if congelado and (anterior.get("pick_dia") or not any(p.get("pick") for p in partidos)):
         pick_dia, combinada = anterior.get("pick_dia"), anterior.get("combinada")
     else:
         pick_dia, combinada = destacados(partidos)
