@@ -729,6 +729,75 @@ def cerrar_atascados(dia, hoy, ahora):
     return n
 
 
+def corregir_ayer(ahora):
+    """Partidos de AYER que se cerraron por tiempo sin que ESPN los confirmara (ESPN a veces tarda horas en
+    poner el final). Se vuelven a pedir a ESPN y, si el marcador final es otro, se corrige el dia, el acierto y el historial."""
+    ayer = (ahora - timedelta(days=1)).strftime("%Y-%m-%d")
+    ruta = f"dias/{ayer}.json"
+    dia = cargar(ruta, None)
+    if not dia or ahora.hour >= 14:
+        return 0
+    pend = {}
+    for p in dia["partidos"]:
+        codigo = ESPN_LIGAS.get(p.get("liga_id"))
+        if codigo and p.get("estado_partido") in FINAL and not p.get("verif_espn"):
+            try:
+                ini = datetime.strptime(ayer + " " + p["hora"], "%Y-%m-%d %H:%M").replace(tzinfo=BOGOTA)
+            except Exception:
+                continue
+            pend.setdefault(codigo, []).append((p, ini.astimezone(timezone.utc)))
+    if not pend:
+        return 0
+    fechas = [ayer.replace("-", ""), ahora.strftime("%Y%m%d")]
+    por_id = {p["id"]: p for p in dia["partidos"]}
+    hist = cargar("historial.json", {"picks": [], "resumen": {}})
+    cambios = 0
+    for codigo, lista in pend.items():
+        try:
+            eventos = pedir_liga(codigo, fechas)
+        except Exception as e:
+            print("Aviso ESPN ayer", codigo, e)
+            continue
+        for p, ini in lista:
+            e = emparejar(p, ini, eventos)
+            if not e or e["estado"] not in FINAL or e["gl"] is None:
+                continue
+            p["verif_espn"] = True
+            cambios += 1
+            if (e["gl"], e["gv"]) != (p.get("goles_local"), p.get("goles_visita")) or e["estado"] != p.get("estado_partido"):
+                print(f'Corregido: {p["local"]} {p.get("goles_local")}-{p.get("goles_visita")} -> {e["gl"]}-{e["gv"]}')
+            p["estado_partido"], p["goles_local"], p["goles_visita"], p["minuto"] = e["estado"], e["gl"], e["gv"], None
+            if e.get("espn_id"):
+                p["espn"] = {"liga": codigo, "id": str(e["espn_id"])}
+            det = e.get("detalle") or {"eventos": [], "stats": []}
+            if not det["stats"] and e.get("espn_id"):
+                try:
+                    det = detalle_resumen(codigo, e["espn_id"])
+                except Exception:
+                    pass
+            if det["eventos"] or det["stats"]:
+                p["detalle"] = det
+            if p.get("pick"):
+                p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
+            for h in hist["picks"]:
+                if h["id"] == p["id"] and h["fecha"] == ayer and h["estado"] in ("ganado", "perdido"):
+                    h["marcador"] = f'{e["gl"]}-{e["gv"]}'
+                    h["estado"] = "ganado" if gana(h["mercado"], e["gl"], e["gv"]) else "perdido"
+    if cambios:
+        if dia.get("pick_dia"):
+            dia["pick_dia"]["acierto"] = por_id.get(dia["pick_dia"].get("id"), {}).get("acierto")
+        if dia.get("combinada"):
+            ac = [por_id.get(c.get("id"), {}).get("acierto") for c in dia["combinada"]["picks"]]
+            dia["combinada"]["acierto"] = False if False in ac else (True if all(a is True for a in ac) else None)
+        guardar(ruta, dia, ascii_=False)
+        cerr = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
+        g = sum(1 for h in cerr if h["estado"] == "ganado")
+        hist["resumen"] = {"ganados": g, "perdidos": len(cerr) - g, "acierto": round(g / len(cerr), 3) if cerr else 0}
+        guardar("historial.json", hist)
+        print(f"Ayer: {cambios} partidos verificados con ESPN")
+    return 0
+
+
 def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -748,6 +817,10 @@ def main():
     otros += videos(dia, vivo, ahora)              # goles y resumen en video
     otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
     otros += cerrar_atascados(dia, hoy, ahora)
+    try:
+        corregir_ayer(ahora)
+    except Exception as e:
+        print("Aviso corregir ayer", e)
 
     # partidos de ligas conocidas que ya empezaron y no han terminado
     revisar = {}
