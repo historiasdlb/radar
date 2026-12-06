@@ -489,7 +489,7 @@ def logo_liga(liga_id):
     return MEDIA + f"leagues/{liga_id}.png" if liga_id and liga_id < FD_ID_BASE else ""
 
 
-CAMPOS_ANALISIS = ("p1", "px", "p2", "xg_local", "xg_visita", "mercados", "marcadores", "pick", "consejo")
+CAMPOS_ANALISIS = ("mercados_modelo", "p1", "px", "p2", "xg_local", "xg_visita", "mercados", "marcadores", "pick", "consejo")
 
 
 def base(f):
@@ -536,7 +536,15 @@ def analizar(p, tablas, preds, presu):
             return None
         xg, consejo = tuple(preds[fid]["xg"]), preds[fid]["consejo"]
     xl, xv, mk, marc = mercados(*xg)
-    return {"p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
+    crudo = mk
+    try:
+        import forma_equipos
+        mk, usado = forma_equipos.ajustar(mk, p["local"], p["visita"], p["liga_id"], p.get("fecha"))
+    except Exception:
+        usado = False
+    if not usado:
+        crudo = None
+    return {"mercados_modelo": crudo, "p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
             "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
             "pick": mejor_pick(mk, p["local"], p["visita"], p["liga"]), "consejo": consejo}
 
