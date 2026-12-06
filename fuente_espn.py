@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 BOGOTA = timezone(timedelta(hours=-5))
 ESPN_ID_BASE = 80000000
-URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}-{}&limit=300"
+URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 ESTADOS = {"STATUS_SCHEDULED": "NS", "STATUS_FULL_TIME": "FT", "STATUS_FINAL": "FT", "STATUS_FINAL_AET": "AET",
            "STATUS_FINAL_PEN": "PEN", "STATUS_POSTPONED": "PST", "STATUS_CANCELED": "CANC",
            "STATUS_ABANDONED": "ABD", "STATUS_HALFTIME": "HT", "STATUS_IN_PROGRESS": "1H",
@@ -14,9 +14,9 @@ ESTADOS = {"STATUS_SCHEDULED": "NS", "STATUS_FULL_TIME": "FT", "STATUS_FINAL": "
 
 
 def _pedir(args):
-    codigo, d0, d1 = args
+    codigo, dia = args
     try:
-        req = urllib.request.Request(URL.format(codigo, d0, d1), headers={"User-Agent": "RadarDePartidos"})
+        req = urllib.request.Request(URL.format(codigo, dia), headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=25) as r:
             return codigo, json.loads(r.read().decode("utf-8"))
     except Exception as e:
@@ -32,9 +32,13 @@ def partidos(fechas, ligas, nombres_liga, logo_liga, principales):
         por_codigo.setdefault(cod, liga_id)                  # un codigo ESPN -> una liga
     d0 = (datetime.strptime(min(fechas), "%Y-%m-%d") - timedelta(days=1)).strftime("%Y%m%d")
     d1 = (datetime.strptime(max(fechas), "%Y-%m-%d") + timedelta(days=1)).strftime("%Y%m%d")
-    with ThreadPoolExecutor(8) as ex:
-        respuestas = list(ex.map(_pedir, [(c, d0, d1) for c in por_codigo]))
+    dias, d = [], datetime.strptime(d0, "%Y%m%d")
+    while d.strftime("%Y%m%d") <= d1:
+        dias.append(d.strftime("%Y%m%d")); d += timedelta(days=1)
+    with ThreadPoolExecutor(12) as ex:
+        respuestas = list(ex.map(_pedir, [(c, dia) for c in por_codigo for dia in dias]))
     salida = {f: [] for f in fechas}
+    vistos = set()
     for codigo, datos in respuestas:
         if not datos:
             continue
@@ -42,6 +46,9 @@ def partidos(fechas, ligas, nombres_liga, logo_liga, principales):
         nombre_espn = ((datos.get("leagues") or [{}])[0]).get("name", "")
         for ev in datos.get("events", []):
             try:
+                if ev["id"] in vistos:
+                    continue
+                vistos.add(ev["id"])
                 utc = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
                 local = utc.astimezone(BOGOTA)
                 fecha = local.strftime("%Y-%m-%d")
