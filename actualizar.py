@@ -277,10 +277,13 @@ ETIQUETA = {"1": "Gana local", "X": "Empate", "2": "Gana visita", "1X": "Local o
             "U35": "Menos de 3.5 goles", "BTTS_SI": "Ambos marcan: sí", "BTTS_NO": "Ambos marcan: no"}
 
 
-def factor_historial(mercado, liga):
+def factor_historial(mercado, liga, local="", visita=""):
     """Cuanto se confia en este tipo de pick y en esta liga segun lo que ya acerto (1 = sin cambio)."""
     g0 = AUTO["g0"]           # lo desconocido se trata como el promedio general, no como "perfecto"
     f = AUTO["f_m"].get(mercado, g0) * AUTO["f_l"].get(liga, g0) / g0
+    fe = AUTO.get("f_e", {})
+    fl, fv = fe.get(local, g0), fe.get(visita, g0)      # cuanto han acertado los picks de estos dos equipos
+    f = f * ((fl + fv) / 2) / g0
     return max(0.4, min(1.15, f))
 
 
@@ -296,8 +299,8 @@ def mejor_pick(mk, local, visita, liga=""):
         cand = [(k, v) for k, v in mk.items() if 0.84 < v <= 0.97
                 and not (k == "1X" and mk.get("1", 0) < 0.15) and not (k == "X2" and mk.get("2", 0) < 0.15)]
     if not cand: return None
-    k, v = max(cand, key=lambda kv: kv[1] * factor_historial(kv[0], liga))
-    aj = min(0.95, v * factor_historial(k, liga))
+    k, v = max(cand, key=lambda kv: kv[1] * factor_historial(kv[0], liga, local, visita))
+    aj = min(0.95, v * factor_historial(k, liga, local, visita))
     return {"mercado": k, "texto": texto(k, local, visita), "prob": v, "prob_aj": round(aj, 3), "cuota": round(1 / v, 2)}
 
 
@@ -319,6 +322,13 @@ def autoanalisis(hist, ahora, por_liga=True):
     pm, pl = grupo(lambda h: h["mercado"]), grupo(lambda h: h["liga"])
     f_m = {k: round(factor(g, 8), 3) for k, g in pm.items()}
     f_l = {k: round(factor(g, 6), 3) for k, g in pl.items()}
+    pe = {}
+    for h in cerr:
+        for eq in (h.get("partido") or "").split(" vs "):
+            if eq.strip():
+                g = pe.setdefault(eq.strip(), {"n": 0, "g": 0, "esp": 0.0})
+                g["n"] += 1; g["g"] += h["estado"] == "ganado"; g["esp"] += h["prob"]
+    f_e = {k: round(factor(g, 4), 3) for k, g in pe.items() if g["n"] >= 2}
     n = len(cerr)
     ganados = sum(1 for h in cerr if h["estado"] == "ganado")
     esperado = sum(h["prob"] for h in cerr) / n if n else 0
@@ -329,6 +339,7 @@ def autoanalisis(hist, ahora, por_liga=True):
                 "real": round(g["g"] / g["n"], 3), "esperado": round(g["esp"] / g["n"], 3)}
 
     filas = [fila("tipo", k, g) for k, g in pm.items()] + ([fila("liga", k, g) for k, g in pl.items()] if por_liga else [])
+    filas_eq = [fila("equipo", k, g) for k, g in pe.items()]
     fuertes = sorted([f for f in filas if f["n"] >= 4 and f["real"] >= 0.65], key=lambda f: (-f["real"], -f["n"]))[:5]
     debiles = sorted([f for f in filas if f["n"] >= 5 and f["real"] <= 0.5], key=lambda f: (f["real"], -f["n"]))[:5]
     # calibracion: lo que la app dice vs lo que pasa
@@ -347,11 +358,15 @@ def autoanalisis(hist, ahora, por_liga=True):
                         "Por eso ahora baja la confianza en lo que más falla.")
     if fuertes: consejos.append("Donde mejor le va: " + ", ".join(etiqueta(f) for f in fuertes) + ".")
     if debiles: consejos.append("Donde más falla: " + ", ".join(etiqueta(f) for f in debiles) + ". Se eligen menos.")
+    eq_f = sorted([f for f in filas_eq if f["n"] >= 3 and f["real"] >= 0.8], key=lambda f: (-f["real"], -f["n"]))[:4]
+    eq_d = sorted([f for f in filas_eq if f["n"] >= 3 and f["real"] <= 0.34], key=lambda f: (f["real"], -f["n"]))[:4]
+    if eq_f: consejos.append("Equipos donde más acierta: " + ", ".join(etiqueta(f) for f in eq_f) + ".")
+    if eq_d: consejos.append("Equipos que más le cuestan: " + ", ".join(etiqueta(f) for f in eq_d) + ". Se eligen menos.")
     if n < 30: consejos.append("Todavía hay pocos picks cerrados; las conclusiones mejoran con los días.")
     salida = {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "muestras": n,
               "acierto": round(ganados / n, 3) if n else 0, "esperado": round(esperado, 3),
               "fuertes": fuertes, "debiles": debiles, "calibracion": cal, "consejos": consejos}
-    return {"f_m": f_m, "f_l": f_l, "g0": round(g0, 3), "salida": salida}
+    return {"f_m": f_m, "f_l": f_l, "f_e": f_e, "g0": round(g0, 3), "salida": salida}
 
 
 def gana(clave, gl, gv):
