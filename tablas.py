@@ -203,6 +203,14 @@ def main():
             json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": salida}, f,
                       ensure_ascii=False, separators=(",", ":"))
         os.replace(tmp, "ligas.json")
+        # foto de las tablas ANTES de los partidos del dia (la primera corrida de cada dia): sirve para la tabla en vivo
+        try:
+            dia = json.load(open("tablas_dia.json", encoding="utf-8")) if os.path.exists("tablas_dia.json") else {}
+            if dia.get("fecha") != hoy:
+                with open("tablas_dia.json", "w", encoding="utf-8") as f:
+                    json.dump({"fecha": hoy, "ligas": salida}, f, ensure_ascii=False, separators=(",", ":"))
+        except Exception as e:
+            print("Aviso foto del dia:", e)
         print(f"Listo: {len(salida)} ligas en ligas.json")
 
 
