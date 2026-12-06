@@ -3,13 +3,13 @@
  "partidos": {
   "90558815": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   },
   "90558499": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   }
@@ -27,5 +27,5 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "06:35"
+ "actualizado": "06:40"
 }
