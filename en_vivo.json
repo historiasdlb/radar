@@ -9,13 +9,13 @@
   },
   "90558499": {
    "estado": "LIVE",
-   "minuto": 33,
-   "gl": 0,
+   "minuto": 39,
+   "gl": 1,
    "gv": 1
   },
   "90561987": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   }
@@ -33,7 +33,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "07:05",
+ "actualizado": "07:10",
  "cuotas": {
   "dia": "2026-12-06"
  }
