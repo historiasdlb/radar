@@ -559,6 +559,8 @@ def analizar(p, tablas, preds, presu):
         usado = False
     if not usado:
         crudo = None
+    else:
+        pass
     return {"mercados_modelo": crudo, "p1": round(mk["1"] * 100), "px": round(mk["X"] * 100), "p2": round(mk["2"] * 100),
             "xg_local": xl, "xg_visita": xv, "mercados": mk, "marcadores": marc,
             "pick": mejor_pick(mk, p["local"], p["visita"], p["liga"]), "consejo": consejo}

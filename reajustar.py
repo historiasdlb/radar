@@ -29,6 +29,8 @@ def main():
             pk, mk = p.get("pick"), p.get("mercados")
             if not mk or p.get("estado_partido") not in fb.SIN_EMPEZAR:
                 continue
+            if fecha == hoy and (p.get("hora") or "99:99") <= ahora.strftime("%H:%M"):
+                continue                      # ya paso su hora: aunque el marcador tarde, no se toca el pick
             base = p.get("mercados_modelo") or mk
             try:
                 import forma_equipos
@@ -38,6 +40,7 @@ def main():
                 mk2, usado = base, False
             if usado:
                 p["mercados_modelo"], p["mercados"], mk = base, mk2, mk2
+                p["p1"], p["px"], p["p2"] = round(mk2["1"] * 100), round(mk2["X"] * 100), round(mk2["2"] * 100)
             nuevo = fb.mejor_pick(mk, p["local"], p["visita"], p.get("liga", ""))
             if nuevo is None and not pk:
                 continue
