@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for d in 2026-12-04 2026-12-05; do curl -s -A "Mozilla/5.0" "https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=$d&s=Soccer" > /tmp/$d.json; head -c 200 /tmp/$d.json; echo; done
+          for d in 2026-12-04 2026-12-05; do curl -sS -w "HTTP %{http_code}\n" -A "Mozilla/5.0" "https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=$d&s=Soccer" -o /tmp/$d.json; head -c 200 /tmp/$d.json; echo; done
           python3 - <<'P'
           import json,sys
           sys.path.insert(0,'.')
