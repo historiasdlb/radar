@@ -735,7 +735,7 @@ def corregir_ayer(ahora, atras=1):
     ayer = (ahora - timedelta(days=atras)).strftime("%Y-%m-%d")
     ruta = f"dias/{ayer}.json"
     dia = cargar(ruta, None)
-    if not dia or (atras == 1 and ahora.hour >= 14):
+    if not dia or ahora.hour >= 14:
         return 0
     pend = {}
     for p in dia["partidos"]:
