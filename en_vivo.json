@@ -2,14 +2,14 @@
  "fecha": "2026-12-06",
  "partidos": {
   "90558815": {
-   "estado": "LIVE",
-   "minuto": 85,
+   "estado": "ABD",
+   "minuto": null,
    "gl": 2,
    "gv": 1
   },
   "90558499": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 76,
    "gl": 2,
    "gv": 1
   },
@@ -17,6 +17,12 @@
    "estado": "HT",
    "minuto": 45,
    "gl": 1,
+   "gv": 0
+  },
+  "90564768": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
    "gv": 0
   }
  },
@@ -33,7 +39,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "08:00",
+ "actualizado": "08:05",
  "cuotas": {
   "dia": "2026-12-06"
  }
