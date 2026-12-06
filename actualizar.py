@@ -554,7 +554,7 @@ def analizar(p, tablas, preds, presu):
     crudo = mk
     try:
         import forma_equipos
-        mk, usado = forma_equipos.ajustar(mk, p["local"], p["visita"], p["liga_id"], p.get("fecha"))
+        mk, usado = forma_equipos.ajustar(mk, p["local"], p["visita"], p["liga_id"], p.get("fecha"), xg=(xl, xv), fn_mercados=mercados)
     except Exception:
         usado = False
     if not usado:

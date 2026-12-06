@@ -32,7 +32,8 @@ def main():
             base = p.get("mercados_modelo") or mk
             try:
                 import forma_equipos
-                mk2, usado = forma_equipos.ajustar(base, p["local"], p["visita"], p.get("liga_id"), fecha)
+                mk2, usado = forma_equipos.ajustar(base, p["local"], p["visita"], p.get("liga_id"), fecha,
+                                           xg=(p.get("xg_local"), p.get("xg_visita")) if p.get("xg_local") else None, fn_mercados=fb.mercados)
             except Exception:
                 mk2, usado = base, False
             if usado:
