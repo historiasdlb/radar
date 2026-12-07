@@ -14,5 +14,8 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "06:00"
+ "actualizado": "06:00",
+ "cuotas": {
+  "dia": "2026-12-07"
+ }
 }
