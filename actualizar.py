@@ -438,6 +438,9 @@ def parecido(a, b):
         return 1.0
     if (a in b or b in a) and min(len(a), len(b)) >= 4:
         return 0.92
+    ta, tb = set(a.split()), set(b.split())
+    if min(len(a), len(b)) >= 3 and (ta <= tb or tb <= ta):
+        return 0.9                         # "AEK" dentro de "AEK Athens": una palabra completa
     return SequenceMatcher(None, a, b).ratio()
 
 
