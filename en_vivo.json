@@ -2,7 +2,7 @@
  "fecha": "2026-12-08",
  "partidos": {
   "481899507": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 3,
    "gv": 1
@@ -21,7 +21,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "08:25",
+ "actualizado": "08:30",
  "cuotas": {
   "dia": "2026-12-08"
  }
