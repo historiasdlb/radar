@@ -1,131 +1,15 @@
 {
- "fecha": "2026-12-07",
- "partidos": {
-  "481900898": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 1
-  },
-  "481882293": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 4,
-   "gv": 3
-  },
-  "481888235": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 1
-  },
-  "481875011": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 1
-  },
-  "481883098": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 4,
-   "gv": 1
-  },
-  "481875834": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 1
-  },
-  "481875832": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 0
-  },
-  "481875831": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 1
-  },
-  "481876068": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 1
-  },
-  "481933801": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 4
-  },
-  "481875107": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 1
-  },
-  "481876675": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 0,
-   "gv": 1
-  },
-  "481882778": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 6,
-   "gv": 1
-  },
-  "481878317": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 2
-  },
-  "481885384": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 4,
-   "gv": 2
-  },
-  "481936941": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 0,
-   "gv": 2
-  },
-  "481936957": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 5
-  },
-  "481936942": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 0
-  }
- },
+ "fecha": "2026-12-08",
+ "partidos": {},
  "extras": {
-  "ultima": "2026-12-07T21:05:11.955692-05:00"
+  "ultima": "2026-12-08T00:00:17.934320-05:00"
  },
  "hl": {
   "dia": "2026-12-08",
-  "usadas": 2,
+  "usadas": 0,
   "ultima": "",
-  "paginas": 3,
-  "quedan": 98
+  "paginas": 3
  },
- "videos": {
-  "ayer": true,
-  "hoy": "2026-12-07T22:50:11.236855-05:00"
- },
- "actualizado": "20:05",
- "cuotas": {
-  "dia": "2026-12-07"
- }
+ "videos": {},
+ "actualizado": "00:00"
 }
