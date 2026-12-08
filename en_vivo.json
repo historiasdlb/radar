@@ -45,7 +45,43 @@
   },
   "481899500": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 59,
+   "gl": 1,
+   "gv": 0
+  },
+  "481880111": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481880110": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481880109": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481880108": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481880107": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481880105": {
+   "estado": "LIVE",
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -64,7 +100,7 @@
   "ayer": true,
   "hoy": "2026-12-08T14:35:14.267367-05:00"
  },
- "actualizado": "14:45",
+ "actualizado": "14:50",
  "cuotas": {
   "dia": "2026-12-08"
  }
