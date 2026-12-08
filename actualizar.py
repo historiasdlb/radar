@@ -574,7 +574,7 @@ def analizar(p, tablas, preds, presu):
 
 
 def destacados(partidos):
-    con_pick = [p for p in partidos if p.get("pick") and p.get("estado_partido") in SIN_EMPEZAR]
+    con_pick = [p for p in partidos if p.get("pick") and p.get("principal") and p.get("estado_partido") in SIN_EMPEZAR]
     orden = sorted(con_pick, key=lambda p: -p["pick"].get("prob_aj", p["pick"]["prob"]))
     pick_dia = None
     if orden:
@@ -599,7 +599,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
         for k in ("ss", "clima", "clima_aviso", "cuotas", "videos"):     # datos que pone en_vivo.py
             if k in viejo and k not in p:
                 p[k] = viejo[k]
-        if p["principal"] and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
+        if (p["principal"] or p.get("fuente") == "espn") and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
             if congelado and viejo and viejo.get("pick"):
                 for k in CAMPOS_ANALISIS:
