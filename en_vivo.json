@@ -2,20 +2,20 @@
  "fecha": "2026-12-09",
  "partidos": {
   "481915283": {
-   "estado": "LIVE",
-   "minuto": 44,
+   "estado": "HT",
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "481915282": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 1
   },
   "481899503": {
    "estado": "LIVE",
-   "minuto": 28,
+   "minuto": 33,
    "gl": 0,
    "gv": 0
   }
@@ -33,7 +33,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "13:30",
+ "actualizado": "13:35",
  "cuotas": {
   "dia": "2026-12-09"
  }
