@@ -3,15 +3,15 @@
  "partidos": {
   "481915283": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 63,
    "gl": 0,
    "gv": 0
   },
   "481915282": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 63,
    "gl": 0,
-   "gv": 2
+   "gv": 3
   },
   "481899503": {
    "estado": "HT",
@@ -22,6 +22,30 @@
   "481882849": {
    "estado": "ABD",
    "minuto": null,
+   "gl": 0,
+   "gv": 0
+  },
+  "481899509": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "481899505": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "481899504": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "481899501": {
+   "estado": "LIVE",
+   "minuto": 4,
    "gl": 0,
    "gv": 0
   }
@@ -39,7 +63,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "14:00",
+ "actualizado": "14:05",
  "cuotas": {
   "dia": "2026-12-09"
  }
