@@ -27,111 +27,111 @@
   },
   "481899509": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 54,
    "gl": 1,
    "gv": 1
   },
   "481899505": {
    "estado": "LIVE",
-   "minuto": 53,
-   "gl": 0,
+   "minuto": 58,
+   "gl": 1,
    "gv": 0
   },
   "481899504": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 57,
    "gl": 0,
    "gv": 1
   },
   "481899501": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 56,
    "gl": 1,
    "gv": 1
   },
   "481880104": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 1,
    "gv": 0
   },
   "481880103": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 1,
    "gv": 0
   },
   "481880102": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 29,
    "gl": 0,
    "gv": 0
   },
   "481880101": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915367": {
    "estado": "LIVE",
-   "minuto": 9,
-   "gl": 0,
+   "minuto": 15,
+   "gl": 1,
    "gv": 2
   },
   "481915368": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915281": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915370": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915369": {
    "estado": "LIVE",
-   "minuto": 8,
+   "minuto": 13,
    "gl": 0,
    "gv": 0
   },
   "481915366": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915365": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 0,
    "gv": 1
   },
   "481883120": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 1,
    "gv": 0
   },
   "481883122": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481883142": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -148,7 +148,7 @@
   "ayer": true,
   "hoy": "2026-12-09T14:40:15.565229-05:00"
  },
- "actualizado": "15:10",
+ "actualizado": "15:15",
  "cuotas": {
   "dia": "2026-12-09"
  }
