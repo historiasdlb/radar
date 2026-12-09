@@ -3,13 +3,13 @@
  "partidos": {
   "481915283": {
    "estado": "LIVE",
-   "minuto": 48,
+   "minuto": 53,
    "gl": 0,
    "gv": 0
   },
   "481915282": {
    "estado": "LIVE",
-   "minuto": 48,
+   "minuto": 53,
    "gl": 0,
    "gv": 1
   },
@@ -17,6 +17,12 @@
    "estado": "HT",
    "minuto": 45,
    "gl": 1,
+   "gv": 0
+  },
+  "481882849": {
+   "estado": "ABD",
+   "minuto": null,
+   "gl": 0,
    "gv": 0
   }
  },
@@ -33,7 +39,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "13:50",
+ "actualizado": "13:55",
  "cuotas": {
   "dia": "2026-12-09"
  }
