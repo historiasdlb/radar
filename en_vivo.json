@@ -9,13 +9,13 @@
   },
   "481900439": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 72,
    "gl": 2,
-   "gv": 0
+   "gv": 1
   },
   "481915737": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 2
   }
@@ -34,7 +34,7 @@
   "ayer": true,
   "hoy": "2026-12-10T09:40:14.046282-05:00"
  },
- "actualizado": "11:10",
+ "actualizado": "11:15",
  "cuotas": {
   "dia": "2026-12-10"
  }
