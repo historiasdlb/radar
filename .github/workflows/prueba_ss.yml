@@ -7,17 +7,14 @@ jobs:
       - run: |
           H='User-Agent: Mozilla/5.0 RadarDePartidos'
           B=https://sportscore.com/api/v1
-          curl -s -H "$H" "$B/fixtures/?sport=football&limit=200&status=finished&date=2026-12-05" -o a.txt
-          python3 - <<'P'
+          u="fixtures/?sport=football&limit=200&status=finished&date=2026-12-05"
+          for q in "order=desc" "sort=desc" "ordering=-time" "offset=100" "start=2026-12-05T12:00:00Z" "time_from=2026-12-05T12:00:00Z" "after=2026-12-05T12:00:00Z" "from=2026-12-05T12:00:00Z" "date_from=2026-12-05" "competition=bundesliga" "league=bundesliga" "team=borussia-dortmund" "popular=1" "country=colombia" "tz=-5"; do
+            curl -s -H "$H" "$B/$u&$q" -o y.txt
+            python3 -c "
           import json
-          ms=json.load(open('a.txt'))['matches']
-          print('times',ms[0]['time'],ms[-1]['time'])
-          for m in ms:
-              if m.get('competition_popular'): print('POP',m['competition'],m['competition_slug'],m['country'])
-          P
-          t(){ echo "== $1"; curl -s -o x.txt -w "HTTP %{http_code}\n" -H "$H" "$B/$1"; head -c ${2:-700} x.txt | tr '\n' ' '; echo; }
-          for s in premier-league laliga la-liga serie-a bundesliga liga-betplay; do t "standings/?slug=$s" 400; done
-          t "fixtures/?sport=football&competition=premier-league&limit=3&status=finished" 300
-          t "fixtures/?sport=football&competition_slug=premier-league&limit=3" 300
-          t "fixtures/?sport=football&limit=200&status=finished&date=2026-12-05&from=12:00" 100
-          t "fixtures/?sport=football&limit=200&status=finished&date=2026-12-05&hour=18" 100
+          d=json.load(open('y.txt'));m=d.get('matches',[])
+          print('$q'.ljust(40),len(m),m[0]['time'] if m else '',m[-1]['time'] if m else '', m[0]['competition'] if m else '')"
+          done
+          echo "== keys of standings row"; curl -s -H "$H" "$B/standings/?slug=bundesliga" | head -c 1500
+          echo; echo "== other slugs"
+          for s in english-premier-league spanish-la-liga italian-serie-a colombian-primera-a champions-league uefa-champions-league mexican-liga-mx; do echo $s; curl -s -H "$H" "$B/standings/?slug=$s" | head -c 150; echo; done
