@@ -8,12 +8,24 @@ from datetime import datetime, timedelta, timezone
 SS = "https://sportscore.com/api/v1/fixtures/"
 FINAL = ("FT", "AET", "PEN")
 ANULADO = ("PST", "CANC", "ABD", "AWD", "WO")
-MAX_CONSULTAS = 60
+MAX_CONSULTAS = 90
 
 
 def _slug(t):
     s = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
     return "-".join(w for w in re.split(r"[^a-z0-9]+", s) if w)
+
+
+def _variantes(nombre):
+    b = _slug(nombre)
+    out = [b]
+    for pre in ("fc-", "sc-", "cf-", "fk-", "ac-", "as-", "us-", "sv-"):
+        if b.startswith(pre):
+            out.append(b[len(pre):])
+    for suf in ("-fc", "-sc", "-cf", "-fk"):
+        if b.endswith(suf):
+            out.append(b[: -len(suf)])
+    return [x for x in dict.fromkeys(out) if x][:3]
 
 
 def _get(q):
@@ -90,30 +102,41 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
             return mejor if nota >= 0.6 else None
 
         hechos = {}
+        marcar = False
         base = [m for d in utc for m in pedir(f"status=finished&date={d}")]
         for p, ini in pend:
             m = buscar(p, ini, base)
             if m:
                 hechos[p["id"]] = m
-        for p, ini in pend:                                  # lo que no estaba en los 200 del dia: por competicion
-            if p["id"] in hechos:
+        for p, ini in pend:                                  # lo que no estaba en los 200 del dia
+            if p["id"] in hechos or p.get("ss_intentos", 0) >= 3:
                 continue
-            candidatos = []
-            if slugs.get(str(p.get("liga_id"))):
-                candidatos.append(slugs[str(p["liga_id"])])
-            for c in (_slug(p.get("liga")), _slug(f'{p.get("pais")} {p.get("liga")}')):
-                if c and c not in candidatos:
-                    candidatos.append(c)
-            for c in candidatos[:3]:
-                ms = [m for d in utc for m in pedir(f"status=finished&competition={c}&date={d}")]
-                m = buscar(p, ini, ms)
-                if m:
-                    hechos[p["id"]] = m
-                    break
-        if not hechos:
+            ms = []
+            lig = slugs.get(str(p.get("liga_id")))
+            if lig:                                          # liga ya conocida: todos sus partidos del dia
+                ms = [m for d in utc for m in pedir(f"competition={lig}&date={d}")]
+            m = buscar(p, ini, ms)
+            if not m:                                        # por equipo (el slug suele ser el nombre en minusculas)
+                dd = sorted({ini.strftime("%Y-%m-%d"), (ini + timedelta(hours=3)).strftime("%Y-%m-%d")})
+                for nombre in (p.get("local"), p.get("visita")):
+                    for c in _variantes(nombre)[:2]:
+                        ms = [x for d in dd for x in pedir(f"team={c}&date={d}")]
+                        m = buscar(p, ini, ms)
+                        if m:
+                            break
+                    if m:
+                        break
+            if m:
+                hechos[p["id"]] = m
+            else:
+                p["ss_intentos"] = p.get("ss_intentos", 0) + 1
+                marcar = True
+        if not hechos and not marcar:
             continue
         por_id = {p["id"]: p for p in dia["partidos"]}
         cambios = 0
+        if marcar and not hechos:
+            guardar(ruta, dia, ascii_=False)
         for pid, m in hechos.items():
             p = por_id[pid]
             est = _estado(m)
@@ -139,7 +162,7 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
                         h["estado"] = "ganado" if gana(h["mercado"], gl, gv) else "perdido"
                     elif est in ANULADO:
                         h["estado"] = "anulado"
-        if cambios:
+        if cambios or marcar:
             if dia.get("pick_dia"):
                 dia["pick_dia"]["acierto"] = por_id.get(dia["pick_dia"].get("id"), {}).get("acierto")
             if dia.get("combinada"):
@@ -151,7 +174,7 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
                 dia["resumen"] = {"ganados": g, "perdidos": pe}
             guardar(ruta, dia, ascii_=False)
             total += cambios
-            print(f"SportScore recuperar {fecha}: {cambios} marcadores")
+            if cambios: print(f"SportScore recuperar {fecha}: {cambios} marcadores")
     if total:
         cerr = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
         g = sum(1 for h in cerr if h["estado"] == "ganado")
