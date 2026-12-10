@@ -135,109 +135,109 @@
   },
   "481915493": {
    "estado": "LIVE",
-   "minuto": 8,
-   "gl": 0,
+   "minuto": 13,
+   "gl": 1,
    "gv": 0
   },
   "481915488": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 1,
    "gv": 0
   },
   "481915491": {
    "estado": "LIVE",
-   "minuto": 9,
-   "gl": 1,
+   "minuto": 14,
+   "gl": 2,
    "gv": 0
   },
   "481915486": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 1,
    "gv": 0
   },
   "481915510": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 1,
    "gv": 0
   },
   "481915485": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915489": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915490": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915795": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915732": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 1,
    "gv": 0
   },
   "481915629": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915794": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481915792": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 0,
    "gv": 0
   },
   "481915793": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 0,
    "gv": 0
   },
   "481915628": {
    "estado": "LIVE",
-   "minuto": 8,
+   "minuto": 13,
    "gl": 0,
    "gv": 0
   },
   "481915630": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "481880702": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 15,
    "gl": 0,
    "gv": 0
   }
  },
  "extras": {
-  "ultima": "2026-12-10T12:10:18.608301-05:00"
+  "ultima": "2026-12-10T15:15:12.888407-05:00"
  },
  "hl": {
   "dia": "2026-12-10",
@@ -250,7 +250,7 @@
   "ayer": true,
   "hoy": "2026-12-10T12:45:13.592028-05:00"
  },
- "actualizado": "15:10",
+ "actualizado": "15:15",
  "cuotas": {
   "dia": "2026-12-10"
  }
