@@ -21,115 +21,115 @@
   },
   "481900856": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 72,
    "gl": 1,
    "gv": 1
   },
   "481915511": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 59,
    "gl": 0,
    "gv": 4
   },
   "481915500": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 2,
    "gv": 1
   },
   "481915494": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 58,
    "gl": 0,
    "gv": 0
   },
   "481915499": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 56,
    "gl": 0,
    "gv": 4
   },
   "481915496": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 53,
    "gl": 2,
    "gv": 1
   },
   "481915495": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 0,
    "gv": 0
   },
   "481915487": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 59,
    "gl": 1,
    "gv": 1
   },
   "481915498": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 2,
    "gv": 2
   },
   "481915497": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 0,
    "gv": 1
   },
   "481915800": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 1,
    "gv": 1
   },
   "481915736": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 1,
    "gv": 1
   },
   "481915799": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 0,
    "gv": 0
   },
   "481915735": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 59,
    "gl": 0,
    "gv": 1
   },
   "481915798": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 55,
    "gl": 0,
    "gv": 1
   },
   "481915734": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 57,
    "gl": 0,
    "gv": 3
   },
   "481915733": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 58,
    "gl": 2,
    "gv": 1
   },
   "481915797": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 58,
    "gl": 0,
    "gv": 0
   },
   "481915796": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 55,
    "gl": 1,
    "gv": 0
   }
@@ -148,7 +148,7 @@
   "ayer": true,
   "hoy": "2026-12-10T12:45:13.592028-05:00"
  },
- "actualizado": "13:59",
+ "actualizado": "14:00",
  "cuotas": {
   "dia": "2026-12-10"
  }
