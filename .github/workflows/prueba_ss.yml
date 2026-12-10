@@ -7,12 +7,15 @@ jobs:
       - run: |
           H='User-Agent: Mozilla/5.0 RadarDePartidos'
           B=https://sportscore.com/api/v1
-          echo "== finished 2026-12-05 (count + sample)"
-          curl -s -H "$H" "$B/fixtures/?sport=football&limit=200&status=finished&date=2026-12-05" -o f.json; python3 - <<'P'
-          import json
-          d=json.load(open('f.json'));ms=d.get('matches') or []
-          print(list(d.keys()), len(ms), {k:d[k] for k in d if k!='matches'})
-          print(json.dumps(ms[0],ensure_ascii=False)[:1500] if ms else '')
-          print(sorted({m.get('competition_name') for m in ms})[:40])
-          P
-          for e in "" competitions/ teams/ standings/ matches/ leagues/ "fixtures/?sport=football&limit=1&page=2" ; do echo "== $e"; curl -s -o x.txt -w "%{http_code}\n" -H "$H" "$B/$e"; head -c 600 x.txt; echo; done
+          t(){ echo "== $1"; curl -s -o x.txt -w "HTTP %{http_code}\n" -H "$H" "$B/$1"; head -c ${2:-500} x.txt | tr '\n' ' '; echo; }
+          t "standings/"
+          t "matches/"
+          t "fixtures/?sport=football&limit=500&status=finished&date=2026-12-05" 150
+          python3 -c "import json;d=json.load(open('x.txt'));print('n limit500:',len(d['matches']),d['count'])"
+          for q in "page=2" "offset=200"; do
+            curl -s -H "$H" "$B/fixtures/?sport=football&limit=200&status=finished&date=2026-12-05&$q" -o y.txt
+            python3 -c "import json;d=json.load(open('y.txt'));m=d.get('matches',[]);print('$q',len(m),m[0]['home'] if m else '')"
+          done
+          curl -s -H "$H" "$B/fixtures/?sport=football&limit=200&status=finished&date=2026-12-05" -o a.txt
+          python3 -c "import json;m=json.load(open('a.txt'))['matches'];print('first',m[0]['home'],m[-1]['home'])"
+          t "fixtures/?sport=football&limit=5&competition=laliga" 400
