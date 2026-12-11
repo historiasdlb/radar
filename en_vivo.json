@@ -183,13 +183,13 @@
   },
   "481938064": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 24,
    "gl": 1,
    "gv": 0
   },
   "481938065": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 24,
    "gl": 1,
    "gv": 0
   }
@@ -199,16 +199,16 @@
  },
  "hl": {
   "dia": "2026-12-11",
-  "usadas": 4,
+  "usadas": 5,
   "ultima": "",
   "paginas": 3,
-  "quedan": 95
+  "quedan": 94
  },
  "videos": {
   "ayer": true,
-  "hoy": "2026-12-11T14:50:13.394707-05:00"
+  "hoy": "2026-12-11T17:55:10.894231-05:00"
  },
- "actualizado": "17:50",
+ "actualizado": "17:55",
  "cuotas": {
   "dia": "2026-12-11"
  }
