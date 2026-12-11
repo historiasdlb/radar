@@ -158,26 +158,26 @@
    "gv": 2
   },
   "481882773": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 0,
    "gv": 0
   },
   "481880099": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 0
   },
   "481885375": {
    "estado": "LIVE",
-   "minuto": 73,
-   "gl": 0,
+   "minuto": 83,
+   "gl": 1,
    "gv": 1
   },
   "481921357": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 65,
    "gl": 1,
    "gv": 1
   }
@@ -196,7 +196,7 @@
   "ayer": true,
   "hoy": "2026-12-11T14:50:13.394707-05:00"
  },
- "actualizado": "16:50",
+ "actualizado": "17:00",
  "cuotas": {
   "dia": "2026-12-11"
  }
