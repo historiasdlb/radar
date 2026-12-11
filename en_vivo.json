@@ -3,7 +3,7 @@
  "partidos": {
   "481900857": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 81,
    "gl": 1,
    "gv": 1
   }
@@ -21,7 +21,7 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "08:15",
+ "actualizado": "08:20",
  "cuotas": {
   "dia": "2026-12-11"
  }
