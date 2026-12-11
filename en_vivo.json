@@ -1,6 +1,13 @@
 {
  "fecha": "2026-12-11",
- "partidos": {},
+ "partidos": {
+  "481900857": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  }
+ },
  "extras": {
   "ultima": "2026-12-11T06:05:13.197021-05:00"
  },
@@ -14,5 +21,5 @@
  "videos": {
   "ayer": true
  },
- "actualizado": "06:05"
+ "actualizado": "06:45"
 }
