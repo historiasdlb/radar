@@ -2,15 +2,15 @@
  "fecha": "2026-12-12",
  "partidos": {
   "481877495": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 1,
    "gv": 0
   },
   "481877519": {
-   "estado": "HT",
-   "minuto": 45,
-   "gl": 0,
+   "estado": "LIVE",
+   "minuto": 50,
+   "gl": 1,
    "gv": 2
   }
  },
@@ -24,5 +24,5 @@
   "paginas": 3
  },
  "videos": {},
- "actualizado": "01:05"
+ "actualizado": "01:10"
 }
