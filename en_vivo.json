@@ -20,8 +20,8 @@
    "gv": 0
   },
   "481888221": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 0,
    "gv": 1
   }
@@ -40,5 +40,5 @@
   "hoy": "2026-12-12T05:05:18.430981-05:00",
   "ayer": true
  },
- "actualizado": "06:35"
+ "actualizado": "06:40"
 }
