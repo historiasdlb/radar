@@ -45,103 +45,103 @@
   },
   "481880094": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
    "gv": 3
   },
   "481880093": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 2,
    "gv": 2
   },
   "481880091": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": 90,
    "gl": 1,
    "gv": 0
   },
   "481880705": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
    "gv": 5
   },
   "481880062": {
    "estado": "LIVE",
-   "minuto": 88,
-   "gl": 0,
+   "minuto": 90,
+   "gl": 1,
    "gv": 1
   },
   "481881225": {
    "estado": "LIVE",
-   "minuto": 88,
-   "gl": 0,
+   "minuto": 90,
+   "gl": 1,
    "gv": 0
   },
   "481881217": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": 90,
    "gl": 3,
    "gv": 0
   },
   "481900855": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 83,
    "gl": 0,
    "gv": 0
   },
   "481888226": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 59,
    "gl": 0,
    "gv": 2
   },
   "481882771": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 60,
    "gl": 3,
-   "gv": 0
+   "gv": 1
   },
   "481883089": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 59,
    "gl": 2,
    "gv": 2
   },
   "481876667": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 2,
    "gv": 2
   },
   "481876666": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 56,
    "gl": 0,
    "gv": 0
   },
   "481874820": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "481899496": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "481899495": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "481899493": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   }
@@ -160,7 +160,7 @@
   "hoy": "2026-12-12T08:10:17.511238-05:00",
   "ayer": true
  },
- "actualizado": "09:15",
+ "actualizado": "09:20",
  "cuotas": {
   "dia": "2026-12-12"
  }
