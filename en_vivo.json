@@ -21,7 +21,7 @@
   },
   "481888221": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 0,
    "gv": 1
   }
@@ -31,13 +31,14 @@
  },
  "hl": {
   "dia": "2026-12-12",
-  "usadas": 2,
+  "usadas": 3,
   "ultima": "",
   "paginas": 3,
-  "quedan": 96
+  "quedan": 95
  },
  "videos": {
-  "hoy": "2026-12-12T05:05:18.430981-05:00"
+  "hoy": "2026-12-12T05:05:18.430981-05:00",
+  "ayer": true
  },
- "actualizado": "05:55"
+ "actualizado": "06:00"
 }
