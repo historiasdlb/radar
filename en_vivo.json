@@ -303,36 +303,36 @@
   },
   "481921311": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": 90,
    "gl": 1,
    "gv": 1
   },
   "481879207": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 2,
    "gv": 1
   },
   "481875520": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 2,
    "gv": 1
   },
   "481875028": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 52,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "481876368": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 1,
    "gv": 2
   },
   "481938059": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 1,
    "gv": 2
@@ -350,14 +350,14 @@
    "gv": 0
   },
   "481883087": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 2,
    "gv": 0
   },
   "481885369": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 23,
    "gl": 0,
    "gv": 0
   }
@@ -376,7 +376,7 @@
   "hoy": "2026-12-13T14:10:11.452788-05:00",
   "ayer": true
  },
- "actualizado": "15:50",
+ "actualizado": "15:55",
  "cuotas": {
   "dia": "2026-12-13"
  }
