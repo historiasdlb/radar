@@ -18,6 +18,24 @@
    "minuto": 45,
    "gl": 0,
    "gv": 1
+  },
+  "481877504": {
+   "estado": "LIVE",
+   "minuto": 1,
+   "gl": 0,
+   "gv": 0
+  },
+  "481877518": {
+   "estado": "LIVE",
+   "minuto": 2,
+   "gl": 0,
+   "gv": 0
+  },
+  "481877508": {
+   "estado": "LIVE",
+   "minuto": 2,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -30,5 +48,5 @@
   "paginas": 3
  },
  "videos": {},
- "actualizado": "01:00"
+ "actualizado": "01:05"
 }
