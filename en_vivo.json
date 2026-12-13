@@ -39,9 +39,9 @@
   },
   "481888222": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 33,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -58,5 +58,5 @@
   "hoy": "2026-12-13T05:00:19.185299-05:00",
   "ayer": true
  },
- "actualizado": "06:00"
+ "actualizado": "06:05"
 }
