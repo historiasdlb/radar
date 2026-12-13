@@ -39,19 +39,19 @@
   },
   "481888222": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 58,
    "gl": 2,
    "gv": 1
   },
   "481875514": {
    "estado": "LIVE",
-   "minuto": 28,
-   "gl": 1,
+   "minuto": 33,
+   "gl": 2,
    "gv": 0
   },
   "481875007": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 18,
    "gl": 1,
    "gv": 0
   }
@@ -70,5 +70,5 @@
   "hoy": "2026-12-13T05:00:19.185299-05:00",
   "ayer": true
  },
- "actualizado": "06:45"
+ "actualizado": "06:50"
 }
