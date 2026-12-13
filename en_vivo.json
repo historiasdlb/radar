@@ -20,19 +20,19 @@
    "gv": 1
   },
   "481877504": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 3
   },
   "481877518": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 1
   },
   "481877508": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 0,
    "gv": 3
@@ -51,5 +51,5 @@
  "videos": {
   "hoy": "2026-12-13T02:00:15.349345-05:00"
  },
- "actualizado": "02:55"
+ "actualizado": "03:00"
 }
