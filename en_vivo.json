@@ -3,37 +3,37 @@
  "partidos": {
   "481877506": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 80,
    "gl": 0,
    "gv": 0
   },
   "481877517": {
    "estado": "LIVE",
-   "minuto": 72,
-   "gl": 0,
+   "minuto": 77,
+   "gl": 1,
    "gv": 2
   },
   "481877505": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 1,
    "gv": 1
   },
   "481877504": {
    "estado": "LIVE",
-   "minuto": 31,
+   "minuto": 36,
    "gl": 0,
    "gv": 0
   },
   "481877518": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 37,
    "gl": 0,
    "gv": 0
   },
   "481877508": {
    "estado": "LIVE",
-   "minuto": 31,
+   "minuto": 36,
    "gl": 0,
    "gv": 1
   }
@@ -48,5 +48,5 @@
   "paginas": 3
  },
  "videos": {},
- "actualizado": "01:35"
+ "actualizado": "01:40"
 }
