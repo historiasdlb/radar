@@ -11,10 +11,10 @@
    "estado": "LIVE",
    "minuto": 90,
    "gl": 1,
-   "gv": 2
+   "gv": 3
   },
   "481877505": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 3,
    "gv": 1
@@ -43,10 +43,13 @@
  },
  "hl": {
   "dia": "2026-12-13",
-  "usadas": 0,
+  "usadas": 1,
   "ultima": "",
-  "paginas": 3
+  "paginas": 3,
+  "quedan": 95
  },
- "videos": {},
- "actualizado": "01:55"
+ "videos": {
+  "hoy": "2026-12-13T02:00:15.349345-05:00"
+ },
+ "actualizado": "02:00"
 }
