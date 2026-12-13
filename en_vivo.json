@@ -3,19 +3,19 @@
  "partidos": {
   "481877506": {
    "estado": "LIVE",
-   "minuto": 1,
+   "minuto": 6,
    "gl": 0,
    "gv": 0
   },
   "481877517": {
    "estado": "LIVE",
-   "minuto": 2,
+   "minuto": 7,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "481877505": {
    "estado": "LIVE",
-   "minuto": 2,
+   "minuto": 7,
    "gl": 0,
    "gv": 0
   }
@@ -30,5 +30,5 @@
   "paginas": 3
  },
  "videos": {},
- "actualizado": "00:05"
+ "actualizado": "00:10"
 }
