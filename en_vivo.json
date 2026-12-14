@@ -15,49 +15,55 @@
   },
   "481875828": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 1,
    "gv": 2
   },
   "481876062": {
    "estado": "LIVE",
-   "minuto": 58,
-   "gl": 2,
+   "minuto": 63,
+   "gl": 3,
    "gv": 0
   },
   "481882289": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 1,
    "gv": 1
   },
   "481874783": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
   "481876665": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   },
   "481879205": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 19,
    "gl": 1,
    "gv": 0
   },
   "481882772": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 17,
+   "gl": 1,
+   "gv": 0
+  },
+  "481885368": {
+   "estado": "LIVE",
+   "minuto": 4,
    "gl": 0,
    "gv": 0
   }
  },
  "extras": {
-  "ultima": "2026-12-14T12:15:12.880127-05:00"
+  "ultima": "2026-12-14T15:20:11.971078-05:00"
  },
  "hl": {
   "dia": "2026-12-14",
@@ -70,7 +76,7 @@
   "ayer": true,
   "hoy": "2026-12-14T14:05:10.645979-05:00"
  },
- "actualizado": "15:15",
+ "actualizado": "15:20",
  "cuotas": {
   "dia": "2026-12-14"
  }
