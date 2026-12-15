@@ -458,13 +458,13 @@ def cargar_ligas():
     return salida
 
 
-def buscar_equipo(tabla, nombre):
+def buscar_equipo(tabla, nombre, minimo=0.75):
     puntos = []
     for r in tabla["filas"]:
         nombres = (r.get("nombres") or []) + [r.get("equipo", "")]
         puntos.append((max(parecido(nombre, n) for n in nombres), r))
     puntos.sort(key=lambda x: -x[0])
-    if not puntos or puntos[0][0] < 0.75:
+    if not puntos or puntos[0][0] < minimo:
         return None
     if len(puntos) > 1 and puntos[1][0] >= puntos[0][0] - 0.03 and puntos[1][1] is not puntos[0][1]:
         return None                       # dos equipos parecidos: mejor no adivinar
@@ -490,28 +490,33 @@ def goles_ligas(ligas_t, p):
 
 def goles_copa(ligas_t, p):
     """Copas (sin tabla propia): cada equipo se mide con su rendimiento en SU liga. Ataque y defensa de cada uno
-    se comparan con el promedio de su liga; si juegan ligas distintas se acerca mas al promedio (no son comparables)."""
+    se comparan con el promedio de su liga; si juegan ligas distintas se acerca mas al promedio (no son comparables).
+    Si un equipo no esta en ninguna tabla (division menor) se supone flojo: ataque 0.7 y defensa 1.3 del promedio."""
     def en_liga(nombre):
         mejor = None
         for lid, t in ligas_t.items():
             if lid >= 900000:
                 continue
-            r = buscar_equipo(t, nombre)
+            r = buscar_equipo(t, nombre, 0.88)         # estricto: "Zamora" no es "Amadora"
             if r and (r.get("pj") or 0) >= PJ_MINIMO and (mejor is None or r["pj"] > mejor[1]["pj"]):
                 mejor = (lid, r, t)
         return mejor
     h, a = en_liga(p["local"]), en_liga(p["visita"])
-    if not h or not a:
+    if not h and not a:
         return None
-    mixto = h[0] != a[0]
-    def fuerza(r, t, campo):
+    mixto = (h is None) or (a is None) or h[0] != a[0]
+    def fuerza(x, campo):
+        if x is None:
+            return 0.7 if campo == "gf" else 1.3
+        lid, r, t = x
         pj = r["pj"]
         f = ((r.get(campo) or 0) / pj) / t["media"]
         k = 9 if mixto else 5
         return (pj * f + k * 1.0) / (pj + k)
-    L = (h[2]["media"] + a[2]["media"]) / 2
-    xl = L * fuerza(h[1], h[2], "gf") * fuerza(a[1], a[2], "gc") * LOCALIA
-    xv = L * fuerza(a[1], a[2], "gf") * fuerza(h[1], h[2], "gc") / LOCALIA
+    base = [x[2]["media"] for x in (h, a) if x]
+    L = sum(base) / len(base)
+    xl = L * fuerza(h, "gf") * fuerza(a, "gc") * LOCALIA
+    xv = L * fuerza(a, "gf") * fuerza(h, "gc") / LOCALIA
     return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
 
 
