@@ -76,28 +76,29 @@ def main():
     # historial: marcadores de los ultimos 75 dias de las ligas que aparecen en los dias guardados
     codigos = sorted({c for c, _, _ in pend} | {ESPN_LIGAS[p["liga_id"]] for ruta in glob.glob("dias/*.json")
                       for p in json.load(open(ruta, encoding="utf-8")).get("partidos", []) if p.get("fuente") == "espn" and p.get("liga_id") in ESPN_LIGAS})
-    tramos = []
-    for k in range(11):
-        tramos.append(((ahora - timedelta(days=7 * (k + 1))).strftime("%Y%m%d"), (ahora - timedelta(days=7 * k + 1)).strftime("%Y%m%d")))
-    def tabla(cod):
-        evs = []
-        for d1, d2 in tramos:
-            for lim in ("",):
-                try:
-                    req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={d1}-{d2}{lim}", headers={"User-Agent": "Mozilla/5.0"})
-                    with urllib.request.urlopen(req, timeout=30) as r:
-                        evs += json.loads(r.read().decode("utf-8")).get("events", [])
-                    break
-                except Exception as ex:
-                    print("Aviso rango", cod, d1, d2, repr(lim), ex)
-        return cod, evs
+    hechos = set(json.load(open("alineaciones_dias.json"))) if os.path.exists("alineaciones_dias.json") else set()
+    faltan = [(ahora - timedelta(days=k)).strftime("%Y%m%d") for k in range(1, 76)]
+    faltan = [d for d in faltan if d not in hechos][:3]
+    def tabla(a):
+        cod, dia = a
+        try:
+            req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={dia}", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return cod, json.loads(r.read().decode("utf-8")).get("events", [])
+        except Exception as ex:
+            return cod, None
     vistos = {e for _, e, _ in pend}
-    with ThreadPoolExecutor(6) as ex:
-        for cod, evs in ex.map(tabla, codigos):
-            print("rango", cod, len(evs), sum(1 for e in evs if e.get("status", {}).get("type", {}).get("completed")))
-            for e in evs:
-                if e.get("status", {}).get("type", {}).get("completed") and str(e["id"]) not in cache and str(e["id"]) not in vistos:
-                    pend.append((cod, str(e["id"]), (e.get("date") or "")[:10])); vistos.add(str(e["id"]))
+    for dia in faltan:
+        bien = 0
+        with ThreadPoolExecutor(5) as ex:
+            for cod, evs in ex.map(tabla, [(c, dia) for c in codigos]):
+                if evs is None: continue
+                bien += 1
+                for e in evs:
+                    if e.get("status", {}).get("type", {}).get("completed") and str(e["id"]) not in cache and str(e["id"]) not in vistos:
+                        pend.append((cod, str(e["id"]), (e.get("date") or "")[:10])); vistos.add(str(e["id"]))
+        if bien >= len(codigos) * 0.8: hechos.add(dia)
+    json.dump(sorted(hechos), open("alineaciones_dias.json", "w"))
     pend.sort(key=lambda x: x[2], reverse=True)
     pend = pend[:MAX_NUEVOS]
     with ThreadPoolExecutor(8) as ex:

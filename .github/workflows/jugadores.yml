@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add alineaciones.json
+          git add alineaciones.json alineaciones_dias.json
           git diff --cached --quiet && exit 0
           git commit -m "Alineaciones (historial)"
           git pull --rebase -q -X theirs
