@@ -82,11 +82,13 @@ def main():
             req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={desde}-{hasta}&limit=1000", headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return cod, json.loads(r.read().decode("utf-8")).get("events", [])
-        except Exception:
+        except Exception as ex:
+            print("Aviso rango", cod, ex)
             return cod, []
     vistos = {e for _, e, _ in pend}
     with ThreadPoolExecutor(6) as ex:
         for cod, evs in ex.map(tabla, codigos):
+            print("rango", cod, len(evs), sum(1 for e in evs if e.get("status", {}).get("type", {}).get("completed")))
             for e in evs:
                 if e.get("status", {}).get("type", {}).get("completed") and str(e["id"]) not in cache and str(e["id"]) not in vistos:
                     pend.append((cod, str(e["id"]), (e.get("date") or "")[:10])); vistos.add(str(e["id"]))
