@@ -97,6 +97,7 @@ def main():
                 for e in evs:
                     if e.get("status", {}).get("type", {}).get("completed") and str(e["id"]) not in cache and str(e["id"]) not in vistos:
                         pend.append((cod, str(e["id"]), (e.get("date") or "")[:10])); vistos.add(str(e["id"]))
+        print('dia', dia, 'ligas ok', bien, 'de', len(codigos), 'pend', len(pend))
         if bien >= len(codigos) * 0.8: hechos.add(dia)
     json.dump(sorted(hechos), open("alineaciones_dias.json", "w"))
     pend.sort(key=lambda x: x[2], reverse=True)
