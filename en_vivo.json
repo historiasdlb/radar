@@ -14,21 +14,21 @@
    "gv": 1
   },
   "974671668": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 3
   },
   "969475608": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 78,
    "gl": 1,
    "gv": 1
   },
   "927316884": {
    "estado": "LIVE",
-   "minuto": 71,
-   "gl": 4,
+   "minuto": 75,
+   "gl": 5,
    "gv": 0
   },
   "915684354": {
@@ -39,81 +39,87 @@
   },
   "916098163": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 3
   },
   "977735167": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 38,
    "gl": 0,
    "gv": 0
   },
   "918188741": {
    "estado": "LIVE",
-   "minuto": 35,
+   "minuto": 39,
    "gl": 1,
    "gv": 0
   },
   "927644826": {
    "estado": "LIVE",
-   "minuto": 31,
+   "minuto": 35,
    "gl": 0,
    "gv": 1
   },
   "985992486": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 33,
    "gl": 0,
    "gv": 0
   },
   "938724173": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "950010901": {
    "estado": "LIVE",
-   "minuto": 19,
-   "gl": 0,
+   "minuto": 23,
+   "gl": 1,
    "gv": 0
   },
   "952971456": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   },
   "968292726": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 17,
    "gl": 0,
    "gv": 0
   },
   "927300163": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   },
   "933039450": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "936819710": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "985824337": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 9,
    "gl": 0,
    "gv": 1
+  },
+  "961240954": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -130,10 +136,10 @@
   "hoy": "2026-12-15T05:30:15.183341-05:00",
   "ayer": true
  },
- "actualizado": "07:30",
+ "actualizado": "07:35",
  "ss": {
-  "ultima": "2026-12-15T07:30:14.930544-05:00",
-  "leidos": 49
+  "ultima": "2026-12-15T07:35:12.371117-05:00",
+  "leidos": 52
  },
  "api": {
   "dia": "2026-12-15",
