@@ -39,6 +39,10 @@ jobs:
         continue-on-error: true
         run: python copas.py
 
+      - name: Aprender de las copas (liga contra division menor)
+        continue-on-error: true
+        run: python aprender_copas.py
+
       - name: Posiciones actuales en cada partido
         continue-on-error: true
         run: python refrescar_tablas.py
