@@ -138,7 +138,7 @@ def main():
                    "gf_sin": round(sum(efecto["sin"]) / len(efecto["sin"]), 2)}
 
     # bajas probables en partidos que vienen
-    nombres = {norm(v["nombre"]): k for k, v in por_eq.items()}
+    nombres = {norm(v["n"]): k for k, v in por_eq.items()}
     def equipo_de(nom):
         k = nombres.get(norm(nom))
         if k: return k
