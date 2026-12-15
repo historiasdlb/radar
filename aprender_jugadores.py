@@ -77,12 +77,12 @@ def main():
     codigos = sorted({c for c, _, _ in pend} | {ESPN_LIGAS[p["liga_id"]] for ruta in glob.glob("dias/*.json")
                       for p in json.load(open(ruta, encoding="utf-8")).get("partidos", []) if p.get("fuente") == "espn" and p.get("liga_id") in ESPN_LIGAS})
     tramos = []
-    for k in range(3):
-        tramos.append(((ahora - timedelta(days=25 * (k + 1))).strftime("%Y%m%d"), (ahora - timedelta(days=25 * k + (1 if k == 0 else 0))).strftime("%Y%m%d")))
+    for k in range(11):
+        tramos.append(((ahora - timedelta(days=7 * (k + 1))).strftime("%Y%m%d"), (ahora - timedelta(days=7 * k + 1)).strftime("%Y%m%d")))
     def tabla(cod):
         evs = []
         for d1, d2 in tramos:
-            for lim in ("&limit=300", ""):
+            for lim in ("",):
                 try:
                     req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={d1}-{d2}{lim}", headers={"User-Agent": "Mozilla/5.0"})
                     with urllib.request.urlopen(req, timeout=30) as r:
