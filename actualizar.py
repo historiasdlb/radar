@@ -488,6 +488,33 @@ def goles_ligas(ligas_t, p):
     return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
 
 
+def goles_copa(ligas_t, p):
+    """Copas (sin tabla propia): cada equipo se mide con su rendimiento en SU liga. Ataque y defensa de cada uno
+    se comparan con el promedio de su liga; si juegan ligas distintas se acerca mas al promedio (no son comparables)."""
+    def en_liga(nombre):
+        mejor = None
+        for lid, t in ligas_t.items():
+            if lid >= 900000:
+                continue
+            r = buscar_equipo(t, nombre)
+            if r and (r.get("pj") or 0) >= PJ_MINIMO and (mejor is None or r["pj"] > mejor[1]["pj"]):
+                mejor = (lid, r, t)
+        return mejor
+    h, a = en_liga(p["local"]), en_liga(p["visita"])
+    if not h or not a:
+        return None
+    mixto = h[0] != a[0]
+    def fuerza(r, t, campo):
+        pj = r["pj"]
+        f = ((r.get(campo) or 0) / pj) / t["media"]
+        k = 9 if mixto else 5
+        return (pj * f + k * 1.0) / (pj + k)
+    L = (h[2]["media"] + a[2]["media"]) / 2
+    xl = L * fuerza(h[1], h[2], "gf") * fuerza(a[1], a[2], "gc") * LOCALIA
+    xv = L * fuerza(a[1], a[2], "gf") * fuerza(h[1], h[2], "gc") / LOCALIA
+    return round(min(max(xl, 0.2), 4.0), 2), round(min(max(xv, 0.2), 4.0), 2)
+
+
 def enriquecer(p, ligas_t):
     """Posicion y escudo de cada equipo (para la app), si se encuentran en la tabla."""
     t = ligas_t.get(p.get("liga_id"))
@@ -533,6 +560,7 @@ def sin_analisis(p):
     return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
 
 
+COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5}   # copas nacionales (sin tabla propia)
 LIGAS_T = {}              # se llena en main() con cargar_ligas()
 
 
@@ -540,6 +568,8 @@ def analizar(p, tablas, preds, presu):
     xg = goles_tabla(tablas.get(f'{p["liga_id"]}-{p["temporada"]}'), p["id_local"], p["id_visita"])
     if xg is None:
         xg = goles_ligas(LIGAS_T, p)         # tablas gratis: 0 consultas
+    if xg is None and p["liga_id"] in COPAS_IDS:
+        xg = goles_copa(LIGAS_T, p)          # copas: se usa el rendimiento de cada equipo en su liga
     consejo = ""
     if xg is None:
         fid = str(p["id"])
