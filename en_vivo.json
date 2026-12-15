@@ -60,6 +60,18 @@
    "minuto": 90,
    "gl": 3,
    "gv": 2
+  },
+  "984405691": {
+   "estado": "FT",
+   "minuto": null,
+   "gl": 2,
+   "gv": 1
+  },
+  "985200313": {
+   "estado": "FT",
+   "minuto": null,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -76,8 +88,12 @@
   "ayer": true,
   "hoy": "2026-12-14T20:10:10.998656-05:00"
  },
- "actualizado": "17:15",
+ "actualizado": "22:25",
  "cuotas": {
   "dia": "2026-12-14"
+ },
+ "ss": {
+  "ultima": "2026-12-14T22:25:09.291034-05:00",
+  "leidos": 8
  }
 }
