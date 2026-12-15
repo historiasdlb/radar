@@ -606,6 +606,9 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
                 for k in CAMPOS_ANALISIS:
                     if k in viejo: p[k] = viejo[k]
             else:
+                if p.get("fuente") == "ss" and p.get("estado_partido") not in SIN_EMPEZAR:
+                    partidos.append(p)       # ya empezo o termino: un pick de ahora seria con el resultado a la vista
+                    continue
                 try:
                     a = analizar(p, tablas, preds, presu)
                 except ErrorAPI:
