@@ -6,18 +6,18 @@ def get(u):
     except Exception as e:
         return {"error": str(e)}
 B = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
-sb = get(B + "esp.1/scoreboard")
-ev = (sb.get("events") or [{}])[0]
-eid = ev.get("id"); print("evento", eid, ev.get("name"))
-s = get(B + "esp.1/summary?event=" + str(eid))
-print("summary claves:", list(s.keys()))
-print("injuries:", json.dumps(s.get("injuries"))[:600])
-print("rosters:", json.dumps(s.get("rosters"))[:700])
-cs = ev["competitions"][0]["competitors"]
-tid = cs[0]["team"]["id"]; print("team", tid, cs[0]["team"]["displayName"])
-for u in ("esp.1/teams/%s" % tid, "esp.1/teams/%s/injuries" % tid, "esp.1/teams/%s/roster" % tid):
-    d = get(B + u); print(u, "->", list(d.keys())[:12] if isinstance(d, dict) else d)
-    if "injuries" in d: print("  injuries:", json.dumps(d["injuries"])[:500])
-    if u.endswith("roster") and d.get("athletes"):
-        a = d["athletes"][0]; print("  atleta:", json.dumps(a)[:600])
-d = get("https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/teams/%s/injuries" % tid); print("core injuries:", json.dumps(d)[:500])
+sb = get(B + "esp.1/scoreboard?dates=20261212")
+ev = [e for e in sb.get("events", []) if e["status"]["type"]["completed"]][:1] or sb.get("events", [])[:1]
+eid = ev[0]["id"]; print("evento", eid, ev[0]["name"])
+s = get(B + "esp.1/summary?event=" + eid)
+r = s["rosters"][0]
+print("roster n:", len(r["roster"]), "claves entrada:", list(r["roster"][0].keys()))
+for x in r["roster"][:3] + r["roster"][12:15]:
+    a = x.get("athlete", {})
+    print(json.dumps({k: x.get(k) for k in ("active", "starter", "subbedIn", "subbedOut", "position", "formationPlace")}), a.get("displayName"),
+          json.dumps(x.get("stats"))[:400])
+print("formation:", r.get("formation"))
+print("gameInfo/lastFive:", json.dumps(s.get("lastFiveGames"))[:200])
+for u in ("https://sportscore.com/api/v1/injuries/", "https://sportscore.com/api/v1/lineups/", "https://sportscore.com/api/v1/players/?sport=football&limit=2",
+          "https://sportscore.com/api/v1/fixtures/?sport=football&limit=1&status=upcoming"):
+    d = get(u); print(u, "->", json.dumps(d)[:700])
