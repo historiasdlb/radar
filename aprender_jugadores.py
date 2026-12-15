@@ -9,7 +9,7 @@ import urllib.request
 
 BOGOTA = timezone(timedelta(hours=-5))
 FIN = ("FT", "AET", "PEN")
-MAX_NUEVOS = 260
+MAX_NUEVOS = 400
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/summary?event={}"
 
 
@@ -73,6 +73,24 @@ def main():
                 eid = str(p["id"] - 80000000)
                 if eid not in cache and ESPN_LIGAS.get(p.get("liga_id")):
                     pend.append((ESPN_LIGAS[p["liga_id"]], eid, ruta[5:15]))
+    # historial: marcadores de los ultimos 75 dias de las ligas que aparecen en los dias guardados
+    codigos = sorted({c for c, _, _ in pend} | {ESPN_LIGAS[p["liga_id"]] for ruta in glob.glob("dias/*.json")
+                      for p in json.load(open(ruta, encoding="utf-8")).get("partidos", []) if p.get("fuente") == "espn" and p.get("liga_id") in ESPN_LIGAS})
+    desde = (ahora - timedelta(days=75)).strftime("%Y%m%d"); hasta = (ahora - timedelta(days=1)).strftime("%Y%m%d")
+    def tabla(cod):
+        try:
+            req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={desde}-{hasta}&limit=1000", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return cod, json.loads(r.read().decode("utf-8")).get("events", [])
+        except Exception:
+            return cod, []
+    vistos = {e for _, e, _ in pend}
+    with ThreadPoolExecutor(6) as ex:
+        for cod, evs in ex.map(tabla, codigos):
+            for e in evs:
+                if e.get("status", {}).get("type", {}).get("completed") and str(e["id"]) not in cache and str(e["id"]) not in vistos:
+                    pend.append((cod, str(e["id"]), (e.get("date") or "")[:10])); vistos.add(str(e["id"]))
+    pend.sort(key=lambda x: x[2], reverse=True)
     pend = pend[:MAX_NUEVOS]
     with ThreadPoolExecutor(8) as ex:
         for (cod, eid, f), (_, s) in zip(pend, ex.map(pedir, [(c, e) for c, e, _ in pend])):
@@ -84,6 +102,8 @@ def main():
     json.dump(cache, open("alineaciones.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Alineaciones: {len(cache)} partidos guardados, {len(pend)} nuevos")
 
+    if "--solo-alineaciones" in __import__("sys").argv:
+        return
     # historial por equipo (orden cronologico)
     por_eq = {}
     for eid, m in sorted(cache.items(), key=lambda kv: kv[1].get("f", "")):
