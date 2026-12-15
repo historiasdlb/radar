@@ -20,7 +20,7 @@
    "gv": 3
   },
   "969475608": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 1
@@ -38,14 +38,14 @@
    "gv": 0
   },
   "916098163": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 52,
    "gl": 0,
    "gv": 3
   },
   "977735167": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 46,
    "gl": 0,
    "gv": 0
   },
@@ -74,62 +74,62 @@
    "gv": 0
   },
   "950010901": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 43,
    "gl": 1,
    "gv": 0
   },
   "952971456": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "968292726": {
    "estado": "LIVE",
-   "minuto": 37,
+   "minuto": 43,
    "gl": 0,
    "gv": 0
   },
   "927300163": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "933039450": {
    "estado": "LIVE",
-   "minuto": 34,
-   "gl": 1,
+   "minuto": 40,
+   "gl": 2,
    "gv": 0
   },
   "936819710": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 40,
    "gl": 0,
    "gv": 0
   },
   "985824337": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 0,
    "gv": 1
   },
   "961240954": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 1,
    "gv": 0
   },
   "988746892": {
    "estado": "LIVE",
-   "minuto": 19,
-   "gl": 0,
+   "minuto": 25,
+   "gl": 1,
    "gv": 0
   },
   "963945235": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   }
@@ -148,15 +148,15 @@
   "hoy": "2026-12-15T05:30:15.183341-05:00",
   "ayer": true
  },
- "actualizado": "07:55",
+ "actualizado": "08:00",
  "ss": {
-  "ultima": "2026-12-15T07:55:11.583863-05:00",
-  "leidos": 52
+  "ultima": "2026-12-15T08:00:25.618462-05:00",
+  "leidos": 54
  },
  "api": {
   "dia": "2026-12-15",
-  "usadas": 13,
-  "ultima": "2026-12-15T07:45:19.625286-05:00",
+  "usadas": 14,
+  "ultima": "2026-12-15T08:00:25.618462-05:00",
   "quedan": 99
  },
  "cuotas": {
