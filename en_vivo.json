@@ -3,7 +3,7 @@
  "partidos": {
   "920777267": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 1
   }
@@ -19,9 +19,9 @@
   "quedan": 96
  },
  "videos": {},
- "actualizado": "03:45",
+ "actualizado": "03:50",
  "ss": {
-  "ultima": "2026-12-15T03:45:18.310815-05:00",
+  "ultima": "2026-12-15T03:50:13.014512-05:00",
   "leidos": 12
  },
  "api": {
