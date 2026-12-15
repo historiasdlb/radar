@@ -1,99 +1,15 @@
 {
- "fecha": "2026-12-14",
- "partidos": {
-  "481888228": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 3
-  },
-  "481875032": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 0
-  },
-  "481875828": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 3
-  },
-  "481876062": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 4,
-   "gv": 0
-  },
-  "481882289": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 2
-  },
-  "481874783": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 2
-  },
-  "481876665": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 0,
-   "gv": 0
-  },
-  "481879205": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 2,
-   "gv": 0
-  },
-  "481882772": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 1,
-   "gv": 1
-  },
-  "481885368": {
-   "estado": "FT",
-   "minuto": 90,
-   "gl": 3,
-   "gv": 2
-  },
-  "984405691": {
-   "estado": "FT",
-   "minuto": null,
-   "gl": 2,
-   "gv": 1
-  },
-  "985200313": {
-   "estado": "FT",
-   "minuto": null,
-   "gl": 0,
-   "gv": 0
-  }
- },
+ "fecha": "2026-12-15",
+ "partidos": {},
  "extras": {
-  "ultima": "2026-12-14T21:30:22.144679-05:00"
+  "ultima": "2026-12-15T00:00:29.710827-05:00"
  },
  "hl": {
   "dia": "2026-12-15",
-  "usadas": 2,
+  "usadas": 0,
   "ultima": "",
-  "paginas": 3,
-  "quedan": 98
+  "paginas": 3
  },
- "videos": {
-  "ayer": true,
-  "hoy": "2026-12-14T23:10:11.995806-05:00"
- },
- "actualizado": "23:10",
- "cuotas": {
-  "dia": "2026-12-14"
- },
- "ss": {
-  "ultima": "2026-12-14T22:25:09.291034-05:00",
-  "leidos": 8
- }
+ "videos": {},
+ "actualizado": "00:00"
 }
