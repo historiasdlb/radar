@@ -447,8 +447,9 @@ def parecido(a, b):
 def cargar_ligas():
     datos = cargar("ligas.json", {"ligas": []})
     extra = cargar("ligas_extra.json", {"ligas": []})      # ligas solo para calcular picks (tablas.py)
+    ss = cargar("tablas_ss.json", {"ligas": []})           # tablas de SportScore (fuente_ss.py), solo para picks
     salida = {}
-    for l in datos.get("ligas", []) + extra.get("ligas", []):
+    for l in datos.get("ligas", []) + extra.get("ligas", []) + ss.get("ligas", []):
         filas = [r for g in l.get("grupos", []) for r in g]
         jug = sum(r.get("pj") or 0 for r in filas)
         goles = sum(r.get("gf") or 0 for r in filas)
@@ -599,7 +600,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
         for k in ("ss", "clima", "clima_aviso", "cuotas", "videos"):     # datos que pone en_vivo.py
             if k in viejo and k not in p:
                 p[k] = viejo[k]
-        if (p["principal"] or p.get("fuente") == "espn") and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
+        if (p["principal"] or p.get("fuente") in ("espn", "ss")) and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
             if congelado and viejo and viejo.get("pick"):
                 for k in CAMPOS_ANALISIS:
@@ -780,6 +781,34 @@ def main():
                 print(f"ESPN respaldo {fecha}: {nuevos} partidos nuevos, {len(actual)} en total")
         except Exception as e:
             print("Aviso respaldo ESPN:", e)
+
+    # 3d. respaldo SportScore: ligas que ESPN no cubre (solo las que tienen tabla)
+    if API_CAIDA:
+        try:
+            import fuente_ss
+            from en_vivo import parecido as par
+            lista, tablas_ss, mapa = fuente_ss.partidos(fechas)
+            for i, fecha in enumerate(fechas):
+                actual = registros.get(fecha, [])
+                nuevos = 0
+                for e in lista.get(fecha, []):
+                    if i > 0 and e["estado_partido"] not in SIN_EMPEZAR:
+                        continue
+                    if any(x.get("hora") == e["hora"] and par(x["local"], e["local"]) >= 0.7
+                           and par(x["visita"], e["visita"]) >= 0.7 for x in actual):
+                        continue                  # ya viene de ESPN u otra fuente
+                    actual.append(e); nuevos += 1
+                registros[fecha] = actual
+                print(f"SportScore respaldo {fecha}: {nuevos} partidos nuevos")
+            if tablas_ss:
+                guardar("tablas_ss.json", {"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "ligas": tablas_ss}, ascii_=True)
+                prev = cargar("ss_ligas.json", {})
+                prev.update(mapa)
+                guardar("ss_ligas.json", prev)
+                LIGAS_T = cargar_ligas()
+                print(f"Tablas gratis disponibles: {len(LIGAS_T)} ligas")
+        except Exception as e:
+            print("Aviso respaldo SportScore:", e)
 
     # 4. tablas: solo ligas que jugaron ayer, que faltan o que estan viejas (prioridad: hoy primero)
     jugaron = {f'{f["league"]["id"]}-{f["league"]["season"]}' for f in crudos_ayer
