@@ -39,85 +39,85 @@
   },
   "916098163": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 87,
    "gl": 0,
    "gv": 3
   },
   "977735167": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 82,
    "gl": 1,
    "gv": 0
   },
   "918188741": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 1,
    "gv": 1
   },
   "927644826": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 1,
    "gv": 2
   },
   "985992486": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 79,
    "gl": 0,
    "gv": 0
   },
   "938724173": {
    "estado": "LIVE",
-   "minuto": 68,
+   "minuto": 73,
    "gl": 2,
    "gv": 0
   },
   "950010901": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 64,
    "gl": 1,
    "gv": 0
   },
   "952971456": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 63,
    "gl": 1,
    "gv": 0
   },
   "968292726": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 58,
    "gl": 0,
    "gv": 0
   },
   "927300163": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 64,
    "gl": 0,
    "gv": 0
   },
   "933039450": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 59,
    "gl": 2,
    "gv": 0
   },
   "936819710": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 56,
    "gl": 0,
    "gv": 1
   },
   "985824337": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 54,
    "gl": 0,
-   "gv": 1
+   "gv": 2
   },
   "961240954": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 1,
    "gv": 0
   },
@@ -135,117 +135,141 @@
   },
   "909630420": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 1,
    "gv": 0
   },
   "969583354": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 0,
    "gv": 1
   },
   "970035673": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "921160430": {
    "estado": "LIVE",
-   "minuto": 27,
+   "minuto": 33,
    "gl": 1,
    "gv": 0
   },
   "968375104": {
    "estado": "LIVE",
-   "minuto": 28,
-   "gl": 0,
+   "minuto": 33,
+   "gl": 1,
    "gv": 1
   },
   "924760734": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   },
   "964324807": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 1,
    "gv": 0
   },
   "948409183": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   },
   "965603290": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 34,
    "gl": 0,
    "gv": 2
   },
   "939242124": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 35,
    "gl": 3,
    "gv": 3
   },
   "961174730": {
    "estado": "LIVE",
-   "minuto": 27,
+   "minuto": 32,
    "gl": 1,
    "gv": 0
   },
   "954602131": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 34,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "901190287": {
    "estado": "LIVE",
-   "minuto": 30,
-   "gl": 1,
+   "minuto": 35,
+   "gl": 2,
    "gv": 0
   },
   "975656194": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 1,
    "gv": 1
   },
   "929665840": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 1,
    "gv": 0
   },
   "947585177": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "971515569": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 27,
    "gl": 0,
    "gv": 2
   },
   "974745427": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 31,
    "gl": 0,
    "gv": 1
   },
   "911247617": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 0,
    "gv": 1
+  },
+  "923669410": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "915682451": {
+   "estado": "LIVE",
+   "minuto": 6,
+   "gl": 0,
+   "gv": 0
+  },
+  "925492208": {
+   "estado": "LIVE",
+   "minuto": 6,
+   "gl": 0,
+   "gv": 0
+  },
+  "966529652": {
+   "estado": "LIVE",
+   "minuto": 6,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -262,10 +286,10 @@
   "hoy": "2026-12-15T08:30:18.165398-05:00",
   "ayer": true
  },
- "actualizado": "08:30",
+ "actualizado": "08:35",
  "ss": {
-  "ultima": "2026-12-15T08:30:18.165398-05:00",
-  "leidos": 74
+  "ultima": "2026-12-15T08:35:10.502455-05:00",
+  "leidos": 79
  },
  "api": {
   "dia": "2026-12-15",
