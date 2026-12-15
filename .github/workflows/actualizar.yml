@@ -43,6 +43,10 @@ jobs:
         continue-on-error: true
         run: python aprender_copas.py
 
+      - name: Jugadores clave y bajas probables
+        continue-on-error: true
+        run: python aprender_jugadores.py
+
       - name: Aprender del entorno de los partidos
         continue-on-error: true
         run: python aprender_entorno.py
