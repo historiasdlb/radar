@@ -76,15 +76,21 @@ def main():
     # historial: marcadores de los ultimos 75 dias de las ligas que aparecen en los dias guardados
     codigos = sorted({c for c, _, _ in pend} | {ESPN_LIGAS[p["liga_id"]] for ruta in glob.glob("dias/*.json")
                       for p in json.load(open(ruta, encoding="utf-8")).get("partidos", []) if p.get("fuente") == "espn" and p.get("liga_id") in ESPN_LIGAS})
-    desde = (ahora - timedelta(days=75)).strftime("%Y%m%d"); hasta = (ahora - timedelta(days=1)).strftime("%Y%m%d")
+    tramos = []
+    for k in range(3):
+        tramos.append(((ahora - timedelta(days=25 * (k + 1))).strftime("%Y%m%d"), (ahora - timedelta(days=25 * k + (1 if k == 0 else 0))).strftime("%Y%m%d")))
     def tabla(cod):
-        try:
-            req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={desde}-{hasta}&limit=1000", headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return cod, json.loads(r.read().decode("utf-8")).get("events", [])
-        except Exception as ex:
-            print("Aviso rango", cod, ex)
-            return cod, []
+        evs = []
+        for d1, d2 in tramos:
+            for lim in ("&limit=300", ""):
+                try:
+                    req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cod}/scoreboard?dates={d1}-{d2}{lim}", headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(req, timeout=30) as r:
+                        evs += json.loads(r.read().decode("utf-8")).get("events", [])
+                    break
+                except Exception as ex:
+                    print("Aviso rango", cod, d1, d2, repr(lim), ex)
+        return cod, evs
     vistos = {e for _, e, _ in pend}
     with ThreadPoolExecutor(6) as ex:
         for cod, evs in ex.map(tabla, codigos):
