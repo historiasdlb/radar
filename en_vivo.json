@@ -2,7 +2,7 @@
  "fecha": "2026-12-15",
  "partidos": {
   "920777267": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 0,
    "gv": 1
@@ -19,9 +19,9 @@
   "quedan": 96
  },
  "videos": {},
- "actualizado": "04:15",
+ "actualizado": "04:20",
  "ss": {
-  "ultima": "2026-12-15T04:15:17.324782-05:00",
+  "ultima": "2026-12-15T04:20:12.880020-05:00",
   "leidos": 10
  },
  "api": {
