@@ -67,13 +67,14 @@
  },
  "hl": {
   "dia": "2026-12-15",
-  "usadas": 0,
+  "usadas": 1,
   "ultima": "",
-  "paginas": 3
+  "paginas": 3,
+  "quedan": 99
  },
  "videos": {
   "ayer": true,
-  "hoy": "2026-12-14T17:05:13.431695-05:00"
+  "hoy": "2026-12-14T20:10:10.998656-05:00"
  },
  "actualizado": "17:15",
  "cuotas": {
