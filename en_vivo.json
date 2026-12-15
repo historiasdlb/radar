@@ -15,61 +15,67 @@
   },
   "974671668": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 86,
    "gl": 2,
    "gv": 3
   },
   "969475608": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
   "927316884": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 55,
    "gl": 2,
    "gv": 0
   },
   "915684354": {
-   "estado": "HT",
-   "minuto": 40,
+   "estado": "LIVE",
+   "minuto": 52,
    "gl": 0,
    "gv": 0
   },
   "916098163": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 1
   },
   "977735167": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "918188741": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 19,
    "gl": 1,
    "gv": 0
   },
   "927644826": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 15,
    "gl": 0,
    "gv": 1
   },
   "985992486": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 13,
    "gl": 0,
    "gv": 0
   },
   "938724173": {
    "estado": "LIVE",
-   "minuto": 6,
+   "minuto": 10,
+   "gl": 0,
+   "gv": 0
+  },
+  "950010901": {
+   "estado": "LIVE",
+   "minuto": 3,
    "gl": 0,
    "gv": 0
   }
@@ -88,15 +94,15 @@
   "hoy": "2026-12-15T05:30:15.183341-05:00",
   "ayer": true
  },
- "actualizado": "07:10",
+ "actualizado": "07:15",
  "ss": {
-  "ultima": "2026-12-15T07:10:19.876793-05:00",
-  "leidos": 42
+  "ultima": "2026-12-15T07:15:12.368904-05:00",
+  "leidos": 44
  },
  "api": {
   "dia": "2026-12-15",
-  "usadas": 10,
-  "ultima": "2026-12-15T07:00:20.807370-05:00",
+  "usadas": 11,
+  "ultima": "2026-12-15T07:15:12.368904-05:00",
   "quedan": 99
  },
  "cuotas": {
