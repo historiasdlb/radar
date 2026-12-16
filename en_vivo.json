@@ -9,115 +9,115 @@
   },
   "965428064": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 86,
    "gl": 1,
    "gv": 0
   },
   "934092792": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 85,
    "gl": 1,
    "gv": 1
   },
   "969702842": {
    "estado": "LIVE",
-   "minuto": 83,
+   "minuto": 87,
    "gl": 2,
    "gv": 0
   },
   "929460263": {
    "estado": "LIVE",
-   "minuto": 83,
+   "minuto": 87,
    "gl": 1,
    "gv": 1
   },
   "481877526": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 84,
    "gl": 1,
    "gv": 0
   },
   "481877544": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 86,
    "gl": 1,
    "gv": 0
   },
   "925881345": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 59,
    "gl": 0,
    "gv": 1
   },
   "909017852": {
    "estado": "LIVE",
-   "minuto": 51,
-   "gl": 0,
+   "minuto": 50,
+   "gl": 1,
    "gv": 1
   },
   "975499173": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 0,
    "gv": 0
   },
   "914031833": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 0,
    "gv": 1
   },
   "958933270": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 43,
    "gl": 1,
    "gv": 0
   },
   "973082041": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 1,
    "gv": 0
   },
   "930782193": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 43,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "941755809": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 1
   },
   "966559394": {
    "estado": "LIVE",
-   "minuto": 35,
+   "minuto": 39,
    "gl": 2,
    "gv": 0
   },
   "942076931": {
    "estado": "LIVE",
-   "minuto": 10,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "983156875": {
    "estado": "LIVE",
-   "minuto": 8,
-   "gl": 0,
+   "minuto": 12,
+   "gl": 1,
    "gv": 0
   },
   "973427702": {
    "estado": "LIVE",
-   "minuto": 8,
+   "minuto": 12,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "933721252": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 13,
    "gl": 0,
    "gv": 0
   }
@@ -136,9 +136,9 @@
   "hoy": "2026-12-16T05:30:14.523737-05:00",
   "ayer": true
  },
- "actualizado": "06:40",
+ "actualizado": "06:45",
  "ss": {
-  "ultima": "2026-12-16T06:40:11.888141-05:00",
+  "ultima": "2026-12-16T06:45:27.270210-05:00",
   "leidos": 60
  },
  "api": {
