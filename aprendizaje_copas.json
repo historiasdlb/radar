@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15 20:04",
+ "actualizado": "2026-12-16 00:07",
  "min_n": 30,
  "mayor_vs_menor": {
   "n": 34,
@@ -14,15 +14,15 @@
   "usable": true
  },
  "mayor_vs_mayor": {
-  "n": 44,
-  "goles_prom": 4.07,
-  "o15": 0.909,
-  "o25": 0.795,
-  "o35": 0.477,
-  "gana_mayor": 0.455,
-  "no_gana_mayor": 0.545,
-  "margen2": 0.227,
-  "margen4": 0.068,
+  "n": 45,
+  "goles_prom": 4.0,
+  "o15": 0.889,
+  "o25": 0.778,
+  "o35": 0.467,
+  "gana_mayor": 0.467,
+  "no_gana_mayor": 0.533,
+  "margen2": 0.222,
+  "margen4": 0.067,
   "usable": true
  }
 }
