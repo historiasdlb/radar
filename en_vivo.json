@@ -51,86 +51,86 @@
   },
   "909017852": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 85,
    "gl": 1,
    "gv": 1
   },
   "975499173": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 85,
    "gl": 1,
    "gv": 1
   },
   "914031833": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
   "958933270": {
    "estado": "LIVE",
-   "minuto": 53,
-   "gl": 1,
+   "minuto": 59,
+   "gl": 2,
    "gv": 0
   },
   "973082041": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 1,
    "gv": 0
   },
   "930782193": {
    "estado": "LIVE",
-   "minuto": 55,
-   "gl": 0,
+   "minuto": 61,
+   "gl": 1,
    "gv": 1
   },
   "941755809": {
    "estado": "LIVE",
-   "minuto": 58,
-   "gl": 0,
+   "minuto": 64,
+   "gl": 1,
    "gv": 1
   },
   "966559394": {
    "estado": "LIVE",
-   "minuto": 46,
+   "minuto": 52,
    "gl": 4,
    "gv": 0
   },
   "942076931": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
-   "gl": 1,
+   "gl": 2,
    "gv": 0
   },
   "983156875": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 42,
    "gl": 1,
    "gv": 0
   },
   "973427702": {
    "estado": "LIVE",
-   "minuto": 42,
+   "minuto": "45+",
    "gl": 1,
    "gv": 1
   },
   "933721252": {
    "estado": "LIVE",
-   "minuto": 43,
+   "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "928190857": {
    "estado": "LIVE",
-   "minuto": 9,
+   "minuto": 15,
    "gl": 0,
    "gv": 1
   },
   "919356012": {
    "estado": "LIVE",
-   "minuto": 3,
-   "gl": 0,
+   "minuto": 9,
+   "gl": 2,
    "gv": 0
   },
   "946782967": {
@@ -196,10 +196,10 @@
   "hoy": "2026-12-16T05:30:14.523737-05:00",
   "ayer": true
  },
- "actualizado": "07:15",
+ "actualizado": "07:20",
  "ss": {
-  "ultima": "2026-12-16T07:15:14.478543-05:00",
-  "leidos": 65
+  "ultima": "2026-12-16T07:20:14.378886-05:00",
+  "leidos": 64
  },
  "api": {
   "dia": "2026-12-16",
