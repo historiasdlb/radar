@@ -333,43 +333,43 @@
   },
   "968662981": {
    "estado": "LIVE",
-   "minuto": 87,
-   "gl": 1,
+   "minuto": "90+",
+   "gl": 2,
    "gv": 1
   },
   "942424226": {
    "estado": "LIVE",
-   "minuto": 83,
+   "minuto": 89,
    "gl": 3,
    "gv": 0
   },
   "481900853": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 90,
    "gl": 1,
-   "gv": 1
+   "gv": 2
   },
   "481900847": {
    "estado": "LIVE",
-   "minuto": 69,
+   "minuto": 74,
    "gl": 2,
-   "gv": 1
+   "gv": 2
   },
   "963251530": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 1,
    "gv": 0
   },
   "926012382": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
   "951943724": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
@@ -387,45 +387,51 @@
   },
   "974415076": {
    "estado": "LIVE",
-   "minuto": 84,
+   "minuto": 90,
    "gl": 3,
    "gv": 0
   },
   "949807319": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "972537368": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "951973519": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 1,
    "gv": 0
   },
   "930015761": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "922105167": {
    "estado": "LIVE",
-   "minuto": 12,
+   "minuto": 18,
    "gl": 1,
    "gv": 0
   },
   "481900852": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 1
+  },
+  "933550387": {
+   "estado": "FT",
+   "minuto": null,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -442,10 +448,10 @@
   "hoy": "2026-12-16T08:30:14.946034-05:00",
   "ayer": true
  },
- "actualizado": "11:15",
+ "actualizado": "11:20",
  "ss": {
-  "ultima": "2026-12-16T11:15:14.477418-05:00",
-  "leidos": 135
+  "ultima": "2026-12-16T11:20:13.056789-05:00",
+  "leidos": 137
  },
  "api": {
   "dia": "2026-12-16",
