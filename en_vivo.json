@@ -50,32 +50,32 @@
    "gv": 0
   },
   "984982113": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 2
   },
   "985919046": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 0
   },
   "958339325": {
    "estado": "LIVE",
-   "minuto": 66,
-   "gl": 1,
+   "minuto": 72,
+   "gl": 2,
    "gv": 0
   },
   "933077308": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 1,
    "gv": 0
   },
   "933054702": {
    "estado": "LIVE",
-   "minuto": 63,
+   "minuto": 69,
    "gl": 1,
    "gv": 0
   },
@@ -87,12 +87,12 @@
   },
   "926182542": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
   "939379260": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
@@ -104,50 +104,50 @@
    "gv": 0
   },
   "968503932": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 0
   },
   "937746510": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
   },
   "983017395": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 31,
    "gl": 0,
    "gv": 0
   },
   "941996332": {
    "estado": "LIVE",
-   "minuto": 26,
-   "gl": 0,
+   "minuto": 32,
+   "gl": 1,
    "gv": 1
   },
   "913742642": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "924068328": {
    "estado": "LIVE",
-   "minuto": 23,
-   "gl": 0,
+   "minuto": 29,
+   "gl": 1,
    "gv": 0
   },
   "985131121": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 21,
    "gl": 0,
    "gv": 1
   },
   "935351010": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 28,
    "gl": 0,
    "gv": 0
   }
@@ -166,15 +166,15 @@
   "hoy": "2026-12-17T05:35:20.018347-05:00",
   "ayer": true
  },
- "actualizado": "08:25",
+ "actualizado": "08:30",
  "ss": {
-  "ultima": "2026-12-17T08:25:12.155663-05:00",
-  "leidos": 98
+  "ultima": "2026-12-17T08:30:21.252730-05:00",
+  "leidos": 97
  },
  "api": {
   "dia": "2026-12-17",
-  "usadas": 12,
-  "ultima": "2026-12-17T08:15:13.228504-05:00",
+  "usadas": 13,
+  "ultima": "2026-12-17T08:30:21.252730-05:00",
   "quedan": 99
  },
  "cuotas": {
