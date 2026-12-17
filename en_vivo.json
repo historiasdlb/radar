@@ -5,23 +5,23 @@
    "estado": "LIVE",
    "minuto": "90+",
    "gl": 2,
-   "gv": 2
+   "gv": 3
   },
   "978730920": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 23,
    "gl": 1,
    "gv": 0
   },
   "927322326": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "902653451": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 1
   }
@@ -37,10 +37,10 @@
   "quedan": 26
  },
  "videos": {},
- "actualizado": "05:20",
+ "actualizado": "05:25",
  "ss": {
-  "ultima": "2026-12-17T05:20:13.368118-05:00",
-  "leidos": 48
+  "ultima": "2026-12-17T05:25:23.667284-05:00",
+  "leidos": 47
  },
  "api": {
   "dia": "2026-12-17",
