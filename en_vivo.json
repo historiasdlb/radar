@@ -1,15 +1,33 @@
 {
  "fecha": "2026-12-18",
- "partidos": {},
+ "partidos": {
+  "956986501": {
+   "estado": "LIVE",
+   "minuto": 1,
+   "gl": 0,
+   "gv": 0
+  }
+ },
  "extras": {
   "ultima": "2026-12-18T03:00:22.306046-05:00"
  },
  "hl": {
   "dia": "2026-12-18",
-  "usadas": 0,
-  "ultima": "",
-  "paginas": 3
+  "usadas": 2,
+  "ultima": "2026-12-18T03:30:21.077606-05:00",
+  "paginas": 2,
+  "quedan": 96
  },
  "videos": {},
- "actualizado": "03:00"
+ "actualizado": "03:30",
+ "ss": {
+  "ultima": "2026-12-18T03:30:21.077606-05:00",
+  "leidos": 9
+ },
+ "api": {
+  "dia": "2026-12-18",
+  "usadas": 1,
+  "ultima": "2026-12-18T03:30:21.077606-05:00",
+  "quedan": 99
+ }
 }
