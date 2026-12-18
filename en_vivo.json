@@ -3,7 +3,43 @@
  "partidos": {
   "956986501": {
    "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "963686243": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "934975117": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "944605874": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "936374071": {
+   "estado": "LIVE",
    "minuto": 1,
+   "gl": 0,
+   "gv": 0
+  },
+  "953222654": {
+   "estado": "LIVE",
+   "minuto": 2,
+   "gl": 0,
+   "gv": 0
+  },
+  "946151632": {
+   "estado": "LIVE",
+   "minuto": 4,
    "gl": 0,
    "gv": 0
   }
@@ -19,10 +55,10 @@
   "quedan": 96
  },
  "videos": {},
- "actualizado": "03:30",
+ "actualizado": "03:35",
  "ss": {
-  "ultima": "2026-12-18T03:30:21.077606-05:00",
-  "leidos": 9
+  "ultima": "2026-12-18T03:35:16.729935-05:00",
+  "leidos": 15
  },
  "api": {
   "dia": "2026-12-18",
