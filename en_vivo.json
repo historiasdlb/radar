@@ -837,25 +837,25 @@
   },
   "481874996": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 90,
    "gl": 1,
    "gv": 5
   },
   "481880057": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": 90,
    "gl": 1,
    "gv": 0
   },
   "481878914": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
    "gv": 0
   },
   "481880078": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 76,
    "gl": 2,
    "gv": 0
   }
@@ -874,10 +874,10 @@
   "hoy": "2026-12-18T14:30:21.551666-05:00",
   "ayer": true
  },
- "actualizado": "16:30",
+ "actualizado": "16:35",
  "ss": {
-  "ultima": "2026-12-18T16:30:19.326446-05:00",
-  "leidos": 239
+  "ultima": "2026-12-18T16:35:16.495181-05:00",
+  "leidos": 236
  },
  "api": {
   "dia": "2026-12-18",
