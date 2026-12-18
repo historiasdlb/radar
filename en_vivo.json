@@ -3,57 +3,63 @@
  "partidos": {
   "956986501": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 65,
    "gl": 0,
    "gv": 0
   },
   "963686243": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 59,
    "gl": 2,
    "gv": 0
   },
   "934975117": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 63,
    "gl": 1,
    "gv": 1
   },
   "944605874": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 63,
    "gl": 1,
    "gv": 0
   },
   "936374071": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 54,
    "gl": 0,
    "gv": 0
   },
   "953222654": {
    "estado": "LIVE",
-   "minuto": 50,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
   "946151632": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 61,
    "gl": 0,
    "gv": 1
   },
   "941548631": {
    "estado": "LIVE",
-   "minuto": 50,
+   "minuto": 58,
    "gl": 0,
    "gv": 6
   },
   "953667162": {
-   "estado": "HT",
-   "minuto": 43,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 0
+  },
+  "915589539": {
+   "estado": "PST",
+   "minuto": null,
+   "gl": null,
+   "gv": null
   }
  },
  "extras": {
@@ -61,15 +67,15 @@
  },
  "hl": {
   "dia": "2026-12-18",
-  "usadas": 4,
-  "ultima": "2026-12-18T04:30:16.978594-05:00",
+  "usadas": 6,
+  "ultima": "2026-12-18T04:50:24.038744-05:00",
   "paginas": 2,
-  "quedan": 94
+  "quedan": 92
  },
  "videos": {},
- "actualizado": "04:45",
+ "actualizado": "04:50",
  "ss": {
-  "ultima": "2026-12-18T04:45:16.955008-05:00",
+  "ultima": "2026-12-18T04:50:24.038744-05:00",
   "leidos": 17
  },
  "api": {
