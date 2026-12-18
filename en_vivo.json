@@ -458,7 +458,7 @@
    "gv": 2
   },
   "481900846": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 2,
    "gv": 0
@@ -471,37 +471,37 @@
   },
   "940690753": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 83,
    "gl": 3,
    "gv": 1
   },
   "906163452": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 81,
    "gl": 1,
    "gv": 0
   },
   "908658018": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 85,
    "gl": 3,
-   "gv": 2
+   "gv": 3
   },
   "970228585": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 79,
    "gl": 0,
    "gv": 0
   },
   "985794508": {
    "estado": "LIVE",
-   "minuto": 81,
+   "minuto": 85,
    "gl": 0,
    "gv": 0
   },
   "962782531": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 53,
    "gl": 0,
    "gv": 3
   },
@@ -513,7 +513,7 @@
   },
   "934406943": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 1,
    "gv": 1
   },
@@ -525,55 +525,55 @@
   },
   "966960876": {
    "estado": "LIVE",
-   "minuto": 40,
-   "gl": 1,
+   "minuto": 44,
+   "gl": 2,
    "gv": 2
   },
   "911766848": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 2,
    "gv": 0
   },
   "923545394": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 0,
    "gv": 2
   },
   "926965967": {
    "estado": "LIVE",
-   "minuto": 39,
+   "minuto": 43,
    "gl": 0,
    "gv": 1
   },
   "922325290": {
    "estado": "LIVE",
-   "minuto": 31,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   },
   "946851449": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 1
   },
   "925703163": {
    "estado": "LIVE",
-   "minuto": 33,
+   "minuto": 37,
    "gl": 1,
    "gv": 0
   },
   "934180244": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 0
   },
   "946457333": {
    "estado": "LIVE",
-   "minuto": 37,
+   "minuto": 41,
    "gl": 0,
    "gv": 0
   },
@@ -588,6 +588,12 @@
    "minuto": null,
    "gl": null,
    "gv": null
+  },
+  "977039790": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 1,
+   "gv": 0
   }
  },
  "extras": {
@@ -604,9 +610,9 @@
   "hoy": "2026-12-18T11:25:18.989655-05:00",
   "ayer": true
  },
- "actualizado": "11:40",
+ "actualizado": "11:45",
  "ss": {
-  "ultima": "2026-12-18T11:40:18.389076-05:00",
+  "ultima": "2026-12-18T11:45:20.519621-05:00",
   "leidos": 183
  },
  "api": {
