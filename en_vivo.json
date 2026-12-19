@@ -3,19 +3,19 @@
  "partidos": {
   "973072062": {
    "estado": "LIVE",
-   "minuto": 7,
+   "minuto": 11,
    "gl": 0,
    "gv": 0
   },
   "481877499": {
    "estado": "LIVE",
-   "minuto": 7,
+   "minuto": 12,
    "gl": 0,
    "gv": 0
   },
   "481877502": {
    "estado": "LIVE",
-   "minuto": 6,
+   "minuto": 11,
    "gl": 0,
    "gv": 0
   }
@@ -24,7 +24,7 @@
   "ultima": "2026-12-19T00:00:19.628835-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T00:10:35.312086-05:00",
+  "ultima": "2026-12-19T00:15:15.949629-05:00",
   "leidos": 11
  },
  "hl": {
@@ -35,5 +35,5 @@
   "quedan": 69
  },
  "videos": {},
- "actualizado": "00:10"
+ "actualizado": "00:15"
 }
