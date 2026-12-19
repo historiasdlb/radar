@@ -195,7 +195,8 @@ def main():
             json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # ---- 5. version de calibracion: se entrena con lo antiguo y solo se aprueba si mejora en lo reciente ----
-    entr = [(p["mercados"], p) for f, p in part if f < corte]
+    # 1-5 dic: xG sin sentido (limites 0.2/0.75/0.85 de la API en copas, ya corregido): no se usa para entrenar
+    entr = [(p["mercados"], p) for f, p in part if f < corte and f > "2026-12-05"]
     prueba = [(p["mercados"], p) for f, p in part if f >= corte]
     cal = {}
     for k in ("O15", "O25", "U25", "U35", "BTTS_SI", "BTTS_NO", "1X", "X2"):
