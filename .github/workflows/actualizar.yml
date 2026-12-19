@@ -43,6 +43,10 @@ jobs:
         continue-on-error: true
         run: python aprender_copas.py
 
+      - name: Auditoria del modelo
+        continue-on-error: true
+        run: python auditoria.py
+
       - name: Jugadores clave y bajas probables
         continue-on-error: true
         run: python aprender_jugadores.py
