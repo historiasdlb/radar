@@ -1335,13 +1335,13 @@
   },
   "481888216": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "481899485": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 1,
    "gv": 0
   },
@@ -1359,74 +1359,80 @@
   },
   "927669959": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 82,
    "gl": 2,
    "gv": 2
   },
   "977016487": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 2,
    "gv": 2
   },
   "919781822": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 0,
    "gv": 2
   },
   "481875044": {
    "estado": "LIVE",
-   "minuto": 44,
+   "minuto": 45,
    "gl": 1,
    "gv": 0
   },
   "481878913": {
    "estado": "LIVE",
-   "minuto": 29,
-   "gl": 0,
+   "minuto": 34,
+   "gl": 1,
    "gv": 0
   },
   "481883084": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "925445789": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 18,
    "gl": 0,
-   "gv": 1
+   "gv": 2
   },
   "961101695": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 19,
    "gl": 0,
    "gv": 1
   },
   "481879200": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "481882760": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 19,
    "gl": 1,
    "gv": 1
   },
   "481884699": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
   },
   "481882285": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 1,
+   "gv": 0
+  },
+  "481875508": {
+   "estado": "LIVE",
+   "minuto": 3,
+   "gl": 0,
    "gv": 0
   }
  },
@@ -1434,8 +1440,8 @@
   "ultima": "2026-12-19T12:05:29.852753-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T12:45:17.567675-05:00",
-  "leidos": 311
+  "ultima": "2026-12-19T12:50:16.579523-05:00",
+  "leidos": 312
  },
  "hl": {
   "dia": "2026-12-19",
@@ -1448,7 +1454,7 @@
   "hoy": "2026-12-19T11:10:29.384818-05:00",
   "ayer": true
  },
- "actualizado": "12:45",
+ "actualizado": "12:50",
  "api": {
   "dia": "2026-12-19",
   "usadas": 39,
