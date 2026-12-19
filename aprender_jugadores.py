@@ -203,6 +203,8 @@ def main():
     json.dump({"actualizado": ahora.strftime("%Y-%m-%d %H:%M"), "equipos": len(equipos), "efecto": resumen, "ejemplos": sorted(
         [dict(e, equipo=v["nombre"]) for v in equipos.values() for e in v["clave"] if e.get("delta_pts") is not None and e["peso"] >= 0.18],
         key=lambda x: -abs(x["delta_pts"]))[:12], "equipos_detalle": equipos}, open("jugadores.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    ligero = {tid: [[c["nombre"], c["peso"], c.get("delta_pts")] for c in v["clave"][:3] if c["peso"] >= 0.1] for tid, v in equipos.items()}
+    json.dump({"actualizado": ahora.strftime("%Y-%m-%d"), "equipos": {k: v for k, v in ligero.items() if v}}, open("jugadores_clave.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Jugadores: {len(equipos)} equipos, partidos con bajas probables: {marcados}, efecto: {resumen}")
 
 
