@@ -170,7 +170,7 @@
    "gv": 4
   },
   "916646595": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 0,
    "gv": 3
@@ -188,7 +188,7 @@
    "gv": 1
   },
   "904525340": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 1
@@ -200,7 +200,7 @@
    "gv": 0
   },
   "928219361": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 0
@@ -212,7 +212,7 @@
    "gv": 1
   },
   "970769135": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
@@ -242,7 +242,7 @@
    "gv": 0
   },
   "903581171": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
@@ -278,19 +278,19 @@
    "gv": 0
   },
   "963993293": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 3,
    "gv": 0
   },
   "963126660": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 2
   },
   "979190369": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
@@ -298,42 +298,42 @@
   "920199912": {
    "estado": "LIVE",
    "minuto": "45+",
-   "gl": 0,
+   "gl": 1,
    "gv": 0
   },
   "951007451": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "925182669": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
   "912205026": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
   "962706005": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 26,
    "gl": 0,
    "gv": 0
   },
   "983107695": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "481888217": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   }
@@ -342,8 +342,8 @@
   "ultima": "2026-12-19T03:00:23.064133-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T05:50:17.611991-05:00",
-  "leidos": 97
+  "ultima": "2026-12-19T05:55:34.045911-05:00",
+  "leidos": 96
  },
  "hl": {
   "dia": "2026-12-19",
@@ -355,7 +355,7 @@
  "videos": {
   "hoy": "2026-12-19T05:05:32.077248-05:00"
  },
- "actualizado": "05:50",
+ "actualizado": "05:55",
  "api": {
   "dia": "2026-12-19",
   "usadas": 11,
