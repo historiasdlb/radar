@@ -69,25 +69,25 @@
   },
   "949248953": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 79,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "989348211": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 77,
    "gl": 0,
    "gv": 0
   },
   "481877494": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 75,
    "gl": 0,
    "gv": 0
   },
   "481877500": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 74,
    "gl": 3,
    "gv": 0
   },
@@ -120,14 +120,44 @@
    "minuto": "45+",
    "gl": 0,
    "gv": 0
+  },
+  "922861708": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "913453907": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "904945544": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "979893066": {
+   "estado": "LIVE",
+   "minuto": 3,
+   "gl": 0,
+   "gv": 0
+  },
+  "989963859": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
   "ultima": "2026-12-19T03:00:23.064133-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T03:30:20.295575-05:00",
-  "leidos": 51
+  "ultima": "2026-12-19T03:35:17.376623-05:00",
+  "leidos": 58
  },
  "hl": {
   "dia": "2026-12-19",
@@ -139,7 +169,7 @@
  "videos": {
   "hoy": "2026-12-19T02:00:22.185404-05:00"
  },
- "actualizado": "03:30",
+ "actualizado": "03:35",
  "api": {
   "dia": "2026-12-19",
   "usadas": 5,
