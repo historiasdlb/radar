@@ -1384,66 +1384,66 @@
   "481878913": {
    "estado": "LIVE",
    "minuto": 90,
-   "gl": 2,
-   "gv": 4
+   "gl": 3,
+   "gv": 3
   },
   "481883084": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 83,
    "gl": 2,
    "gv": 1
   },
   "925445789": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 80,
    "gl": 1,
    "gv": 4
   },
   "961101695": {
    "estado": "LIVE",
-   "minuto": 68,
-   "gl": 1,
+   "minuto": 74,
+   "gl": 2,
    "gv": 1
   },
   "481879200": {
    "estado": "LIVE",
-   "minuto": 79,
-   "gl": 1,
+   "minuto": 84,
+   "gl": 2,
    "gv": 1
   },
   "481882760": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 76,
    "gl": 1,
    "gv": 3
   },
   "481884699": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 79,
    "gl": 1,
    "gv": 0
   },
   "481882285": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 81,
    "gl": 1,
    "gv": 2
   },
   "481875508": {
    "estado": "LIVE",
-   "minuto": 62,
+   "minuto": 67,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "921969681": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 55,
    "gl": 1,
    "gv": 0
   },
   "971505746": {
    "estado": "LIVE",
-   "minuto": 46,
+   "minuto": 52,
    "gl": 0,
    "gv": 0
   },
@@ -1461,19 +1461,19 @@
   },
   "918553036": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 40,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "481899489": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 36,
    "gl": 0,
    "gv": 2
   },
   "481875481": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   }
@@ -1482,8 +1482,8 @@
   "ultima": "2026-12-19T12:05:29.852753-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T14:05:15.146436-05:00",
-  "leidos": 259
+  "ultima": "2026-12-19T14:10:17.389379-05:00",
+  "leidos": 255
  },
  "hl": {
   "dia": "2026-12-19",
@@ -1496,7 +1496,7 @@
   "hoy": "2026-12-19T11:10:29.384818-05:00",
   "ayer": true
  },
- "actualizado": "14:05",
+ "actualizado": "14:10",
  "api": {
   "dia": "2026-12-19",
   "usadas": 44,
