@@ -1389,91 +1389,91 @@
   },
   "481883084": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": 90,
    "gl": 3,
    "gv": 1
   },
   "925445789": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 90,
    "gl": 1,
    "gv": 5
   },
   "961101695": {
    "estado": "LIVE",
-   "minuto": 80,
+   "minuto": 84,
    "gl": 2,
    "gv": 1
   },
   "481879200": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": 90,
    "gl": 2,
    "gv": 1
   },
   "481882760": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 86,
    "gl": 1,
    "gv": 3
   },
   "481884699": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 89,
    "gl": 2,
    "gv": 0
   },
   "481882285": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": 90,
    "gl": 2,
    "gv": 2
   },
   "481875508": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 77,
    "gl": 1,
    "gv": 1
   },
   "921969681": {
    "estado": "LIVE",
-   "minuto": 60,
+   "minuto": 65,
    "gl": 1,
    "gv": 0
   },
   "971505746": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
   "481885366": {
    "estado": "LIVE",
-   "minuto": 50,
+   "minuto": 54,
    "gl": 0,
    "gv": 0
   },
   "965540703": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 1,
    "gv": 0
   },
   "918553036": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
-   "gl": 2,
+   "gl": 3,
    "gv": 1
   },
   "481899489": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": 45,
    "gl": 0,
    "gv": 2
   },
   "481875481": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 19,
    "gl": 0,
    "gv": 0
   }
@@ -1482,7 +1482,7 @@
   "ultima": "2026-12-19T12:05:29.852753-05:00"
  },
  "ss": {
-  "ultima": "2026-12-19T14:15:30.901890-05:00",
+  "ultima": "2026-12-19T14:20:16.361806-05:00",
   "leidos": 254
  },
  "hl": {
@@ -1496,7 +1496,7 @@
   "hoy": "2026-12-19T14:15:30.901890-05:00",
   "ayer": true
  },
- "actualizado": "14:15",
+ "actualizado": "14:20",
  "api": {
   "dia": "2026-12-19",
   "usadas": 45,
