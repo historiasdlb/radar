@@ -933,13 +933,13 @@
   },
   "481875509": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 90,
    "gl": 1,
    "gv": 4
   },
   "481875504": {
    "estado": "LIVE",
-   "minuto": 84,
+   "minuto": 89,
    "gl": 1,
    "gv": 2
   },
@@ -951,67 +951,79 @@
   },
   "481878739": {
    "estado": "LIVE",
-   "minuto": 56,
-   "gl": 1,
+   "minuto": 61,
+   "gl": 2,
    "gv": 0
   },
   "481879198": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 57,
    "gl": 1,
    "gv": 0
   },
   "481878738": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 60,
    "gl": 1,
    "gv": 2
   },
   "481874785": {
    "estado": "LIVE",
-   "minuto": 55,
-   "gl": 1,
+   "minuto": 60,
+   "gl": 2,
    "gv": 0
   },
   "481875118": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 1,
    "gv": 1
   },
   "481899486": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
   "966635968": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 61,
    "gl": 0,
    "gv": 1
   },
   "481884697": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 1,
    "gv": 0
   },
   "481878304": {
-   "estado": "LIVE",
-   "minuto": 43,
+   "estado": "HT",
+   "minuto": 45,
    "gl": 2,
    "gv": 0
   },
   "913487565": {
    "estado": "LIVE",
-   "minuto": 13,
+   "minuto": 18,
    "gl": 0,
    "gv": 0
   },
   "481878909": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 19,
+   "gl": 0,
+   "gv": 0
+  },
+  "481882764": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "481883080": {
+   "estado": "LIVE",
+   "minuto": 4,
    "gl": 0,
    "gv": 0
   }
@@ -1020,7 +1032,7 @@
   "ultima": "2026-12-20T09:05:16.798742-05:00"
  },
  "ss": {
-  "ultima": "2026-12-20T10:15:17.942954-05:00",
+  "ultima": "2026-12-20T10:20:23.655177-05:00",
   "leidos": 400
  },
  "hl": {
@@ -1034,11 +1046,11 @@
   "hoy": "2026-12-20T08:00:22.624217-05:00",
   "ayer": true
  },
- "actualizado": "10:15",
+ "actualizado": "10:20",
  "api": {
   "dia": "2026-12-20",
-  "usadas": 32,
-  "ultima": "2026-12-20T10:05:16.226162-05:00",
+  "usadas": 33,
+  "ultima": "2026-12-20T10:20:23.655177-05:00",
   "quedan": 99
  },
  "cuotas": {
