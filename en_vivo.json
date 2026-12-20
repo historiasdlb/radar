@@ -159,13 +159,13 @@
   },
   "923573843": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 1,
    "gv": 0
   },
   "916989105": {
    "estado": "LIVE",
-   "minuto": 61,
+   "minuto": 65,
    "gl": 1,
    "gv": 1
   },
@@ -200,10 +200,10 @@
    "gv": 2
   },
   "927564154": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
-   "gv": 0
+   "gv": 2
   },
   "917221537": {
    "estado": "HT",
@@ -218,7 +218,7 @@
    "gv": 1
   },
   "964148680": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 2
@@ -230,7 +230,7 @@
    "gv": 0
   },
   "941732520": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 3,
    "gv": 1
@@ -242,13 +242,13 @@
    "gv": 1
   },
   "947681799": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 3,
    "gv": 0
   },
   "951815892": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 1
@@ -261,12 +261,12 @@
   },
   "948593415": {
    "estado": "LIVE",
-   "minuto": 45,
+   "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "904852133": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 2
@@ -279,49 +279,49 @@
   },
   "970829366": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 23,
    "gl": 0,
    "gv": 0
   },
   "948756686": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "914774232": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 1
   },
   "954517298": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 23,
    "gl": 1,
    "gv": 0
   },
   "481888362": {
    "estado": "LIVE",
-   "minuto": 18,
-   "gl": 0,
+   "minuto": 23,
+   "gl": 1,
    "gv": 0
   },
   "923439246": {
    "estado": "LIVE",
-   "minuto": 20,
-   "gl": 0,
+   "minuto": 24,
+   "gl": 1,
    "gv": 1
   },
   "965379361": {
    "estado": "LIVE",
-   "minuto": 3,
+   "minuto": 7,
    "gl": 0,
    "gv": 0
   },
   "902111319": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   }
@@ -330,7 +330,7 @@
   "ultima": "2026-12-20T03:00:24.396034-05:00"
  },
  "ss": {
-  "ultima": "2026-12-20T05:50:15.400130-05:00",
+  "ultima": "2026-12-20T05:55:13.471375-05:00",
   "leidos": 105
  },
  "hl": {
@@ -343,7 +343,7 @@
  "videos": {
   "hoy": "2026-12-20T04:55:17.131425-05:00"
  },
- "actualizado": "05:50",
+ "actualizado": "05:55",
  "api": {
   "dia": "2026-12-20",
   "usadas": 15,
