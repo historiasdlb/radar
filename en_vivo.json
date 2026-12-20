@@ -1226,7 +1226,7 @@
    "gv": 0
   },
   "481885359": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 1
@@ -1250,7 +1250,7 @@
   "hoy": "2026-12-20T17:15:16.716712-05:00",
   "ayer": true
  },
- "actualizado": "17:25",
+ "actualizado": "17:30",
  "api": {
   "dia": "2026-12-20",
   "usadas": 59,
