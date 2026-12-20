@@ -1,12 +1,37 @@
 {
  "fecha": "2026-12-20",
- "partidos": {},
+ "partidos": {
+  "985688554": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "901978937": {
+   "estado": "LIVE",
+   "minuto": 3,
+   "gl": 1,
+   "gv": 0
+  },
+  "931552746": {
+   "estado": "LIVE",
+   "minuto": 1,
+   "gl": 0,
+   "gv": 0
+  },
+  "978009565": {
+   "estado": "LIVE",
+   "minuto": 1,
+   "gl": 0,
+   "gv": 0
+  }
+ },
  "extras": {
   "ultima": "2026-12-20T00:00:20.192205-05:00"
  },
  "ss": {
-  "ultima": "2026-12-20T00:00:20.192205-05:00",
-  "leidos": 3
+  "ultima": "2026-12-20T00:05:16.634473-05:00",
+  "leidos": 8
  },
  "hl": {
   "dia": "2026-12-20",
@@ -16,5 +41,5 @@
   "quedan": 27
  },
  "videos": {},
- "actualizado": "00:00"
+ "actualizado": "00:05"
 }
