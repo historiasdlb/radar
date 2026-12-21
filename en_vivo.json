@@ -2,14 +2,14 @@
  "fecha": "2026-12-21",
  "partidos": {
   "921908870": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 1
   },
   "957968113": {
    "estado": "LIVE",
-   "minuto": 16,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   }
@@ -25,9 +25,9 @@
   "quedan": 84
  },
  "videos": {},
- "actualizado": "03:45",
+ "actualizado": "03:50",
  "ss": {
-  "ultima": "2026-12-21T03:45:17.418812-05:00",
+  "ultima": "2026-12-21T03:50:15.370867-05:00",
   "leidos": 9
  },
  "api": {
