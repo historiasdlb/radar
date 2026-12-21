@@ -1,1 +1,1 @@
-{"actualizado":"2026-12-20 23:55","estado":"ok","avisos":[],"metricas":{"vivo_horas":0.1,"diario_horas":2.2,"dias_adelante":4,"partidos_hoy":234,"fuentes":{"ss":189,"espn":45},"sin_pick_pct":13,"ayer_sin_cerrar":19,"pendientes_viejos":0}}
+{"actualizado":"2026-12-21 00:00","estado":"atencion","avisos":["ESPN aporta muy pocos partidos hoy; revisar que no esté fallando."],"metricas":{"vivo_horas":0.1,"diario_horas":2.2,"dias_adelante":4,"partidos_hoy":85,"fuentes":{"ss":77,"espn":8},"sin_pick_pct":13,"ayer_sin_cerrar":15,"pendientes_viejos":0}}
