@@ -55,6 +55,8 @@ jobs:
         continue-on-error: true
         run: python aprender_entorno.py
 
+      - name: Riesgo, explicacion y resumen para el usuario
+        run: python usuarios.py
       - name: Posiciones actuales en cada partido
         continue-on-error: true
         run: python refrescar_tablas.py
