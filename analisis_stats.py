@@ -79,6 +79,18 @@ def analizar_partido(p, equipos, jug_por_eq, auto):
             cand.append((clave + "_O_" + str(ln_), po, "Más de %s %s" % (ln_, NOMBRE[clave])))
             cand.append((clave + "_U_" + str(ln_), 1 - po, "Menos de %s %s" % (ln_, NOMBRE[clave])))
         out["corners" if clave == "COR" else "tiros_arco"] = {"l": round(el, 1), "v": round(ev, 1), "total": round(tot, 1), "p": probs}
+    # tarjetas amarillas esperadas (dato extra; todavia no es un pick porque aun no se puede comprobar contra el resultado)
+    try:
+        tl = (L["f_am"] + V["c_am"]) / 2
+        tv = (V["f_am"] + L["c_am"]) / 2
+        tt = tl + tv
+        pt = {}
+        for ln_ in (2.5, 3.5, 4.5, 5.5):
+            po = p_mas(tt, ln_)
+            pt["O" + str(ln_)] = round(po, 3); pt["U" + str(ln_)] = round(1 - po, 3)
+        out["tarjetas"] = {"l": round(tl, 1), "v": round(tv, 1), "total": round(tt, 1), "p": pt}
+    except KeyError:
+        pass
     if not cand: return None
     cand = [(k, pr, tx) for k, pr, tx in cand if 0.55 <= pr <= 0.84]
     if cand:
@@ -156,7 +168,13 @@ def main():
         dia.setdefault("fecha", fecha)
         cambio = False
         for p in dia["partidos"]:
-            if "stats" in p or p.get("estado_partido") not in ("NS", None, ""): continue
+            if p.get("estado_partido") not in ("NS", None, ""): continue
+            if "stats" in p:
+                if "tarjetas" not in p["stats"]:          # partidos ya analizados: solo se les agrega el dato de tarjetas
+                    r0 = analizar_partido(p, equipos, jug_por_eq, auto)
+                    if r0 and "tarjetas" in r0:
+                        p["stats"]["tarjetas"] = r0["tarjetas"]; cambio = True
+                continue
             r = analizar_partido(p, equipos, jug_por_eq, auto)
             if r is None: continue
             p["stats"] = r; cambio = True
