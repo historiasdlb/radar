@@ -291,85 +291,85 @@
   },
   "918612458": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 82,
    "gl": 1,
    "gv": 1
   },
   "962208716": {
    "estado": "LIVE",
-   "minuto": 75,
-   "gl": 4,
+   "minuto": 81,
+   "gl": 5,
    "gv": 1
   },
   "970826655": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 83,
    "gl": 3,
    "gv": 1
   },
   "907907825": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 82,
    "gl": 1,
    "gv": 0
   },
   "944024955": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 83,
    "gl": 1,
    "gv": 1
   },
   "945318179": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 2,
    "gv": 3
   },
   "933586258": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 85,
    "gl": 1,
    "gv": 1
   },
   "976563328": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 1,
-   "gv": 1
+   "gv": 2
   },
   "973154393": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 78,
    "gl": 1,
    "gv": 0
   },
   "989304668": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 2,
    "gv": 0
   },
   "481888220": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 83,
    "gl": 0,
    "gv": 0
   },
   "481900903": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 78,
    "gl": 2,
    "gv": 3
   },
   "951826637": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 38,
    "gl": 0,
    "gv": 0
   },
   "936907102": {
    "estado": "LIVE",
-   "minuto": 3,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   }
@@ -379,18 +379,18 @@
  },
  "hl": {
   "dia": "2026-12-21",
-  "usadas": 31,
-  "ultima": "2026-12-21T13:20:31.178819-05:00",
+  "usadas": 32,
+  "ultima": "2026-12-21T13:40:16.803383-05:00",
   "paginas": 1,
-  "quedan": 55
+  "quedan": 54
  },
  "videos": {
   "hoy": "2026-12-21T11:05:18.715932-05:00",
   "ayer": true
  },
- "actualizado": "13:35",
+ "actualizado": "13:40",
  "ss": {
-  "ultima": "2026-12-21T13:35:15.335769-05:00",
+  "ultima": "2026-12-21T13:40:16.803383-05:00",
   "leidos": 121
  },
  "api": {
