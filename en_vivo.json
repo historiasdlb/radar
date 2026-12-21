@@ -369,15 +369,15 @@
   },
   "936907102": {
    "estado": "LIVE",
-   "minuto": 75,
+   "minuto": 81,
    "gl": 0,
    "gv": 1
   },
   "481885360": {
    "estado": "LIVE",
-   "minuto": 60,
+   "minuto": 65,
    "gl": 1,
-   "gv": 3
+   "gv": 4
   },
   "927229331": {
    "estado": "PST",
@@ -392,68 +392,68 @@
    "gv": null
   },
   "912007088": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 0,
    "gv": 1
   },
   "967394226": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 5,
    "gv": 2
   },
   "955622269": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 1,
    "gv": 0
   },
   "926641049": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 2
   },
   "908341206": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 53,
    "gl": 0,
    "gv": 0
   },
   "985617078": {
    "estado": "LIVE",
-   "minuto": 32,
+   "minuto": 38,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "481883300": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 39,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "930667052": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "965599774": {
    "estado": "LIVE",
-   "minuto": 15,
-   "gl": 0,
+   "minuto": 20,
+   "gl": 1,
    "gv": 0
   },
   "481879202": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 10,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "481882765": {
    "estado": "LIVE",
-   "minuto": 3,
+   "minuto": 8,
    "gl": 0,
    "gv": 0
   }
@@ -472,15 +472,15 @@
   "hoy": "2026-12-21T14:05:31.393612-05:00",
   "ayer": true
  },
- "actualizado": "15:05",
+ "actualizado": "15:10",
  "ss": {
-  "ultima": "2026-12-21T15:05:24.023940-05:00",
-  "leidos": 138
+  "ultima": "2026-12-21T15:10:15.562819-05:00",
+  "leidos": 139
  },
  "api": {
   "dia": "2026-12-21",
-  "usadas": 41,
-  "ultima": "2026-12-21T14:55:37.143289-05:00",
+  "usadas": 42,
+  "ultima": "2026-12-21T15:10:15.562819-05:00",
   "quedan": 99
  },
  "cuotas": {
