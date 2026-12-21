@@ -1,0 +1,33 @@
+name: Ranking gente vs app
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-votos
+  cancel-in-progress: false
+
+jobs:
+  votos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparar votos de la gente con los picks de la app
+        run: python votos_ranking.py
+      - name: Guardar
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add votos_ranking.json votos_cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Ranking gente vs app"
+          git pull --rebase -q -X theirs
+          git push -q

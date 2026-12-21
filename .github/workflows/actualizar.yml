@@ -55,6 +55,12 @@ jobs:
         continue-on-error: true
         run: python aprender_entorno.py
 
+      - name: Factores que afectan el acierto (descanso, clima, bajas)
+        continue-on-error: true
+        run: python aprender_factores.py
+      - name: Salud del robot
+        continue-on-error: true
+        run: python salud.py
       - name: Riesgo, explicacion y resumen para el usuario
         continue-on-error: true
         run: python usuarios.py
