@@ -243,37 +243,37 @@
   },
   "927327235": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": 90,
    "gl": 0,
    "gv": 4
   },
   "481900900": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 75,
    "gl": 0,
    "gv": 4
   },
   "934425758": {
    "estado": "LIVE",
-   "minuto": 58,
+   "minuto": 63,
    "gl": 3,
    "gv": 2
   },
   "973856201": {
    "estado": "LIVE",
-   "minuto": 51,
-   "gl": 1,
+   "minuto": 57,
+   "gl": 2,
    "gv": 1
   },
   "952843824": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 53,
    "gl": 0,
    "gv": 0
   },
   "910776933": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 2,
    "gv": 1
   },
@@ -289,18 +289,18 @@
  },
  "hl": {
   "dia": "2026-12-21",
-  "usadas": 24,
-  "ultima": "2026-12-21T11:00:44.073862-05:00",
+  "usadas": 25,
+  "ultima": "2026-12-21T11:20:18.499360-05:00",
   "paginas": 1,
-  "quedan": 62
+  "quedan": 61
  },
  "videos": {
   "hoy": "2026-12-21T11:05:18.715932-05:00",
   "ayer": true
  },
- "actualizado": "11:15",
+ "actualizado": "11:20",
  "ss": {
-  "ultima": "2026-12-21T11:15:17.097399-05:00",
+  "ultima": "2026-12-21T11:20:18.499360-05:00",
   "leidos": 101
  },
  "api": {
