@@ -30,6 +30,7 @@ jobs:
         continue-on-error: true
         run: python reajustar.py
       - name: Riesgo, explicacion y resumen para el usuario
+        continue-on-error: true
         run: python usuarios.py
       - name: Analisis de corners, tiros y porteros
         continue-on-error: true
