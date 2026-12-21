@@ -404,7 +404,7 @@
    "gv": 3
   },
   "955622269": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 1
@@ -423,43 +423,43 @@
   },
   "985617078": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 76,
    "gl": 1,
    "gv": 3
   },
   "481883300": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 1,
    "gv": 3
   },
   "930667052": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 65,
    "gl": 1,
-   "gv": 1
+   "gv": 2
   },
   "965599774": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 61,
    "gl": 1,
    "gv": 1
   },
   "481879202": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 52,
    "gl": 0,
    "gv": 2
   },
   "481882765": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 1
   },
   "481885362": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 22,
    "gl": 0,
    "gv": 1
   }
@@ -478,15 +478,15 @@
   "hoy": "2026-12-21T14:05:31.393612-05:00",
   "ayer": true
  },
- "actualizado": "16:05",
+ "actualizado": "16:10",
  "ss": {
-  "ultima": "2026-12-21T16:05:18.786969-05:00",
-  "leidos": 140
+  "ultima": "2026-12-21T16:10:31.693904-05:00",
+  "leidos": 141
  },
  "api": {
   "dia": "2026-12-21",
-  "usadas": 47,
-  "ultima": "2026-12-21T16:00:23.430075-05:00",
+  "usadas": 48,
+  "ultima": "2026-12-21T16:10:31.693904-05:00",
   "quedan": 99
  },
  "cuotas": {
