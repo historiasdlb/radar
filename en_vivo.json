@@ -3,15 +3,21 @@
  "partidos": {
   "921908870": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 2,
    "gv": 3
   },
   "957968113": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 0,
    "gv": 1
+  },
+  "951545545": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -25,10 +31,10 @@
   "quedan": 83
  },
  "videos": {},
- "actualizado": "04:30",
+ "actualizado": "04:35",
  "ss": {
-  "ultima": "2026-12-21T04:30:34.132366-05:00",
-  "leidos": 27
+  "ultima": "2026-12-21T04:35:17.496270-05:00",
+  "leidos": 28
  },
  "api": {
   "dia": "2026-12-21",
