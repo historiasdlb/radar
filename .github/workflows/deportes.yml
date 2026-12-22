@@ -1,0 +1,33 @@
+name: Otros deportes (NFL, NHL, MLB)
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-deportes
+  cancel-in-progress: false
+
+jobs:
+  deportes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Picks de NFL, NHL y MLB (ESPN)
+        run: python deportes.py
+      - name: Guardar
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add nfl.json nhl.json mlb.json historial_nfl.json historial_nhl.json historial_mlb.json autoanalisis_nfl.json autoanalisis_nhl.json autoanalisis_mlb.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Picks de otros deportes"
+          git pull --rebase -q -X theirs
+          git push -q
