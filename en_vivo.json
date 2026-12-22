@@ -3,31 +3,31 @@
  "partidos": {
   "912652337": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
   "954102197": {
    "estado": "LIVE",
-   "minuto": 30,
-   "gl": 0,
+   "minuto": 34,
+   "gl": 1,
    "gv": 1
   },
   "959199507": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 1,
    "gv": 1
   },
   "916617500": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   },
   "953821837": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 34,
    "gl": 0,
    "gv": 0
   }
@@ -43,9 +43,9 @@
   "quedan": 63
  },
  "videos": {},
- "actualizado": "04:00",
+ "actualizado": "04:05",
  "ss": {
-  "ultima": "2026-12-22T04:00:24.465641-05:00",
+  "ultima": "2026-12-22T04:05:15.553565-05:00",
   "leidos": 13
  },
  "api": {
