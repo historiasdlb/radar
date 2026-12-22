@@ -243,67 +243,67 @@
   },
   "910885369": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 69,
    "gl": 0,
    "gv": 1
   },
   "946271136": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 69,
    "gl": 1,
    "gv": 0
   },
   "948225474": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 70,
    "gl": 2,
    "gv": 1
   },
   "969621511": {
    "estado": "LIVE",
-   "minuto": 66,
+   "minuto": 70,
    "gl": 0,
    "gv": 0
   },
   "933381507": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 71,
    "gl": 1,
    "gv": 1
   },
   "909885901": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 72,
    "gl": 2,
    "gv": 0
   },
   "935039989": {
    "estado": "LIVE",
-   "minuto": 65,
-   "gl": 2,
+   "minuto": 69,
+   "gl": 3,
    "gv": 3
   },
   "955556976": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 69,
    "gl": 2,
    "gv": 0
   },
   "906585857": {
    "estado": "LIVE",
-   "minuto": 62,
+   "minuto": 66,
    "gl": 0,
    "gv": 0
   },
   "919010043": {
    "estado": "LIVE",
-   "minuto": 63,
+   "minuto": 67,
    "gl": 1,
    "gv": 0
   },
   "930696641": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 1,
    "gv": 0
   },
@@ -315,7 +315,7 @@
   },
   "941392998": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
@@ -331,24 +331,24 @@
  },
  "hl": {
   "dia": "2026-12-22",
-  "usadas": 23,
+  "usadas": 24,
   "ultima": "2026-12-22T11:20:18.214883-05:00",
   "paginas": 1,
-  "quedan": 41
+  "quedan": 40
  },
  "videos": {
-  "hoy": "2026-12-22T08:30:23.381291-05:00",
+  "hoy": "2026-12-22T11:30:38.615337-05:00",
   "ayer": true
  },
- "actualizado": "11:25",
+ "actualizado": "11:30",
  "ss": {
-  "ultima": "2026-12-22T11:25:15.281539-05:00",
+  "ultima": "2026-12-22T11:30:38.615337-05:00",
   "leidos": 100
  },
  "api": {
   "dia": "2026-12-22",
-  "usadas": 25,
-  "ultima": "2026-12-22T11:15:10.366939-05:00",
+  "usadas": 26,
+  "ultima": "2026-12-22T11:30:38.615337-05:00",
   "quedan": 99
  },
  "cuotas": {
