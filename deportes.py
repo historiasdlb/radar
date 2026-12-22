@@ -17,11 +17,11 @@ fb.ETIQUETA.update(ETIQ)
 
 CFG = {
     "nfl": dict(ruta="football/nfl", liga="NFL", defecto=22.0, ventaja=2.0, sd_m=13.5, sd_t=13.0,
-                handicap=True, dias=3),
+                handicap=True, dias=3, unidad="puntos"),
     "nhl": dict(ruta="hockey/nhl", liga="NHL", defecto=3.0, ventaja=0.15, sd_m=2.3, sd_t=2.4,
-                handicap=False, dias=1),
+                handicap=False, dias=1, unidad="goles"),
     "mlb": dict(ruta="baseball/mlb", liga="MLB", defecto=4.5, ventaja=0.2, sd_m=4.4, sd_t=4.5,
-                handicap=False, dias=1),
+                handicap=False, dias=1, unidad="carreras"),
 }
 
 
@@ -81,6 +81,14 @@ def am_prob(m):
     return 100 / (m + 100) if m > 0 else -m / (-m + 100)
 
 
+def hl_es_spread_valido(hl, det):
+    """En NFL/NBA 'details' es un hándicap (-7); en NHL/MLB es la cuota del favorito (-238)."""
+    try:
+        return hl is not None and abs(float(det.rsplit(" ", 1)[1])) < 50
+    except Exception:
+        return True
+
+
 def cuotas(comp, abr_local):
     """handicap del local, total y prob. del local por cuota (sin margen de la casa) segun las casas."""
     for o in comp.get("odds") or []:
@@ -100,8 +108,16 @@ def cuotas(comp, abr_local):
         try:
             ml_l = am_prob((o.get("homeTeamOdds") or {}).get("moneyLine"))
             ml_v = am_prob((o.get("awayTeamOdds") or {}).get("moneyLine"))
+            if not (ml_l and ml_v):                    # formato nuevo de ESPN
+                m = o.get("moneyline") or {}
+                f = lambda lado: am_prob(((m.get(lado) or {}).get("close") or (m.get(lado) or {}).get("open") or {}).get("odds"))
+                ml_l, ml_v = f("home"), f("away")
             if ml_l and ml_v:
                 pl = ml_l / (ml_l + ml_v)
+            elif not hl_es_spread_valido(hl, det):      # NHL/MLB: 'details' trae la cuota del favorito, ej. 'TB -238'
+                n = float(det.rsplit(" ", 1)[1])
+                pf = am_prob(n) / 1.045                  # quita el margen tipico de la casa
+                pl = pf if det.rsplit(" ", 1)[0].strip() == abr_local else 1 - pf
         except Exception:
             pass
         return hl, tot, pl
@@ -137,7 +153,8 @@ def evaluar(e, tab, c):
     if tot:
         mk["O"] = 1 - cdf((tot - total) / c["sd_t"])
         mk["U"] = 1 - mk["O"]
-        txt["O"], txt["U"] = f"Más de {tot:g} puntos", f"Menos de {tot:g} puntos"
+        un = c["unidad"]
+        txt["O"], txt["U"] = f"Más de {tot:g} {un}", f"Menos de {tot:g} {un}"
     return {"id": str(e["id"]), "partido": f"{nl} vs {nv}", "mk": {k: round(v, 3) for k, v in mk.items()},
             "txt": txt, "linea": hl if c["handicap"] else None, "total": tot}
 
