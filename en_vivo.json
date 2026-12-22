@@ -87,13 +87,13 @@
   },
   "980104565": {
    "estado": "LIVE",
-   "minuto": 63,
+   "minuto": 67,
    "gl": 0,
    "gv": 0
   },
   "921747414": {
    "estado": "LIVE",
-   "minuto": 60,
+   "minuto": 63,
    "gl": 0,
    "gv": 1
   },
@@ -104,8 +104,8 @@
    "gv": 1
   },
   "955497182": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 50,
    "gl": 2,
    "gv": 1
   },
@@ -117,13 +117,13 @@
   },
   "939612313": {
    "estado": "LIVE",
-   "minuto": 35,
+   "minuto": 39,
    "gl": 0,
    "gv": 0
   },
   "945849557": {
    "estado": "LIVE",
-   "minuto": 21,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
@@ -141,80 +141,80 @@
   },
   "945802096": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "988811841": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 1
   },
   "939392990": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "959671023": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 0,
    "gv": 0
   },
   "986852624": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 1,
    "gv": 0
   },
   "937875446": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 1,
    "gv": 0
   },
   "984093488": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "909753145": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 1,
    "gv": 1
   },
   "983197095": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "918553080": {
    "estado": "LIVE",
-   "minuto": 19,
-   "gl": 0,
+   "minuto": 23,
+   "gl": 1,
    "gv": 1
   },
   "910802234": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 0,
    "gv": 0
   },
   "906575810": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 24,
    "gl": 1,
    "gv": 0
   },
   "955820735": {
    "estado": "LIVE",
-   "minuto": 8,
-   "gl": 0,
+   "minuto": 12,
+   "gl": 1,
    "gv": 0
   }
  },
@@ -232,10 +232,10 @@
   "hoy": "2026-12-22T05:30:23.199801-05:00",
   "ayer": true
  },
- "actualizado": "08:20",
+ "actualizado": "08:25",
  "ss": {
-  "ultima": "2026-12-22T08:20:18.368771-05:00",
-  "leidos": 72
+  "ultima": "2026-12-22T08:25:15.942192-05:00",
+  "leidos": 73
  },
  "api": {
   "dia": "2026-12-22",
