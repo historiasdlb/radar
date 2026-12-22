@@ -99,7 +99,7 @@
   },
   "958008923": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 84,
    "gl": 1,
    "gv": 3
   },
@@ -110,20 +110,20 @@
    "gv": 2
   },
   "967542269": {
-   "estado": "LIVE",
-   "minuto": "90+",
-   "gl": 1,
+   "estado": "FT",
+   "minuto": 90,
+   "gl": 2,
    "gv": 1
   },
   "939612313": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 73,
    "gl": 1,
    "gv": 0
   },
   "945849557": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
@@ -141,73 +141,73 @@
   },
   "945802096": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 55,
    "gl": 2,
    "gv": 0
   },
   "988811841": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 0,
    "gv": 2
   },
   "939392990": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 61,
    "gl": 0,
    "gv": 0
   },
   "959671023": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 53,
    "gl": 0,
    "gv": 0
   },
   "986852624": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 53,
    "gl": 1,
    "gv": 0
   },
   "937875446": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 53,
    "gl": 2,
    "gv": 0
   },
   "984093488": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 0,
    "gv": 0
   },
   "909753145": {
    "estado": "LIVE",
-   "minuto": 56,
+   "minuto": 62,
    "gl": 2,
    "gv": 1
   },
   "983197095": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 61,
    "gl": 0,
    "gv": 0
   },
   "918553080": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 65,
    "gl": 2,
-   "gv": 3
+   "gv": 4
   },
   "910802234": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 59,
    "gl": 0,
    "gv": 2
   },
   "906575810": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
@@ -219,7 +219,7 @@
   },
   "908032021": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 1,
    "gv": 0
   }
@@ -229,19 +229,19 @@
  },
  "hl": {
   "dia": "2026-12-22",
-  "usadas": 16,
-  "ultima": "2026-12-22T09:00:25.058737-05:00",
+  "usadas": 17,
+  "ultima": "2026-12-22T09:20:17.618112-05:00",
   "paginas": 1,
-  "quedan": 48
+  "quedan": 47
  },
  "videos": {
   "hoy": "2026-12-22T08:30:23.381291-05:00",
   "ayer": true
  },
- "actualizado": "09:15",
+ "actualizado": "09:20",
  "ss": {
-  "ultima": "2026-12-22T09:15:16.492140-05:00",
-  "leidos": 75
+  "ultima": "2026-12-22T09:20:17.618112-05:00",
+  "leidos": 74
  },
  "api": {
   "dia": "2026-12-22",
