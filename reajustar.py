@@ -65,7 +65,18 @@ def main():
                     h.update({"mercado": nuevo["mercado"], "texto": nuevo["texto"], "prob": nuevo["prob"]})
                     cambios_hist = True
         if cambio:
-            dia["pick_dia"], dia["combinada"] = fb.destacados(dia["partidos"])
+            # el pick del dia no se borra ni se cambia cuando su partido ya empezo (antes quedaba en None al empezar todos)
+            actual = dia.get("pick_dia")
+            empezo = False
+            if actual:
+                pp = next((x for x in dia["partidos"] if x.get("id") == actual.get("id")), None)
+                empezo = bool(pp) and pp.get("estado_partido") not in fb.SIN_EMPEZAR
+            if not empezo:
+                nuevo_pd, nueva_comb = fb.destacados(dia["partidos"])
+                if nuevo_pd or not actual:
+                    dia["pick_dia"] = nuevo_pd
+                if nueva_comb or not dia.get("combinada"):
+                    dia["combinada"] = nueva_comb
             fb.guardar(ruta, dia)
             print(f"{fecha}: {cambio} picks reajustados")
     if cambios_hist:
