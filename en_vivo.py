@@ -40,7 +40,7 @@ ESPN_LIGAS = {
     41: "eng.3", 42: "eng.4", 45: "eng.fa", 48: "eng.league_cup", 143: "esp.copa_del_rey",
     137: "ita.coppa_italia", 81: "ger.dfb_pokal", 90: "ned.cup", 141: "esp.2", 136: "ita.2",
     79: "ger.2", 62: "fra.2", 89: "ned.2", 203: "tur.1", 179: "sco.1", 307: "ksa.1",
-    144: "bel.1", 98: "jpn.1", 129: "arg.2",
+    144: "bel.1", 98: "jpn.1", 129: "arg.2", 547: "ita.super_cup",
 }
 RUIDO = {"fc", "cf", "cd", "sc", "ac", "afc", "club", "de", "deportivo", "atletico", "the",
          "ca", "cs", "sd", "ud", "rc", "fk", "sk", "ss", "us", "as", "if", "bk", "real", "sporting"}
