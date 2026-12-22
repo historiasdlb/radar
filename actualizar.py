@@ -565,7 +565,7 @@ def sin_analisis(p):
     return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
 
 
-COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5}   # copas nacionales (sin tabla propia)
+COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5, 547}   # copas nacionales (sin tabla propia)
 LIGAS_T = {}              # se llena en main() con cargar_ligas()
 
 
