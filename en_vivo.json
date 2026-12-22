@@ -470,14 +470,14 @@
    "gv": null
   },
   "978346829": {
-   "estado": "LIVE",
-   "minuto": "90+",
+   "estado": "FT",
+   "minuto": 90,
    "gl": 2,
    "gv": 1
   },
   "923590124": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 0
   }
@@ -487,23 +487,24 @@
  },
  "hl": {
   "dia": "2026-12-22",
-  "usadas": 0,
-  "ultima": "",
-  "paginas": 3
+  "usadas": 1,
+  "ultima": "2026-12-21T19:05:25.446112-05:00",
+  "paginas": 1,
+  "quedan": 99
  },
  "videos": {
   "hoy": "2026-12-21T17:10:17.476074-05:00",
   "ayer": true
  },
- "actualizado": "18:55",
+ "actualizado": "19:05",
  "ss": {
-  "ultima": "2026-12-21T19:00:27.648102-05:00",
-  "leidos": 144
+  "ultima": "2026-12-21T19:05:25.446112-05:00",
+  "leidos": 143
  },
  "api": {
   "dia": "2026-12-22",
-  "usadas": 1,
-  "ultima": "2026-12-21T19:00:27.648102-05:00",
+  "usadas": 2,
+  "ultima": "2026-12-21T19:05:25.446112-05:00",
   "quedan": 99
  },
  "cuotas": {
