@@ -381,13 +381,13 @@
   },
   "960055779": {
    "estado": "LIVE",
-   "minuto": 76,
+   "minuto": 80,
    "gl": 4,
    "gv": 2
   },
   "904389028": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 83,
    "gl": 1,
    "gv": 0
   },
@@ -399,33 +399,33 @@
   },
   "941099791": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 57,
    "gl": 0,
    "gv": 0
   },
   "968880597": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 55,
    "gl": 0,
    "gv": 0
   },
   "938538549": {
    "estado": "LIVE",
-   "minuto": 48,
+   "minuto": 52,
    "gl": 2,
    "gv": 0
   },
   "957563233": {
    "estado": "LIVE",
-   "minuto": 61,
+   "minuto": 66,
    "gl": 2,
    "gv": 1
   },
   "958163360": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "916243451": {
    "estado": "FT",
@@ -435,43 +435,49 @@
   },
   "930868165": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 44,
    "gl": 0,
    "gv": 1
   },
   "936360401": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 1,
    "gv": 0
   },
   "924880059": {
    "estado": "LIVE",
-   "minuto": 40,
+   "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "969629093": {
    "estado": "LIVE",
-   "minuto": 40,
-   "gl": 1,
+   "minuto": 45,
+   "gl": 2,
    "gv": 0
   },
   "906430745": {
    "estado": "LIVE",
-   "minuto": 37,
+   "minuto": 42,
    "gl": 0,
    "gv": 0
   },
   "986237518": {
    "estado": "LIVE",
-   "minuto": 11,
+   "minuto": 14,
    "gl": 0,
    "gv": 0
   },
   "947680187": {
    "estado": "LIVE",
-   "minuto": 7,
+   "minuto": 11,
+   "gl": 0,
+   "gv": 0
+  },
+  "910512237": {
+   "estado": "FT",
+   "minuto": null,
    "gl": 0,
    "gv": 0
   }
@@ -490,10 +496,10 @@
   "hoy": "2026-12-23T11:35:37.364548-05:00",
   "ayer": true
  },
- "actualizado": "11:40",
+ "actualizado": "11:45",
  "ss": {
-  "ultima": "2026-12-23T11:40:33.950420-05:00",
-  "leidos": 172
+  "ultima": "2026-12-23T11:45:18.597325-05:00",
+  "leidos": 173
  },
  "api": {
   "dia": "2026-12-23",
