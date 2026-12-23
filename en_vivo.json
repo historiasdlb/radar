@@ -519,79 +519,79 @@
   },
   "978907012": {
    "estado": "LIVE",
-   "minuto": 59,
+   "minuto": 65,
    "gl": 0,
    "gv": 0
   },
   "932592091": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 3,
    "gv": 0
   },
   "933308210": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 0,
    "gv": 2
   },
   "965616386": {
-   "estado": "HT",
-   "minuto": 42,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 2,
    "gv": 4
   },
   "955770473": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 0,
    "gv": 0
   },
   "936212784": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 1
   },
   "929219447": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 51,
    "gl": 0,
    "gv": 0
   },
   "927394620": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 1,
    "gv": 0
   },
   "936746345": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 39,
    "gl": 1,
    "gv": 0
   },
   "933072727": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 0
   },
   "979186842": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 0
   },
   "956412467": {
    "estado": "LIVE",
-   "minuto": 36,
-   "gl": 2,
+   "minuto": 42,
+   "gl": 3,
    "gv": 1
   },
   "954459090": {
    "estado": "LIVE",
-   "minuto": 29,
+   "minuto": 34,
    "gl": 1,
    "gv": 1
   }
@@ -610,15 +610,15 @@
   "hoy": "2026-12-23T14:40:29.968121-05:00",
   "ayer": true
  },
- "actualizado": "15:45",
+ "actualizado": "15:50",
  "ss": {
-  "ultima": "2026-12-23T15:45:15.043597-05:00",
-  "leidos": 202
+  "ultima": "2026-12-23T15:50:17.864926-05:00",
+  "leidos": 203
  },
  "api": {
   "dia": "2026-12-23",
-  "usadas": 46,
-  "ultima": "2026-12-23T15:40:16.404464-05:00",
+  "usadas": 47,
+  "ultima": "2026-12-23T15:50:17.864926-05:00",
   "quedan": 99
  },
  "cuotas": {
