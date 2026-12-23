@@ -609,13 +609,31 @@ def analizar(p, tablas, preds, presu):
             "pick": mejor_pick(mk, p["local"], p["visita"], p["liga"]), "consejo": consejo}
 
 
+PAISES_RESPALDO = {"Scotland", "Thailand", "United Arab Emirates", "Saudi Arabia", "Egypt", "Turkey", "Türkiye", "Portugal",
+                   "Colombia", "Brazil", "Argentina", "Mexico", "Netherlands", "Belgium", "Greece", "Japan", "South Korea",
+                   "Australia", "Chile", "Uruguay", "Peru", "Ecuador", "Paraguay", "Bolivia", "Denmark", "Sweden", "Norway",
+                   "Switzerland", "Austria", "Poland", "Czech Republic", "Croatia", "Israel", "Qatar", "China", "Indonesia"}
+
+
 def destacados(partidos):
     con_pick = [p for p in partidos if p.get("pick") and p.get("principal") and p.get("estado_partido") in SIN_EMPEZAR]
     orden = sorted(con_pick, key=lambda p: -p["pick"].get("prob_aj", p["pick"]["prob"]))
+    menor = False
+    if not orden:
+        # dia sin ligas principales: pick de respaldo entre partidos con tabla de ambos equipos (nunca se queda sin pick)
+        def con_datos(p):
+            a, b = p.get("stats_local") or {}, p.get("stats_visita") or {}
+            return (a.get("pj") or 0) >= 8 and (b.get("pj") or 0) >= 8
+        resp = [p for p in partidos if p.get("pick") and p.get("estado_partido") in SIN_EMPEZAR]
+        buenos = [p for p in resp if con_datos(p) and p.get("pais") in PAISES_RESPALDO] or [p for p in resp if con_datos(p)] or resp
+        orden = sorted(buenos, key=lambda p: -p["pick"].get("prob_aj", p["pick"]["prob"]))
+        menor = bool(orden)
     pick_dia = None
     if orden:
         p = orden[0]
         pick_dia = dict(p["pick"], id=p["id"], partido=f'{p["local"]} vs {p["visita"]}', hora=p["hora"], liga=p["liga"])
+        if menor:
+            pick_dia["menor"] = True
     combinada = None
     if len(orden) >= 3:
         tres = orden[:3]
