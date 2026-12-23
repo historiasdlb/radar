@@ -2,16 +2,16 @@
  "fecha": "2026-12-23",
  "partidos": {
   "930858551": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 0,
    "gv": 1
   },
   "905296194": {
    "estado": "LIVE",
-   "minuto": 33,
+   "minuto": 36,
    "gl": 0,
-   "gv": 3
+   "gv": 4
   }
  },
  "extras": {
@@ -25,9 +25,9 @@
   "quedan": 89
  },
  "videos": {},
- "actualizado": "04:35",
+ "actualizado": "04:40",
  "ss": {
-  "ultima": "2026-12-23T04:35:16.523026-05:00",
+  "ultima": "2026-12-23T04:40:19.101531-05:00",
   "leidos": 16
  },
  "api": {
