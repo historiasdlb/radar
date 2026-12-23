@@ -15,31 +15,31 @@
   },
   "987856042": {
    "estado": "LIVE",
-   "minuto": 80,
+   "minuto": 86,
    "gl": 1,
    "gv": 0
   },
   "981048298": {
    "estado": "LIVE",
-   "minuto": 89,
+   "minuto": "90+",
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "911306706": {
    "estado": "LIVE",
    "minuto": "90+",
-   "gl": 2,
+   "gl": 3,
    "gv": 2
   },
   "934953591": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 0,
    "gv": 1
   },
   "955911724": {
    "estado": "LIVE",
-   "minuto": 82,
+   "minuto": 88,
    "gl": 7,
    "gv": 0
   },
@@ -51,31 +51,31 @@
   },
   "934728925": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 1,
    "gv": 3
   },
   "901983114": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 72,
    "gl": 0,
    "gv": 1
   },
   "927490249": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 62,
    "gl": 1,
    "gv": 0
   },
   "949030338": {
    "estado": "LIVE",
-   "minuto": 60,
+   "minuto": 66,
    "gl": 0,
    "gv": 0
   },
   "947694927": {
    "estado": "LIVE",
-   "minuto": 51,
+   "minuto": 57,
    "gl": 5,
    "gv": 0
   },
@@ -87,37 +87,37 @@
   },
   "983945913": {
    "estado": "LIVE",
-   "minuto": 41,
+   "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "973147465": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
   "973896659": {
    "estado": "LIVE",
-   "minuto": 14,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   },
   "925491273": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 24,
    "gl": 1,
    "gv": 0
   },
   "967370598": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 3,
    "gl": 0,
    "gv": 0
   },
   "983276828": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 11,
    "gl": 0,
    "gv": 0
   }
@@ -136,10 +136,10 @@
   "hoy": "2026-12-23T05:30:22.531557-05:00",
   "ayer": true
  },
- "actualizado": "06:50",
+ "actualizado": "06:55",
  "ss": {
-  "ultima": "2026-12-23T06:50:18.882472-05:00",
-  "leidos": 88
+  "ultima": "2026-12-23T06:55:18.194360-05:00",
+  "leidos": 86
  },
  "api": {
   "dia": "2026-12-23",
