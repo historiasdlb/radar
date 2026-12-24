@@ -6,7 +6,9 @@ from datetime import datetime, timezone, timedelta
 
 COPAS = {143: ("Copa del Rey", "esp.copa_del_rey"), 45: ("FA Cup", "eng.fa"), 48: ("EFL Cup", "eng.league_cup"),
          137: ("Coppa Italia", "ita.coppa_italia"), 81: ("DFB Pokal", "ger.dfb_pokal"),
-         66: ("Coupe de France", "fra.coupe_de_france"), 241: ("Copa Colombia", "col.copa")}
+         66: ("Coupe de France", "fra.coupe_de_france"), 241: ("Copa Colombia", "col.copa"),
+         90: ("KNVB Beker", "ned.cup"), 130: ("Copa Argentina", "arg.copa"), 73: ("Copa do Brasil", "bra.copa_do_brazil"),
+         181: ("Scottish Cup", "sco.tennents"), 185: ("Scottish League Cup", "sco.cis")}
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; RadarDePartidos)"}
 
