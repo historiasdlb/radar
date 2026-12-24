@@ -42,7 +42,8 @@ LIGAS = {
     # Copas de las grandes ligas (populares)
     143: "Copa del Rey", 45: "FA Cup", 48: "EFL Cup", 81: "DFB Pokal",
     137: "Coppa Italia", 66: "Coupe de France", 90: "KNVB Beker", 96: "Taca de Portugal",
-    206: "Turkiye Kupasi", 556: "Supercopa de Espana", 528: "Community Shield", 547: "Supercoppa Italiana",
+    206: "Turkiye Kupasi", 130: "Copa Argentina", 73: "Copa do Brasil", 181: "Scottish Cup", 185: "Scottish League Cup",
+    147: "Copa de Belgica", 199: "Copa de Grecia", 97: "Taca da Liga", 526: "Trophee des Champions", 529: "DFL-Supercup", 543: "Johan Cruijff Schaal", 556: "Supercopa de Espana", 528: "Community Shield", 547: "Supercoppa Italiana",
 }
 DIAS_BARRA = 6            # hoy + 5 dias
 PLAN_DIAS = 2             # plan GRATIS de API-Football: solo deja pedir ayer, hoy y manana.
@@ -565,7 +566,7 @@ def sin_analisis(p):
     return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
 
 
-COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5, 547}   # copas nacionales (sin tabla propia)
+COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5, 547, 130, 73, 181, 185, 147, 199, 97, 526, 529, 543, 206, 96}   # copas nacionales (sin tabla propia)
 LIGAS_T = {}              # se llena en main() con cargar_ligas()
 
 
