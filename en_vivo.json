@@ -182,19 +182,19 @@
    "gv": 0
   },
   "964823222": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 0
   },
   "971289569": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 1
   },
   "968750252": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 1
@@ -218,7 +218,7 @@
    "gv": 0
   },
   "925761792": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 90,
    "gl": 1,
    "gv": 2
@@ -231,31 +231,31 @@
   },
   "918421042": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 83,
    "gl": 1,
    "gv": 2
   },
   "933802810": {
    "estado": "LIVE",
-   "minuto": 79,
+   "minuto": 84,
    "gl": 4,
    "gv": 1
   },
   "936416657": {
    "estado": "LIVE",
-   "minuto": 78,
+   "minuto": 83,
    "gl": 0,
    "gv": 1
   },
   "910218880": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 75,
    "gl": 0,
    "gv": 1
   },
   "924715703": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 81,
    "gl": 2,
    "gv": 0
   },
@@ -267,19 +267,19 @@
   },
   "929749052": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 82,
    "gl": 3,
    "gv": 0
   },
   "978514692": {
    "estado": "LIVE",
-   "minuto": 58,
-   "gl": 1,
+   "minuto": 64,
+   "gl": 2,
    "gv": 0
   },
   "985677047": {
    "estado": "LIVE",
-   "minuto": 49,
+   "minuto": 53,
    "gl": 0,
    "gv": 3
   },
@@ -291,27 +291,27 @@
   },
   "907810547": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 10,
    "gl": 0,
    "gv": 0
   },
   "920958465": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   },
   "974151321": {
    "estado": "LIVE",
-   "minuto": 4,
+   "minuto": 9,
    "gl": 0,
    "gv": 0
   },
   "951757486": {
    "estado": "LIVE",
-   "minuto": 5,
+   "minuto": 10,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -328,10 +328,10 @@
   "hoy": "2026-12-24T11:40:18.653263-05:00",
   "ayer": true
  },
- "actualizado": "12:35",
+ "actualizado": "12:40",
  "ss": {
-  "ultima": "2026-12-24T12:35:17.428385-05:00",
-  "leidos": 96
+  "ultima": "2026-12-24T12:40:15.757227-05:00",
+  "leidos": 99
  },
  "api": {
   "dia": "2026-12-24",
