@@ -566,7 +566,8 @@ def sin_analisis(p):
     return {k: v for k, v in p.items() if k not in CAMPOS_ANALISIS and k != "acierto"}
 
 
-COPAS_IDS = {143, 45, 48, 137, 81, 66, 241, 90, 1, 5, 547, 130, 73, 181, 185, 147, 199, 97, 526, 529, 543, 206, 96}   # copas nacionales (sin tabla propia)
+import zlib as _zlib
+COPAS_IDS = {900000 + _zlib.crc32(b"turkish-cup") % 90000, 900000 + _zlib.crc32(b"greek-cup") % 90000, 143, 45, 48, 137, 81, 66, 241, 90, 1, 5, 547, 130, 73, 181, 185, 147, 199, 97, 526, 529, 543, 206, 96}   # copas nacionales (sin tabla propia)
 LIGAS_T = {}              # se llena en main() con cargar_ligas()
 
 

@@ -10,7 +10,12 @@ BASE = "https://sportscore.com/api/v1/"
 MAX_CONSULTAS = 220
 
 
-PRINCIPALES_SS = {"Turkish Super League", "Greek Super League"}      # ligas de SportScore que cuentan como principales
+PRINCIPALES_SS = {"Turkish Super League", "Greek Super League", "Turkish Cup", "Greek Cup"}      # ligas de SportScore que cuentan como principales
+COPAS_SS = {"turkish-cup", "greek-cup"}      # copas sin tabla: se toman igual (el pronostico usa el nivel de cada equipo en su liga)
+
+
+def id_liga_ss(slug):
+    return 900000 + zlib.crc32(slug.encode()) % 90000
 
 
 def _get(ruta):
@@ -101,7 +106,7 @@ def partidos(fechas, excluir_slugs=()):
 
     # partidos completos de las competiciones con tabla (cada consulta devuelve maximo 200 en total)
     comp = []
-    for s in buenas:
+    for s in list(buenas) + [c for c in COPAS_SS if c in por_slug]:
         for d in utc:
             for st in (("upcoming", "live", "finished") if d <= (datetime.strptime(hoy, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d") else ("upcoming",)):
                 comp.append(f"fixtures/?sport=football&limit=200&competition={s}&status={st}&date={d}")
@@ -113,7 +118,7 @@ def partidos(fechas, excluir_slugs=()):
     for js in resp + resp2:
         for m in (js or {}).get("matches") or []:
             s = m.get("competition_slug")
-            if s not in buenas or not m.get("url") or m["url"] in vistos:
+            if (s not in buenas and s not in COPAS_SS) or not m.get("url") or m["url"] in vistos:
                 continue
             vistos.add(m["url"])
             try:
