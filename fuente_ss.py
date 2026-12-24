@@ -10,6 +10,9 @@ BASE = "https://sportscore.com/api/v1/"
 MAX_CONSULTAS = 220
 
 
+PRINCIPALES_SS = {"Turkish Super League", "Greek Super League"}      # ligas de SportScore que cuentan como principales
+
+
 def _get(ruta):
     req = urllib.request.Request(BASE + ruta, headers={"User-Agent": "Mozilla/5.0 RadarDePartidos"})
     with urllib.request.urlopen(req, timeout=40) as r:
@@ -131,7 +134,7 @@ def partidos(fechas, excluir_slugs=()):
                 gl = gv = None
             salida[fecha].append({
                 "id": 900000000 + zlib.crc32(m["url"].encode()) % 90000000, "liga": m.get("competition") or s,
-                "pais": m.get("country") or "", "liga_id": liga_id, "temporada": utc_t.year, "principal": False,
+                "pais": m.get("country") or "", "liga_id": liga_id, "temporada": utc_t.year, "principal": (m.get("competition") or s) in PRINCIPALES_SS,
                 "hora": local.strftime("%H:%M"), "local": m.get("home") or "", "visita": m.get("away") or "",
                 "id_local": None, "id_visita": None, "estado_partido": est, "goles_local": gl, "goles_visita": gv,
                 "escudo_local": m.get("home_logo") or "", "escudo_visita": m.get("away_logo") or "",
