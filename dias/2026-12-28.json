@@ -2,7 +2,7 @@
  "fecha": "2026-12-28",
  "estado": "proximo",
  "congelado": false,
- "actualizado": "2026-12-24 11:08",
+ "actualizado": "2026-12-24 11:25",
  "pick_dia": {
   "mercado": "1X",
   "texto": "FC Porto o empate",
@@ -343,291 +343,95 @@
    "imp": 50
   },
   {
-   "id": 911529345,
-   "liga": "Sudanese Premier League",
-   "pais": "Sudan",
-   "liga_id": 962862,
+   "id": 917748370,
+   "liga": "Libyan Premier League",
+   "pais": "Libya",
+   "liga_id": 915979,
    "temporada": 2026,
    "principal": false,
-   "hora": "09:00",
-   "local": "Al Mirghani Club Kassala",
-   "visita": "Al Gash SC Kassala",
+   "hora": "08:30",
+   "local": "Olympic Azzaweya",
+   "visita": "Al-Madina SC",
    "id_local": null,
    "id_visita": null,
    "estado_partido": "NS",
    "goles_local": null,
    "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/7124dd080d7eac70aeb71921b107c905.png",
-   "escudo_visita": "https://img.thesports.com/football/team/0eef745056a584db15200a9588984b67.png",
-   "logo_liga": "https://img.thesports.com/football/competition/2b2ae6ce07a6c29e60c0427c1a22a2b2.png",
+   "escudo_local": "https://img.thesports.com/football/team/781fcdfd94b36a578f1335110374068a.png",
+   "escudo_visita": "https://img.thesports.com/football/team/1b8f0adfe5454e25b0e3fa9ad985cf0a.png",
+   "logo_liga": "https://img.thesports.com/football/competition/3a552b2e7d7e817c48128a9a57b34141.png",
    "fuente": "ss",
    "estadio": "",
    "ciudad": "",
-   "pos_local": 9,
+   "pos_local": 8,
    "stats_local": {
-    "pos": 9,
-    "pj": 6,
-    "pg": 0,
-    "pe": 3,
-    "pp": 3,
-    "gf": 5,
-    "gc": 9,
-    "pts": 3
-   },
-   "pos_visita": 1,
-   "stats_visita": {
-    "pos": 1,
-    "pj": 5,
+    "pos": 8,
+    "pj": 7,
     "pg": 4,
-    "pe": 0,
-    "pp": 1,
-    "gf": 9,
-    "gc": 3,
-    "pts": 12
-   },
-   "mercados_modelo": null,
-   "p1": 20,
-   "px": 26,
-   "p2": 55,
-   "xg_local": 0.82,
-   "xg_visita": 1.56,
-   "mercados": {
-    "1": 0.197,
-    "X": 0.255,
-    "2": 0.548,
-    "O15": 0.687,
-    "O25": 0.425,
-    "BTTS_SI": 0.442,
-    "1X": 0.452,
-    "X2": 0.803,
-    "U25": 0.575,
-    "U35": 0.783,
-    "BTTS_NO": 0.558
-   },
-   "marcadores": [
-    [
-     "0-1",
-     0.144
-    ],
-    [
-     "1-1",
-     0.118
-    ],
-    [
-     "0-2",
-     0.113
-    ],
-    [
-     "0-0",
-     0.093
-    ],
-    [
-     "1-2",
-     0.092
-    ]
-   ],
-   "pick": {
-    "mercado": "X2",
-    "texto": "Al Gash SC Kassala o empate",
-    "prob": 0.803,
-    "prob_aj": 0.858,
-    "cuota": 1.25,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 946442723,
-   "liga": "Sudanese Premier League",
-   "pais": "Sudan",
-   "liga_id": 962862,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "09:00",
-   "local": "Al Taqadom",
-   "visita": "Merreikh Al Thagher",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/80104b51a228baba855093cc23f48f3f.png",
-   "escudo_visita": "https://img.thesports.com/football/team/be9ff65a2f3b43cd0a1caf1676f802e8.png",
-   "logo_liga": "https://img.thesports.com/football/competition/2b2ae6ce07a6c29e60c0427c1a22a2b2.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 6,
-   "stats_local": {
-    "pos": 6,
-    "pj": 5,
-    "pg": 1,
-    "pe": 1,
-    "pp": 3,
-    "gf": 5,
-    "gc": 8,
-    "pts": 4
-   },
-   "pos_visita": 3,
-   "stats_visita": {
-    "pos": 3,
-    "pj": 6,
-    "pg": 2,
     "pe": 2,
-    "pp": 2,
-    "gf": 6,
+    "pp": 1,
+    "gf": 8,
     "gc": 5,
-    "pts": 8
+    "pts": 14
+   },
+   "pos_visita": 6,
+   "stats_visita": {
+    "pos": 6,
+    "pj": 6,
+    "pg": 5,
+    "pe": 1,
+    "pp": 0,
+    "gf": 11,
+    "gc": 4,
+    "pts": 16
    },
    "mercados_modelo": null,
    "p1": 32,
-   "px": 29,
-   "p2": 39,
-   "xg_local": 1.01,
-   "xg_visita": 1.16,
+   "px": 30,
+   "p2": 38,
+   "xg_local": 0.97,
+   "xg_visita": 1.08,
    "mercados": {
-    "1": 0.316,
-    "X": 0.293,
-    "2": 0.392,
-    "O15": 0.638,
-    "O25": 0.369,
-    "BTTS_SI": 0.436,
-    "1X": 0.608,
-    "X2": 0.684,
-    "U25": 0.631,
-    "U35": 0.825,
-    "BTTS_NO": 0.564
+    "1": 0.32,
+    "X": 0.303,
+    "2": 0.377,
+    "O15": 0.607,
+    "O25": 0.337,
+    "BTTS_SI": 0.41,
+    "1X": 0.623,
+    "X2": 0.68,
+    "U25": 0.663,
+    "U35": 0.848,
+    "BTTS_NO": 0.59
    },
    "marcadores": [
     [
-     "1-1",
-     0.134
-    ],
-    [
      "0-1",
-     0.132
-    ],
-    [
-     "1-0",
-     0.115
-    ],
-    [
-     "0-0",
-     0.114
-    ],
-    [
-     "1-2",
-     0.078
-    ]
-   ],
-   "pick": {
-    "mercado": "U35",
-    "texto": "Menos de 3.5 goles",
-    "prob": 0.825,
-    "prob_aj": 0.881,
-    "cuota": 1.21,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 978053547,
-   "liga": "Sudanese Premier League",
-   "pais": "Sudan",
-   "liga_id": 962862,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "09:00",
-   "local": "Dabarosa SC New Halfa",
-   "visita": "Al Merrikh Kh. El Girba",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/fa6e96a28070f2d1dc0835d3beebb374.png",
-   "escudo_visita": "https://img.thesports.com/football/team/bd6dd98f4a79855af509ce564147bc78.png",
-   "logo_liga": "https://img.thesports.com/football/competition/2b2ae6ce07a6c29e60c0427c1a22a2b2.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 2,
-   "stats_local": {
-    "pos": 2,
-    "pj": 6,
-    "pg": 3,
-    "pe": 2,
-    "pp": 1,
-    "gf": 4,
-    "gc": 2,
-    "pts": 11
-   },
-   "pos_visita": 7,
-   "stats_visita": {
-    "pos": 7,
-    "pj": 4,
-    "pg": 1,
-    "pe": 1,
-    "pp": 2,
-    "gf": 2,
-    "gc": 6,
-    "pts": 4
-   },
-   "mercados_modelo": null,
-   "p1": 51,
-   "px": 33,
-   "p2": 16,
-   "xg_local": 1.11,
-   "xg_visita": 0.48,
-   "mercados": {
-    "1": 0.513,
-    "X": 0.328,
-    "2": 0.159,
-    "O15": 0.472,
-    "O25": 0.214,
-    "BTTS_SI": 0.256,
-    "1X": 0.841,
-    "X2": 0.487,
-    "U25": 0.786,
-    "U35": 0.923,
-    "BTTS_NO": 0.744
-   },
-   "marcadores": [
-    [
-     "1-0",
-     0.226
-    ],
-    [
-     "0-0",
-     0.204
-    ],
-    [
-     "2-0",
-     0.126
+     0.139
     ],
     [
      "1-1",
-     0.109
+     0.135
     ],
     [
-     "0-1",
-     0.098
+     "0-0",
+     0.129
+    ],
+    [
+     "1-0",
+     0.125
+    ],
+    [
+     "0-2",
+     0.075
     ]
    ],
    "pick": {
-    "mercado": "U25",
-    "texto": "Menos de 2.5 goles",
-    "prob": 0.786,
-    "prob_aj": 0.838,
-    "cuota": 1.27,
+    "mercado": "1X",
+    "texto": "Olympic Azzaweya o empate",
+    "prob": 0.623,
+    "prob_aj": 0.599,
+    "cuota": 1.61,
     "confianza": "baja",
     "alertas": [
      "Datos de una fuente con menos cobertura"
@@ -735,1149 +539,71 @@
    "imp": 50
   },
   {
-   "id": 952072001,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
+   "id": 952904973,
+   "liga": "Scottish Highland Football League",
+   "pais": "Scotland",
+   "liga_id": 912415,
    "temporada": 2026,
    "principal": false,
    "hora": "10:00",
-   "local": "AFC Totton",
-   "visita": "Farnborough Town",
+   "local": "Nairn County",
+   "visita": "Inverurie Loco Works",
    "id_local": null,
    "id_visita": null,
    "estado_partido": "NS",
    "goles_local": null,
    "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/d82d678e9583c1f5f283ec56fbf1abb7.png",
-   "escudo_visita": "https://img.thesports.com/football/team/d495cef1397bc9c8b800e57f8f546f6b.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 15,
-   "stats_local": {
-    "pos": 15,
-    "pj": 22,
-    "pg": 7,
-    "pe": 4,
-    "pp": 11,
-    "gf": 26,
-    "gc": 39,
-    "pts": 25
-   },
-   "pos_visita": 21,
-   "stats_visita": {
-    "pos": 21,
-    "pj": 22,
-    "pg": 5,
-    "pe": 4,
-    "pp": 13,
-    "gf": 23,
-    "gc": 48,
-    "pts": 19
-   },
-   "mercados_modelo": null,
-   "p1": 54,
-   "px": 23,
-   "p2": 24,
-   "xg_local": 1.86,
-   "xg_visita": 1.17,
-   "mercados": {
-    "1": 0.535,
-    "X": 0.227,
-    "2": 0.238,
-    "O15": 0.805,
-    "O25": 0.583,
-    "BTTS_SI": 0.582,
-    "1X": 0.761,
-    "X2": 0.465,
-    "U25": 0.417,
-    "U35": 0.641,
-    "BTTS_NO": 0.418
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.105
-    ],
-    [
-     "2-1",
-     0.098
-    ],
-    [
-     "1-0",
-     0.09
-    ],
-    [
-     "2-0",
-     0.084
-    ],
-    [
-     "1-2",
-     0.062
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "AFC Totton o empate",
-    "prob": 0.761,
-    "prob_aj": 0.815,
-    "cuota": 1.31,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 941152371,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Billericay Town",
-   "visita": "Chelmsford City",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/bba1b3cea0340906aa718957b8931400.png",
-   "escudo_visita": "https://img.thesports.com/football/team/427e3427c5f38a41bb9cb26525b22fba.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 4,
-   "stats_local": {
-    "pos": 4,
-    "pj": 21,
-    "pg": 10,
-    "pe": 9,
-    "pp": 2,
-    "gf": 46,
-    "gc": 23,
-    "pts": 39
-   },
-   "pos_visita": 7,
-   "stats_visita": {
-    "pos": 7,
-    "pj": 22,
-    "pg": 8,
-    "pe": 12,
-    "pp": 2,
-    "gf": 38,
-    "gc": 24,
-    "pts": 36
-   },
-   "mercados_modelo": null,
-   "p1": 50,
-   "px": 24,
-   "p2": 26,
-   "xg_local": 1.75,
-   "xg_visita": 1.19,
-   "mercados": {
-    "1": 0.505,
-    "X": 0.235,
-    "2": 0.26,
-    "O15": 0.792,
-    "O25": 0.563,
-    "BTTS_SI": 0.575,
-    "1X": 0.74,
-    "X2": 0.495,
-    "U25": 0.437,
-    "U35": 0.661,
-    "BTTS_NO": 0.425
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.11
-    ],
-    [
-     "2-1",
-     0.096
-    ],
-    [
-     "1-0",
-     0.093
-    ],
-    [
-     "2-0",
-     0.081
-    ],
-    [
-     "1-2",
-     0.066
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Billericay Town o empate",
-    "prob": 0.74,
-    "prob_aj": 0.793,
-    "cuota": 1.35,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 984862273,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Braintree Town",
-   "visita": "Folkestone",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/abfe281c05f907b140bb6796f0c70dd6.png",
-   "escudo_visita": "https://img.thesports.com/football/team/63edb35dbec848760ebf802c47ceb776.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 17,
-   "stats_local": {
-    "pos": 17,
-    "pj": 22,
-    "pg": 6,
-    "pe": 4,
-    "pp": 12,
-    "gf": 28,
-    "gc": 48,
-    "pts": 22
-   },
-   "pos_visita": 16,
-   "stats_visita": {
-    "pos": 16,
-    "pj": 21,
-    "pg": 5,
-    "pe": 8,
-    "pp": 8,
-    "gf": 28,
-    "gc": 32,
-    "pts": 23
-   },
-   "mercados_modelo": null,
-   "p1": 33,
-   "px": 24,
-   "p2": 43,
-   "xg_local": 1.46,
-   "xg_visita": 1.69,
-   "mercados": {
-    "1": 0.333,
-    "X": 0.235,
-    "2": 0.432,
-    "O15": 0.822,
-    "O25": 0.609,
-    "BTTS_SI": 0.626,
-    "1X": 0.568,
-    "X2": 0.667,
-    "U25": 0.391,
-    "U35": 0.614,
-    "BTTS_NO": 0.374
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.106
-    ],
-    [
-     "1-2",
-     0.089
-    ],
-    [
-     "2-1",
-     0.077
-    ],
-    [
-     "0-1",
-     0.072
-    ],
-    [
-     "2-2",
-     0.065
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.822,
-    "prob_aj": 0.809,
-    "cuota": 1.22,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 965340466,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Chesham United",
-   "visita": "Slough Town",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/b31d1d93c77626fa1542dbd6f35de679.png",
-   "escudo_visita": "https://img.thesports.com/football/team/4e990732c4959aae7c5f4430dc45f021.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 19,
-   "stats_local": {
-    "pos": 19,
-    "pj": 21,
-    "pg": 6,
-    "pe": 2,
-    "pp": 13,
-    "gf": 27,
-    "gc": 42,
-    "pts": 20
-   },
-   "pos_visita": 22,
-   "stats_visita": {
-    "pos": 22,
-    "pj": 22,
-    "pg": 5,
-    "pe": 1,
-    "pp": 16,
-    "gf": 27,
-    "gc": 52,
-    "pts": 16
-   },
-   "mercados_modelo": null,
-   "p1": 53,
-   "px": 21,
-   "p2": 26,
-   "xg_local": 2.13,
-   "xg_visita": 1.46,
-   "mercados": {
-    "1": 0.529,
-    "X": 0.208,
-    "2": 0.262,
-    "O15": 0.873,
-    "O25": 0.695,
-    "BTTS_SI": 0.676,
-    "1X": 0.738,
-    "X2": 0.47,
-    "U25": 0.305,
-    "U35": 0.518,
-    "BTTS_NO": 0.324
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.091
-    ],
-    [
-     "1-1",
-     0.086
-    ],
-    [
-     "2-2",
-     0.067
-    ],
-    [
-     "3-1",
-     0.065
-    ],
-    [
-     "1-2",
-     0.063
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Chesham United o empate",
-    "prob": 0.738,
-    "prob_aj": 0.79,
-    "cuota": 1.36,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 962522171,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Dagenham   Redbridge",
-   "visita": "Maidstone United",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/531e51716d994b28e75d0596c1a6e1b7.png",
-   "escudo_visita": "https://img.thesports.com/football/team/d8e2c6b89f372bf94a6689ee41994637.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 8,
-   "stats_local": {
-    "pos": 8,
-    "pj": 21,
-    "pg": 10,
-    "pe": 5,
-    "pp": 6,
-    "gf": 23,
-    "gc": 18,
-    "pts": 35
-   },
-   "pos_visita": 3,
-   "stats_visita": {
-    "pos": 3,
-    "pj": 22,
-    "pg": 12,
-    "pe": 4,
-    "pp": 6,
-    "gf": 37,
-    "gc": 25,
-    "pts": 40
-   },
-   "mercados_modelo": null,
-   "p1": 36,
-   "px": 31,
-   "p2": 33,
-   "xg_local": 1.03,
-   "xg_visita": 0.97,
-   "mercados": {
-    "1": 0.362,
-    "X": 0.308,
-    "2": 0.33,
-    "O15": 0.594,
-    "O25": 0.323,
-    "BTTS_SI": 0.399,
-    "1X": 0.67,
-    "X2": 0.638,
-    "U25": 0.677,
-    "U35": 0.857,
-    "BTTS_NO": 0.601
-   },
-   "marcadores": [
-    [
-     "1-0",
-     0.139
-    ],
-    [
-     "0-0",
-     0.135
-    ],
-    [
-     "1-1",
-     0.135
-    ],
-    [
-     "0-1",
-     0.131
-    ],
-    [
-     "2-0",
-     0.072
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Dagenham   Redbridge o empate",
-    "prob": 0.67,
-    "prob_aj": 0.718,
-    "cuota": 1.49,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 946419724,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Dover Athletic",
-   "visita": "Ebbsfleet United",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/b85d65c39e12a5515c19fd72b6f48199.png",
-   "escudo_visita": "https://img.thesports.com/football/team/db57e1deb45381d4ae94ecaa24b4bb7b.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 12,
-   "stats_local": {
-    "pos": 12,
-    "pj": 19,
-    "pg": 9,
-    "pe": 5,
-    "pp": 5,
-    "gf": 33,
-    "gc": 27,
-    "pts": 32
-   },
-   "pos_visita": 1,
-   "stats_visita": {
-    "pos": 1,
-    "pj": 22,
-    "pg": 14,
-    "pe": 7,
-    "pp": 1,
-    "gf": 52,
-    "gc": 16,
-    "pts": 49
-   },
-   "mercados_modelo": null,
-   "p1": 21,
-   "px": 22,
-   "p2": 57,
-   "xg_local": 1.07,
-   "xg_visita": 1.91,
-   "mercados": {
-    "1": 0.209,
-    "X": 0.221,
-    "2": 0.569,
-    "O15": 0.798,
-    "O25": 0.572,
-    "BTTS_SI": 0.56,
-    "1X": 0.43,
-    "X2": 0.791,
-    "U25": 0.428,
-    "U35": 0.652,
-    "BTTS_NO": 0.44
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.104
-    ],
-    [
-     "1-2",
-     0.099
-    ],
-    [
-     "0-1",
-     0.097
-    ],
-    [
-     "0-2",
-     0.093
-    ],
-    [
-     "1-3",
-     0.063
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.798,
-    "prob_aj": 0.785,
-    "cuota": 1.25,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 911259391,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Farnham Town",
-   "visita": "Dorking",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/65ff47c8113fa81e60c6bdaa341b0312.png",
-   "escudo_visita": "https://img.thesports.com/football/team/ee982a66ae72b80a29f75aca07ac4f2d.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 5,
-   "stats_local": {
-    "pos": 5,
-    "pj": 21,
-    "pg": 12,
-    "pe": 2,
-    "pp": 7,
-    "gf": 39,
-    "gc": 26,
-    "pts": 38
-   },
-   "pos_visita": 6,
-   "stats_visita": {
-    "pos": 6,
-    "pj": 21,
-    "pg": 10,
-    "pe": 7,
-    "pp": 4,
-    "gf": 46,
-    "gc": 36,
-    "pts": 37
-   },
-   "mercados_modelo": null,
-   "p1": 51,
-   "px": 21,
-   "p2": 28,
-   "xg_local": 2.18,
-   "xg_visita": 1.6,
-   "mercados": {
-    "1": 0.51,
-    "X": 0.206,
-    "2": 0.284,
-    "O15": 0.89,
-    "O25": 0.727,
-    "BTTS_SI": 0.707,
-    "1X": 0.716,
-    "X2": 0.489,
-    "U25": 0.273,
-    "U35": 0.478,
-    "BTTS_NO": 0.293
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.087
-    ],
-    [
-     "1-1",
-     0.08
-    ],
-    [
-     "2-2",
-     0.069
-    ],
-    [
-     "1-2",
-     0.064
-    ],
-    [
-     "3-1",
-     0.063
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Farnham Town o empate",
-    "prob": 0.716,
-    "prob_aj": 0.767,
-    "cuota": 1.4,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 902134946,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Hampton Richmond Borough",
-   "visita": "Hemel Hempstead Town",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/cd269b71bfa4ab6ea2c252ef3eccc327.png",
-   "escudo_visita": "https://img.thesports.com/football/team/a77bffff72c441d3e769f94c1c2cb2b2.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 24,
-   "stats_local": {
-    "pos": 24,
-    "pj": 21,
-    "pg": 2,
-    "pe": 5,
-    "pp": 14,
-    "gf": 20,
-    "gc": 48,
-    "pts": 11
-   },
-   "pos_visita": 20,
-   "stats_visita": {
-    "pos": 20,
-    "pj": 22,
-    "pg": 4,
-    "pe": 8,
-    "pp": 10,
-    "gf": 21,
-    "gc": 38,
-    "pts": 20
-   },
-   "mercados_modelo": null,
-   "p1": 36,
-   "px": 26,
-   "p2": 38,
-   "xg_local": 1.3,
-   "xg_visita": 1.36,
-   "mercados": {
-    "1": 0.356,
-    "X": 0.26,
-    "2": 0.384,
-    "O15": 0.744,
-    "O25": 0.497,
-    "BTTS_SI": 0.541,
-    "1X": 0.616,
-    "X2": 0.644,
-    "U25": 0.503,
-    "U35": 0.723,
-    "BTTS_NO": 0.459
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.124
-    ],
-    [
-     "0-1",
-     0.095
-    ],
-    [
-     "1-0",
-     0.091
-    ],
-    [
-     "1-2",
-     0.084
-    ],
-    [
-     "2-1",
-     0.08
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.744,
-    "prob_aj": 0.732,
-    "cuota": 1.34,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 936384126,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Horsham",
-   "visita": "Tonbridge Angels",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/3ea4b2d008391f06545cb36faf81baf6.png",
-   "escudo_visita": "https://img.thesports.com/football/team/22c38f9e1821508064df1e30e03b8541.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 14,
-   "stats_local": {
-    "pos": 14,
-    "pj": 22,
-    "pg": 8,
-    "pe": 7,
-    "pp": 7,
-    "gf": 31,
-    "gc": 28,
-    "pts": 31
-   },
-   "pos_visita": 10,
-   "stats_visita": {
-    "pos": 10,
-    "pj": 23,
-    "pg": 10,
-    "pe": 4,
-    "pp": 9,
-    "gf": 40,
-    "gc": 29,
-    "pts": 34
-   },
-   "mercados_modelo": null,
-   "p1": 37,
-   "px": 26,
-   "p2": 37,
-   "xg_local": 1.35,
-   "xg_visita": 1.34,
-   "mercados": {
-    "1": 0.373,
-    "X": 0.259,
-    "2": 0.368,
-    "O15": 0.749,
-    "O25": 0.504,
-    "BTTS_SI": 0.547,
-    "1X": 0.632,
-    "X2": 0.627,
-    "U25": 0.496,
-    "U35": 0.716,
-    "BTTS_NO": 0.453
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.123
-    ],
-    [
-     "1-0",
-     0.092
-    ],
-    [
-     "0-1",
-     0.091
-    ],
-    [
-     "2-1",
-     0.083
-    ],
-    [
-     "1-2",
-     0.082
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.749,
-    "prob_aj": 0.737,
-    "cuota": 1.34,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 910494995,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Maidenhead United",
-   "visita": "Walton & Hersham",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/ad7e2b5b42eb9b7b69a325b12e9d0d7b.png",
-   "escudo_visita": "https://img.thesports.com/football/team/846e78a03a96dbc9bc4a8fe0e89ac880.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 18,
-   "stats_local": {
-    "pos": 18,
-    "pj": 22,
-    "pg": 4,
-    "pe": 8,
-    "pp": 10,
-    "gf": 27,
-    "gc": 38,
-    "pts": 20
-   },
-   "pos_visita": 23,
-   "stats_visita": {
-    "pos": 23,
-    "pj": 21,
-    "pg": 2,
-    "pe": 6,
-    "pp": 13,
-    "gf": 20,
-    "gc": 50,
-    "pts": 12
-   },
-   "mercados_modelo": null,
-   "p1": 60,
-   "px": 21,
-   "p2": 19,
-   "xg_local": 2.06,
-   "xg_visita": 1.07,
-   "mercados": {
-    "1": 0.601,
-    "X": 0.208,
-    "2": 0.19,
-    "O15": 0.819,
-    "O25": 0.605,
-    "BTTS_SI": 0.573,
-    "1X": 0.81,
-    "X2": 0.398,
-    "U25": 0.395,
-    "U35": 0.618,
-    "BTTS_NO": 0.427
-   },
-   "marcadores": [
-    [
-     "2-1",
-     0.099
-    ],
-    [
-     "1-1",
-     0.096
-    ],
-    [
-     "2-0",
-     0.093
-    ],
-    [
-     "1-0",
-     0.09
-    ],
-    [
-     "3-1",
-     0.068
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Maidenhead United o empate",
-    "prob": 0.81,
-    "prob_aj": 0.868,
-    "cuota": 1.23,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 942597151,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Torquay United",
-   "visita": "Salisbury City",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/d2effcf26ee8deeab5ab7f4e53740583.png",
-   "escudo_visita": "https://img.thesports.com/football/team/196f5641aa9dc87067da4ff90fd81e7b.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 11,
-   "stats_local": {
-    "pos": 11,
-    "pj": 22,
-    "pg": 9,
-    "pe": 7,
-    "pp": 6,
-    "gf": 35,
-    "gc": 25,
-    "pts": 34
-   },
-   "pos_visita": 9,
-   "stats_visita": {
-    "pos": 9,
-    "pj": 19,
-    "pg": 9,
-    "pe": 7,
-    "pp": 3,
-    "gf": 33,
-    "gc": 17,
-    "pts": 34
-   },
-   "mercados_modelo": null,
-   "p1": 35,
-   "px": 28,
-   "p2": 37,
-   "xg_local": 1.17,
-   "xg_visita": 1.22,
-   "mercados": {
-    "1": 0.349,
-    "X": 0.277,
-    "2": 0.374,
-    "O15": 0.689,
-    "O25": 0.428,
-    "BTTS_SI": 0.486,
-    "1X": 0.626,
-    "X2": 0.651,
-    "U25": 0.572,
-    "U35": 0.781,
-    "BTTS_NO": 0.514
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.131
-    ],
-    [
-     "0-1",
-     0.112
-    ],
-    [
-     "1-0",
-     0.107
-    ],
-    [
-     "0-0",
-     0.092
-    ],
-    [
-     "1-2",
-     0.08
-    ]
-   ],
-   "pick": {
-    "mercado": "U35",
-    "texto": "Menos de 3.5 goles",
-    "prob": 0.781,
-    "prob_aj": 0.751,
-    "cuota": 1.28,
-    "confianza": "baja",
-    "alertas": [
-     "Datos de una fuente con menos cobertura"
-    ]
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 948642447,
-   "liga": "ENG National League South",
-   "pais": "England",
-   "liga_id": 919444,
-   "temporada": 2026,
-   "principal": false,
-   "hora": "10:00",
-   "local": "Weston Super Mare",
-   "visita": "Truro City",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/98b4fbba3ed29714aa418497562f5b82.png",
-   "escudo_visita": "https://img.thesports.com/football/team/1e9a135797a911aeb43afb5577e28575.png",
-   "logo_liga": "https://img.thesports.com/football/competition/11cb3d5e673932a3a6d473c615f30e64.png",
+   "escudo_local": "https://img.thesports.com/football/team/264f518ad85adf3e48bc69bf217bc0d7.png",
+   "escudo_visita": "https://img.thesports.com/football/team/9ee68f8fe0212ad254b7c3a3a33da4ca.png",
+   "logo_liga": "https://img.thesports.com/football/competition/4ebc782b1557e4c7c89545b5aa4c109f.png",
    "fuente": "ss",
    "estadio": "",
    "ciudad": "",
    "pos_local": 13,
    "stats_local": {
     "pos": 13,
-    "pj": 22,
-    "pg": 9,
-    "pe": 5,
-    "pp": 8,
-    "gf": 34,
-    "gc": 30,
-    "pts": 32
+    "pj": 20,
+    "pg": 6,
+    "pe": 7,
+    "pp": 7,
+    "gf": 29,
+    "gc": 34,
+    "pts": 25
    },
    "pos_visita": 2,
    "stats_visita": {
     "pos": 2,
     "pj": 21,
-    "pg": 13,
+    "pg": 14,
     "pe": 5,
-    "pp": 3,
-    "gf": 45,
-    "gc": 20,
-    "pts": 44
+    "pp": 2,
+    "gf": 49,
+    "gc": 29,
+    "pts": 47
    },
    "mercados_modelo": null,
    "p1": 27,
-   "px": 24,
-   "p2": 49,
-   "xg_local": 1.19,
-   "xg_visita": 1.69,
+   "px": 22,
+   "p2": 51,
+   "xg_local": 1.34,
+   "xg_visita": 1.91,
    "mercados": {
     "1": 0.269,
-    "X": 0.24,
-    "2": 0.491,
-    "O15": 0.782,
-    "O25": 0.549,
-    "BTTS_SI": 0.567,
-    "1X": 0.509,
+    "X": 0.223,
+    "2": 0.508,
+    "O15": 0.835,
+    "O25": 0.63,
+    "BTTS_SI": 0.629,
+    "1X": 0.492,
     "X2": 0.731,
-    "U25": 0.451,
-    "U35": 0.674,
-    "BTTS_NO": 0.433
+    "U25": 0.37,
+    "U35": 0.592,
+    "BTTS_NO": 0.371
    },
    "marcadores": [
     [
      "1-1",
-     0.113
+     0.099
     ],
     [
      "1-2",
@@ -1885,23 +611,23 @@
     ],
     [
      "0-1",
-     0.095
+     0.074
     ],
     [
      "0-2",
-     0.08
+     0.071
     ],
     [
      "2-1",
-     0.067
+     0.066
     ]
    ],
    "pick": {
     "mercado": "O15",
     "texto": "Más de 1.5 goles",
-    "prob": 0.782,
-    "prob_aj": 0.769,
-    "cuota": 1.28,
+    "prob": 0.835,
+    "prob_aj": 0.761,
+    "cuota": 1.2,
     "confianza": "baja",
     "alertas": [
      "Datos de una fuente con menos cobertura"
@@ -2303,6 +1029,104 @@
    "imp": 50
   },
   {
+   "id": 929552571,
+   "liga": "Libyan Premier League",
+   "pais": "Libya",
+   "liga_id": 915979,
+   "temporada": 2026,
+   "principal": false,
+   "hora": "10:00",
+   "local": "Al Ittihad Misurata",
+   "visita": "Al-Ahli tripoli",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/8b9fb2ddd08df01817172dd3931ba58c.png",
+   "escudo_visita": "https://img.thesports.com/football/team/c4be97d2fb17d6d1f93ecdc1652706a9.png",
+   "logo_liga": "https://img.thesports.com/football/competition/3a552b2e7d7e817c48128a9a57b34141.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 7,
+   "stats_local": {
+    "pos": 7,
+    "pj": 8,
+    "pg": 4,
+    "pe": 2,
+    "pp": 2,
+    "gf": 10,
+    "gc": 7,
+    "pts": 14
+   },
+   "pos_visita": 4,
+   "stats_visita": {
+    "pos": 4,
+    "pj": 6,
+    "pg": 6,
+    "pe": 0,
+    "pp": 0,
+    "gf": 22,
+    "gc": 1,
+    "pts": 18
+   },
+   "mercados_modelo": null,
+   "p1": 13,
+   "px": 21,
+   "p2": 67,
+   "xg_local": 0.71,
+   "xg_visita": 1.95,
+   "mercados": {
+    "1": 0.127,
+    "X": 0.206,
+    "2": 0.667,
+    "O15": 0.744,
+    "O25": 0.496,
+    "BTTS_SI": 0.436,
+    "1X": 0.333,
+    "X2": 0.873,
+    "U25": 0.504,
+    "U35": 0.723,
+    "BTTS_NO": 0.564
+   },
+   "marcadores": [
+    [
+     "0-1",
+     0.136
+    ],
+    [
+     "0-2",
+     0.133
+    ],
+    [
+     "1-1",
+     0.097
+    ],
+    [
+     "1-2",
+     0.094
+    ],
+    [
+     "0-3",
+     0.086
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.744,
+    "prob_aj": 0.657,
+    "cuota": 1.34,
+    "confianza": "baja",
+    "alertas": [
+     "Datos de una fuente con menos cobertura"
+    ]
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
    "id": 982784057,
    "liga": "Israel B League",
    "pais": "Israel",
@@ -2530,9 +1354,9 @@
     "gc": 26,
     "pts": 13
    },
-   "pos_visita": 14,
+   "pos_visita": 15,
    "stats_visita": {
-    "pos": 14,
+    "pos": 15,
     "pj": 17,
     "pg": 4,
     "pe": 7,
@@ -2741,25 +1565,25 @@
    "p1": 34,
    "px": 31,
    "p2": 36,
-   "xg_local": 0.99,
+   "xg_local": 1.0,
    "xg_visita": 1.03,
    "mercados": {
-    "1": 0.336,
-    "X": 0.307,
-    "2": 0.357,
-    "O15": 0.599,
-    "O25": 0.329,
-    "BTTS_SI": 0.404,
-    "1X": 0.643,
-    "X2": 0.664,
-    "U25": 0.671,
-    "U35": 0.853,
-    "BTTS_NO": 0.596
+    "1": 0.339,
+    "X": 0.306,
+    "2": 0.355,
+    "O15": 0.602,
+    "O25": 0.331,
+    "BTTS_SI": 0.406,
+    "1X": 0.645,
+    "X2": 0.661,
+    "U25": 0.669,
+    "U35": 0.852,
+    "BTTS_NO": 0.594
    },
    "marcadores": [
     [
      "0-1",
-     0.137
+     0.135
     ],
     [
      "1-1",
@@ -2767,7 +1591,7 @@
     ],
     [
      "0-0",
-     0.133
+     0.131
     ],
     [
      "1-0",
@@ -2781,9 +1605,9 @@
    "pick": {
     "mercado": "1X",
     "texto": "Al-Naft SC o empate",
-    "prob": 0.643,
-    "prob_aj": 0.739,
-    "cuota": 1.56,
+    "prob": 0.645,
+    "prob_aj": 0.742,
+    "cuota": 1.55,
     "confianza": "baja",
     "alertas": [
      "Datos de una fuente con menos cobertura"
@@ -2925,32 +1749,32 @@
    "pos_visita": 11,
    "stats_visita": {
     "pos": 11,
-    "pj": 17,
+    "pj": 18,
     "pg": 6,
     "pe": 4,
-    "pp": 7,
+    "pp": 8,
     "gf": 19,
-    "gc": 22,
+    "gc": 23,
     "pts": 22
    },
    "mercados_modelo": null,
-   "p1": 42,
-   "px": 27,
-   "p2": 31,
-   "xg_local": 1.33,
-   "xg_visita": 1.11,
+   "p1": 43,
+   "px": 28,
+   "p2": 30,
+   "xg_local": 1.32,
+   "xg_visita": 1.06,
    "mercados": {
-    "1": 0.417,
-    "X": 0.272,
-    "2": 0.311,
-    "O15": 0.7,
-    "O25": 0.441,
-    "BTTS_SI": 0.493,
-    "1X": 0.689,
-    "X2": 0.583,
-    "U25": 0.559,
-    "U35": 0.77,
-    "BTTS_NO": 0.507
+    "1": 0.426,
+    "X": 0.275,
+    "2": 0.299,
+    "O15": 0.687,
+    "O25": 0.425,
+    "BTTS_SI": 0.479,
+    "1X": 0.701,
+    "X2": 0.574,
+    "U25": 0.575,
+    "U35": 0.783,
+    "BTTS_NO": 0.521
    },
    "marcadores": [
     [
@@ -2959,27 +1783,27 @@
     ],
     [
      "1-0",
-     0.116
+     0.122
     ],
     [
      "0-1",
-     0.097
+     0.098
     ],
     [
      "0-0",
-     0.087
+     0.093
     ],
     [
      "2-1",
-     0.086
+     0.085
     ]
    ],
    "pick": {
     "mercado": "U35",
     "texto": "Menos de 3.5 goles",
-    "prob": 0.77,
-    "prob_aj": 0.8,
-    "cuota": 1.3,
+    "prob": 0.783,
+    "prob_aj": 0.813,
+    "cuota": 1.28,
     "confianza": "baja",
     "alertas": [
      "Datos de una fuente con menos cobertura"
@@ -3020,64 +1844,64 @@
     "gc": 19,
     "pts": 26
    },
-   "pos_visita": 16,
+   "pos_visita": 14,
    "stats_visita": {
-    "pos": 16,
-    "pj": 17,
-    "pg": 3,
+    "pos": 14,
+    "pj": 18,
+    "pg": 4,
     "pe": 8,
     "pp": 6,
-    "gf": 13,
+    "gf": 14,
     "gc": 18,
-    "pts": 17
+    "pts": 20
    },
    "mercados_modelo": null,
-   "p1": 57,
-   "px": 25,
-   "p2": 18,
-   "xg_local": 1.58,
-   "xg_visita": 0.77,
+   "p1": 55,
+   "px": 26,
+   "p2": 19,
+   "xg_local": 1.51,
+   "xg_visita": 0.78,
    "mercados": {
-    "1": 0.567,
-    "X": 0.252,
-    "2": 0.182,
-    "O15": 0.68,
-    "O25": 0.417,
-    "BTTS_SI": 0.426,
-    "1X": 0.818,
-    "X2": 0.433,
-    "U25": 0.583,
-    "U35": 0.789,
-    "BTTS_NO": 0.574
+    "1": 0.546,
+    "X": 0.261,
+    "2": 0.193,
+    "O15": 0.667,
+    "O25": 0.401,
+    "BTTS_SI": 0.422,
+    "1X": 0.807,
+    "X2": 0.454,
+    "U25": 0.599,
+    "U35": 0.801,
+    "BTTS_NO": 0.578
    },
    "marcadores": [
     [
      "1-0",
-     0.151
-    ],
-    [
-     "2-0",
-     0.119
+     0.153
     ],
     [
      "1-1",
-     0.116
+     0.119
+    ],
+    [
+     "2-0",
+     0.115
     ],
     [
      "0-0",
-     0.095
+     0.101
     ],
     [
      "2-1",
-     0.092
+     0.09
     ]
    ],
    "pick": {
     "mercado": "1X",
     "texto": "Duhok SC o empate",
-    "prob": 0.818,
-    "prob_aj": 0.941,
-    "cuota": 1.22,
+    "prob": 0.807,
+    "prob_aj": 0.928,
+    "cuota": 1.24,
     "confianza": "baja",
     "alertas": [
      "Datos de una fuente con menos cobertura"
@@ -3118,9 +1942,9 @@
     "gc": 11,
     "pts": 23
    },
-   "pos_visita": 15,
+   "pos_visita": 16,
    "stats_visita": {
-    "pos": 15,
+    "pos": 16,
     "pj": 17,
     "pg": 4,
     "pe": 7,
@@ -3231,20 +2055,20 @@
    "p1": 44,
    "px": 27,
    "p2": 29,
-   "xg_local": 1.34,
-   "xg_visita": 1.04,
+   "xg_local": 1.35,
+   "xg_visita": 1.05,
    "mercados": {
     "1": 0.436,
-    "X": 0.274,
-    "2": 0.29,
-    "O15": 0.687,
-    "O25": 0.425,
-    "BTTS_SI": 0.477,
-    "1X": 0.71,
+    "X": 0.273,
+    "2": 0.291,
+    "O15": 0.692,
+    "O25": 0.43,
+    "BTTS_SI": 0.482,
+    "1X": 0.709,
     "X2": 0.564,
-    "U25": 0.575,
-    "U35": 0.783,
-    "BTTS_NO": 0.523
+    "U25": 0.57,
+    "U35": 0.779,
+    "BTTS_NO": 0.518
    },
    "marcadores": [
     [
@@ -3253,26 +2077,26 @@
     ],
     [
      "1-0",
-     0.124
+     0.122
     ],
     [
      "0-1",
-     0.096
+     0.095
     ],
     [
      "0-0",
-     0.093
+     0.091
     ],
     [
      "2-1",
-     0.086
+     0.087
     ]
    ],
    "pick": {
     "mercado": "1X",
     "texto": "Naft Missan o empate",
-    "prob": 0.71,
-    "prob_aj": 0.816,
+    "prob": 0.709,
+    "prob_aj": 0.815,
     "cuota": 1.41,
     "confianza": "baja",
     "alertas": [
@@ -3982,36 +2806,36 @@
    "p1": 55,
    "px": 22,
    "p2": 23,
-   "xg_local": 2.0,
+   "xg_local": 2.01,
    "xg_visita": 1.24,
    "mercados": {
-    "1": 0.55,
-    "X": 0.216,
-    "2": 0.234,
-    "O15": 0.834,
-    "O25": 0.628,
-    "BTTS_SI": 0.614,
-    "1X": 0.766,
-    "X2": 0.45,
-    "U25": 0.372,
-    "U35": 0.594,
-    "BTTS_NO": 0.386
+    "1": 0.552,
+    "X": 0.215,
+    "2": 0.233,
+    "O15": 0.835,
+    "O25": 0.63,
+    "BTTS_SI": 0.615,
+    "1X": 0.767,
+    "X2": 0.448,
+    "U25": 0.37,
+    "U35": 0.592,
+    "BTTS_NO": 0.385
    },
    "marcadores": [
-    [
-     "1-1",
-     0.097
-    ],
     [
      "2-1",
      0.097
     ],
     [
-     "1-0",
-     0.078
+     "1-1",
+     0.097
     ],
     [
      "2-0",
+     0.078
+    ],
+    [
+     "1-0",
      0.078
     ],
     [
@@ -4022,8 +2846,8 @@
    "pick": {
     "mercado": "O15",
     "texto": "Más de 1.5 goles",
-    "prob": 0.834,
-    "prob_aj": 0.814,
+    "prob": 0.835,
+    "prob_aj": 0.815,
     "cuota": 1.2,
     "confianza": "baja",
     "alertas": [
