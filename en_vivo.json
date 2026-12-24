@@ -200,19 +200,19 @@
    "gv": 1
   },
   "901137705": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
   "939739705": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 2
   },
   "919420439": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 0
@@ -231,31 +231,31 @@
   },
   "918421042": {
    "estado": "LIVE",
-   "minuto": 74,
+   "minuto": 79,
    "gl": 1,
    "gv": 2
   },
   "933802810": {
    "estado": "LIVE",
-   "minuto": 74,
-   "gl": 3,
-   "gv": 0
+   "minuto": 79,
+   "gl": 4,
+   "gv": 1
   },
   "936416657": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 78,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "910218880": {
    "estado": "LIVE",
-   "minuto": 65,
+   "minuto": 70,
    "gl": 0,
    "gv": 1
   },
   "924715703": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 2,
    "gv": 0
   },
@@ -267,25 +267,49 @@
   },
   "929749052": {
    "estado": "LIVE",
-   "minuto": 73,
-   "gl": 2,
+   "minuto": 77,
+   "gl": 3,
    "gv": 0
   },
   "978514692": {
    "estado": "LIVE",
-   "minuto": 54,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
   "985677047": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 0,
    "gv": 3
   },
   "927593995": {
    "estado": "HT",
    "minuto": null,
+   "gl": 0,
+   "gv": 0
+  },
+  "907810547": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "920958465": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "974151321": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "951757486": {
+   "estado": "LIVE",
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -304,10 +328,10 @@
   "hoy": "2026-12-24T11:40:18.653263-05:00",
   "ayer": true
  },
- "actualizado": "12:30",
+ "actualizado": "12:35",
  "ss": {
-  "ultima": "2026-12-24T12:30:20.764163-05:00",
-  "leidos": 94
+  "ultima": "2026-12-24T12:35:17.428385-05:00",
+  "leidos": 96
  },
  "api": {
   "dia": "2026-12-24",
