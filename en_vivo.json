@@ -339,25 +339,25 @@
   },
   "908039178": {
    "estado": "LIVE",
-   "minuto": 90,
+   "minuto": "90+",
    "gl": 2,
    "gv": 0
   },
   "966449967": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 24,
    "gl": 0,
    "gv": 0
   },
   "948370498": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 21,
    "gl": 2,
    "gv": 0
   },
   "959424579": {
    "estado": "LIVE",
-   "minuto": 6,
+   "minuto": 10,
    "gl": 0,
    "gv": 0
   }
@@ -376,9 +376,9 @@
   "hoy": "2026-12-24T14:45:15.471226-05:00",
   "ayer": true
  },
- "actualizado": "15:20",
+ "actualizado": "15:25",
  "ss": {
-  "ultima": "2026-12-24T15:20:18.069223-05:00",
+  "ultima": "2026-12-24T15:25:17.167081-05:00",
   "leidos": 115
  },
  "api": {
