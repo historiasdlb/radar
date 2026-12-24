@@ -27,7 +27,7 @@
   },
   "905752372": {
    "estado": "LIVE",
-   "minuto": 85,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
@@ -39,19 +39,19 @@
   },
   "950585048": {
    "estado": "LIVE",
-   "minuto": 66,
+   "minuto": 72,
    "gl": 1,
    "gv": 1
   },
   "905409458": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 1,
    "gv": 3
   },
   "967419834": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 0,
    "gv": 1
   },
@@ -62,19 +62,19 @@
    "gv": 1
   },
   "900382207": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "953788073": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
   },
   "942944692": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 0
@@ -86,44 +86,44 @@
    "gv": 0
   },
   "950499377": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 1,
    "gv": 1
   },
   "902075605": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 1,
    "gv": 0
   },
   "965843220": {
    "estado": "LIVE",
-   "minuto": 34,
+   "minuto": 40,
    "gl": 1,
    "gv": 1
   },
   "914225143": {
    "estado": "LIVE",
-   "minuto": 21,
-   "gl": 2,
+   "minuto": 27,
+   "gl": 1,
    "gv": 1
   },
   "906544396": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 28,
    "gl": 0,
    "gv": 0
   },
   "963595629": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "947176536": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   }
@@ -142,15 +142,15 @@
   "hoy": "2026-12-24T05:30:26.327281-05:00",
   "ayer": true
  },
- "actualizado": "08:25",
+ "actualizado": "08:30",
  "ss": {
-  "ultima": "2026-12-24T08:25:16.347307-05:00",
-  "leidos": 58
+  "ultima": "2026-12-24T08:30:22.147188-05:00",
+  "leidos": 57
  },
  "api": {
   "dia": "2026-12-24",
-  "usadas": 12,
-  "ultima": "2026-12-24T08:15:17.319682-05:00",
+  "usadas": 13,
+  "ultima": "2026-12-24T08:30:22.147188-05:00",
   "quedan": 99
  },
  "cuotas": {
