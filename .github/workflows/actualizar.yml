@@ -72,6 +72,10 @@ jobs:
         continue-on-error: true
         run: python analisis_stats.py
 
+      - name: Fichas de equipos (partidos, tabla, forma)
+        continue-on-error: true
+        run: python equipos.py
+
       - name: Picks de baloncesto (NBA, ESPN)
         continue-on-error: true
         run: python baloncesto.py
