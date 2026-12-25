@@ -1,0 +1,33 @@
+name: Imagenes para redes
+
+on:
+  schedule:
+    - cron: "10 11 * * *"   # 6:10 a. m. hora Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-redes
+  cancel-in-progress: false
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Crear imagenes y textos del dia
+        run: python redes.py
+      - name: Guardar
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add redes/
+          git commit -m "Imagenes para redes $(date -u +%Y-%m-%d)" || exit 0
+          git pull --rebase -X theirs || { git rebase --abort; exit 0; }
+          git push
