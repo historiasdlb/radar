@@ -121,7 +121,7 @@ def img_pick(res, hoy):
     pie(d)
     cap = (f"⭐ PICK DEL DÍA · {fecha_txt(hoy['fecha'])}\n\n{p['partido']} ({p.get('liga','')})\n🎯 {p['texto']} · {pw}% de probabilidad · cuota {p.get('cuota','-')}\n"
            f"💡 {(p.get('porque') or [''])[0]}\n\n📲 Descarga gratis Radar de Partidos en Google Play (enlace en la bio).\n⚠️ {AVISO}\n\n"
-           "#pronosticos #futbol #picks #analisisdefutbol #radardepartidos #apuestasdeportivas")
+           "#pronosticos #futbol #picks #analisisdefutbol #radardepartidos")
     return im, cap
 
 
@@ -157,7 +157,7 @@ def img_resultado(res):
     pie(d)
     cap = (f"✅ RESULTADO DE AYER · {fecha_txt(c['fecha'])}\n\n{c['ganados']} acertados y {c['perdidos']} fallados: {pc}% de acierto.\n"
            "Mostramos todos los resultados, también los fallos. Transparencia total.\n\n📲 Descarga gratis Radar de Partidos en Google Play (enlace en la bio).\n"
-           f"⚠️ {AVISO}\n\n#pronosticos #futbol #resultados #radardepartidos #apuestasdeportivas")
+           f"⚠️ {AVISO}\n\n#pronosticos #futbol #resultados #radardepartidos")
     return im, cap
 
 
