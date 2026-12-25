@@ -188,6 +188,9 @@ def img_semana(res):
 
 def main():
     os.makedirs("redes", exist_ok=True)
+    for n in ("pick_hoy", "resultado_ayer", "semana"):
+        for e in ("png", "txt"):
+            if os.path.exists(f"redes/{n}.{e}"): os.remove(f"redes/{n}.{e}")
     res = json.load(open("resumen.json", encoding="utf-8"))
     hoy_f = datetime.now(BOGOTA).strftime("%Y-%m-%d")
     ruta = f"dias/{hoy_f}.json"

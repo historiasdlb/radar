@@ -20,9 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow requests
       - name: Crear imagenes y textos del dia
         run: python redes.py
+      - name: Publicar en Telegram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python telegram_redes.py
       - name: Guardar
         run: |
           git config user.name "radar-bot"
