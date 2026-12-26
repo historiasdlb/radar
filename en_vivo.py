@@ -806,6 +806,14 @@ def main():
     ahora = datetime.now(BOGOTA)
     hoy = ahora.strftime("%Y-%m-%d")
     ruta_dia = f"dias/{hoy}.json"
+    # primero se recuperan los resultados viejos (hoy y los 6 dias anteriores) y despues se carga el dia,
+    # para que lo recuperado no se pise al guardar mas abajo
+    if ahora.minute % 30 < 10 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":        # SportScore: marcadores de cualquier liga que ESPN no cubre (cada 30 minutos)
+        try:
+            import ss_resultados
+            ss_resultados.recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA)
+        except Exception as e:
+            print("Aviso SportScore recuperar", e)
     dia = cargar(ruta_dia, None)
     if not dia:
         print("Todavia no existe", ruta_dia)
@@ -826,12 +834,6 @@ def main():
         corregir_ayer(ahora, 2)
     except Exception as e:
         print("Aviso corregir ayer", e)
-    if ahora.minute % 30 < 10 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":        # SportScore: marcadores de cualquier liga que ESPN no cubre (cada 30 minutos)
-        try:
-            import ss_resultados
-            ss_resultados.recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA)
-        except Exception as e:
-            print("Aviso SportScore recuperar", e)
 
     # partidos de ligas conocidas que ya empezaron y no han terminado
     revisar = {}

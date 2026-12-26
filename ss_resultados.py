@@ -67,7 +67,7 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
         return cache[q]
 
     total = 0
-    for atras in range(1, dias + 1):
+    for atras in range(0, dias + 1):          # 0 = hoy: partidos de hoy que empezaron hace mas de 3 h
         fecha = (ahora - timedelta(days=atras)).strftime("%Y-%m-%d")
         ruta = f"dias/{fecha}.json"
         dia = cargar(ruta, None)
