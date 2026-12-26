@@ -9,7 +9,7 @@ SS = "https://sportscore.com/api/v1/fixtures/"
 FINAL = ("FT", "AET", "PEN")
 ANULADO = ("PST", "CANC", "ABD", "AWD", "WO")
 MAX_CONSULTAS = 70
-HORAS_MAX = 36   # pasado este tiempo sin resultado en ninguna fuente, el partido se marca sin resultado (ya no queda 'pendiente')
+HORAS_MAX = 24   # pasado este tiempo sin resultado en ninguna fuente, el partido se marca sin resultado (ya no queda 'pendiente')
 
 
 def _slug(t):
