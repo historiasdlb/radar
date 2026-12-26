@@ -63,19 +63,19 @@
   },
   "955194497": {
    "estado": "LIVE",
-   "minuto": 87,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "951302611": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 4,
    "gv": 3
   },
   "985922636": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 0,
    "gv": 1
   },
@@ -87,13 +87,13 @@
   },
   "922156780": {
    "estado": "LIVE",
-   "minuto": 35,
+   "minuto": 40,
    "gl": 0,
    "gv": 0
   },
   "911299827": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 29,
    "gl": 1,
    "gv": 0
   }
@@ -111,9 +111,9 @@
  "videos": {
   "hoy": "2026-12-26T03:55:31.346235-05:00"
  },
- "actualizado": "05:50",
+ "actualizado": "05:55",
  "ss": {
-  "ultima": "2026-12-26T05:50:21.705632-05:00",
+  "ultima": "2026-12-26T05:55:17.375728-05:00",
   "leidos": 41
  },
  "api": {
