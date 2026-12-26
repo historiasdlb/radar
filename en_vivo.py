@@ -826,7 +826,7 @@ def main():
         corregir_ayer(ahora, 2)
     except Exception as e:
         print("Aviso corregir ayer", e)
-    if ahora.minute < 10 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":        # SportScore: marcadores de cualquier liga que ESPN no cubre (una vez por hora)
+    if ahora.minute % 30 < 10 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":        # SportScore: marcadores de cualquier liga que ESPN no cubre (cada 30 minutos)
         try:
             import ss_resultados
             ss_resultados.recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA)

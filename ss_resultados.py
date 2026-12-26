@@ -8,7 +8,8 @@ from datetime import datetime, timedelta, timezone
 SS = "https://sportscore.com/api/v1/fixtures/"
 FINAL = ("FT", "AET", "PEN")
 ANULADO = ("PST", "CANC", "ABD", "AWD", "WO")
-MAX_CONSULTAS = 90
+MAX_CONSULTAS = 70
+HORAS_MAX = 36   # pasado este tiempo sin resultado en ninguna fuente, el partido se marca sin resultado (ya no queda 'pendiente')
 
 
 def _slug(t):
@@ -109,7 +110,7 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
             if m:
                 hechos[p["id"]] = m
         for p, ini in pend:                                  # lo que no estaba en los 200 del dia
-            if p["id"] in hechos or p.get("ss_intentos", 0) >= 3:
+            if p["id"] in hechos:
                 continue
             ms = []
             lig = slugs.get(str(p.get("liga_id")))
@@ -131,6 +132,12 @@ def recuperar(ahora, cargar, guardar, parecido, gana, BOGOTA, dias=6):
             else:
                 p["ss_intentos"] = p.get("ss_intentos", 0) + 1
                 marcar = True
+                if ahora - ini >= timedelta(hours=HORAS_MAX):      # nadie tiene el resultado: no dejarlo "pendiente" para siempre
+                    p["estado_partido"], p["minuto"], p["sin_resultado"] = "PST", None, True
+                    for h in hist["picks"]:
+                        if h["id"] == p["id"] and h["fecha"] == fecha and h["estado"] == "pendiente":
+                            h["estado"] = "anulado"
+                            total += 1
         if not hechos and not marcar:
             continue
         por_id = {p["id"]: p for p in dia["partidos"]}
