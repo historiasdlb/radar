@@ -3,19 +3,55 @@
  "partidos": {
   "950408054": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 1,
-   "gv": 2
+   "gv": 3
   },
   "932815736": {
    "estado": "LIVE",
-   "minuto": 72,
+   "minuto": 77,
    "gl": 0,
    "gv": 2
   },
   "969108173": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 49,
+   "gl": 0,
+   "gv": 0
+  },
+  "945724128": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "977751072": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "940644971": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "915095602": {
+   "estado": "LIVE",
+   "minuto": 4,
+   "gl": 0,
+   "gv": 0
+  },
+  "976020843": {
+   "estado": "LIVE",
+   "minuto": 5,
+   "gl": 0,
+   "gv": 0
+  },
+  "967407809": {
+   "estado": "LIVE",
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -31,10 +67,10 @@
   "quedan": 65
  },
  "videos": {},
- "actualizado": "03:30",
+ "actualizado": "03:35",
  "ss": {
-  "ultima": "2026-12-26T03:30:19.441107-05:00",
-  "leidos": 21
+  "ultima": "2026-12-26T03:35:18.031312-05:00",
+  "leidos": 29
  },
  "api": {
   "dia": "2026-12-26",
