@@ -1,0 +1,22 @@
+name: Mensaje a Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Texto a publicar en el canal"
+        required: true
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=@radardepartidos_app" \
+            --data-urlencode "text=${TEXTO}" \
+            --data-urlencode "disable_web_page_preview=true" | head -c 200
