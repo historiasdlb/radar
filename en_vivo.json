@@ -2,20 +2,20 @@
  "fecha": "2026-12-26",
  "partidos": {
   "950408054": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 2
   },
   "932815736": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 1
   },
   "969108173": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 0,
    "gv": 0
   }
@@ -31,10 +31,10 @@
   "quedan": 68
  },
  "videos": {},
- "actualizado": "03:00",
+ "actualizado": "03:05",
  "ss": {
-  "ultima": "2026-12-26T03:00:25.546205-05:00",
-  "leidos": 13
+  "ultima": "2026-12-26T03:05:17.263222-05:00",
+  "leidos": 12
  },
  "api": {
   "dia": "2026-12-26",
