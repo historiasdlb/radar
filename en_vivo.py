@@ -855,6 +855,9 @@ def corregir_ayer(ahora, atras=1):
                 except Exception:
                     pass
             if det["eventos"] or det["stats"]:
+                ant = p.get("detalle")
+                if isinstance(ant, dict) and "remates" in ant and "remates" not in det:
+                    det["remates"] = ant["remates"]
                 p["detalle"] = det
             if p.get("pick"):
                 p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
@@ -967,6 +970,9 @@ def main():
                 except Exception as ex:
                     print("Aviso resumen ESPN", codigo, ex)
             if det["eventos"] or det["stats"] or e["estado"] in FINAL:
+                ant = p.get("detalle")
+                if isinstance(ant, dict) and "remates" in ant and "remates" not in det:
+                    det["remates"] = ant["remates"]        # no perder los remates por jugador
                 p["detalle"] = det
             if p.get("pick") and e["estado"] in FINAL and e["gl"] is not None:
                 p["acierto"] = gana(p["pick"]["mercado"], e["gl"], e["gv"])
