@@ -6,10 +6,15 @@
  },
  "hl": {
   "dia": "2026-12-27",
-  "usadas": 0,
-  "ultima": "",
-  "paginas": 3
+  "usadas": 2,
+  "ultima": "2026-12-27T00:30:21.040361-05:00",
+  "paginas": 2,
+  "quedan": 88
  },
  "videos": {},
- "actualizado": "00:00"
+ "actualizado": "00:00",
+ "ss": {
+  "ultima": "2026-12-27T00:30:21.040361-05:00",
+  "leidos": 3
+ }
 }
