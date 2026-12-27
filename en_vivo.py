@@ -225,7 +225,12 @@ def _remates_dia(dia, maximo):
             break
         det = p.get("detalle")
         esp = p.get("espn")
-        if p.get("estado_partido") not in FINAL or not isinstance(det, dict) or not esp or "remates" in det or p.get("rem_int", 0) >= 3:
+        vivo = p.get("estado_partido") == "LIVE"
+        if not isinstance(det, dict) or not esp:
+            continue
+        if vivo:
+            pass                                   # en vivo: se refresca en cada corrida
+        elif p.get("estado_partido") not in FINAL or "remates" in det or p.get("rem_int", 0) >= 3:
             continue
         try:
             rem, visto = remates_resumen(esp["liga"], esp["id"])
@@ -234,7 +239,9 @@ def _remates_dia(dia, maximo):
             print("Aviso remates", esp, ex)
             n += 1
             continue
-        if rem["L"] or rem["V"]:
+        if vivo:
+            det["remates"] = rem
+        elif rem["L"] or rem["V"]:
             det["remates"] = rem
         else:
             p["rem_int"] = p.get("rem_int", 0) + 1
