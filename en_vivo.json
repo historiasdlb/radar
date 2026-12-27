@@ -134,13 +134,13 @@
    "gv": 0
   },
   "905048109": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 0
   },
   "979495894": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 0,
    "gv": 0
@@ -153,37 +153,37 @@
   },
   "959608834": {
    "estado": "LIVE",
-   "minuto": 77,
+   "minuto": 83,
    "gl": 2,
    "gv": 2
   },
   "903084040": {
    "estado": "LIVE",
-   "minuto": 68,
+   "minuto": 73,
    "gl": 0,
    "gv": 0
   },
   "481878901": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 70,
    "gl": 2,
    "gv": 1
   },
   "951011553": {
    "estado": "LIVE",
-   "minuto": 46,
+   "minuto": 52,
    "gl": 0,
    "gv": 0
   },
   "925880027": {
-   "estado": "HT",
-   "minuto": 45,
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 0,
    "gv": 1
   },
   "989029570": {
-   "estado": "HT",
-   "minuto": 44,
+   "estado": "LIVE",
+   "minuto": 49,
    "gl": 0,
    "gv": 1
   },
@@ -200,7 +200,7 @@
    "gv": 0
   },
   "950626013": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 1
@@ -236,7 +236,7 @@
    "gv": 1
   },
   "956453176": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 0,
    "gv": 2
@@ -255,7 +255,7 @@
   },
   "927529534": {
    "estado": "LIVE",
-   "minuto": 52,
+   "minuto": 59,
    "gl": 1,
    "gv": 0
   }
@@ -265,24 +265,24 @@
  },
  "hl": {
   "dia": "2026-12-27",
-  "usadas": 37,
-  "ultima": "2026-12-27T08:40:16.069307-05:00",
+  "usadas": 39,
+  "ultima": "2026-12-27T09:00:22.586318-05:00",
   "paginas": 2,
-  "quedan": 53
+  "quedan": 51
  },
  "videos": {
   "hoy": "2026-12-27T08:25:16.204253-05:00",
   "ayer": true
  },
- "actualizado": "08:55",
+ "actualizado": "09:00",
  "ss": {
-  "ultima": "2026-12-27T08:55:15.619206-05:00",
-  "leidos": 91
+  "ultima": "2026-12-27T09:00:22.586318-05:00",
+  "leidos": 90
  },
  "api": {
   "dia": "2026-12-27",
-  "usadas": 18,
-  "ultima": "2026-12-27T08:45:16.276948-05:00",
+  "usadas": 19,
+  "ultima": "2026-12-27T09:00:22.586318-05:00",
   "quedan": 99
  },
  "cuotas": {
