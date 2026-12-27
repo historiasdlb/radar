@@ -1,0 +1,18 @@
+name: probar remates
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ESPN summary
+        run: |
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878737" -A "Mozilla/5.0" -o s.json || true
+          python3 - <<'PY'
+          import json
+          js=json.load(open('s.json'))
+          print("claves:",list(js.keys())[:30])
+          for ro in js.get("rosters") or []:
+              print("roster",ro.get("homeAway"),len(ro.get("roster") or []))
+              for x in (ro.get("roster") or [])[:3]:
+                  print(x.get("athlete",{}).get("displayName"),[ (s.get("name"),s.get("value")) for s in (x.get("stats") or [])])
+          PY
