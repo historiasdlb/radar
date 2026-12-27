@@ -191,6 +191,74 @@ def detalle_resumen(codigo, evento_id):
     return {"eventos": eventos, "stats": tabla_stats(sl, sv)}
 
 
+def remates_resumen(codigo, evento_id):
+    """Remates por jugador (summary de ESPN): {'L': [[nombre, al_arco, tiros]], 'V': [...]} solo con quien tiro al arco."""
+    req = urllib.request.Request(ESPN_RESUMEN.format(codigo, evento_id), headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        js = json.loads(r.read().decode("utf-8"))
+    rem = {"L": [], "V": []}
+    visto = False
+    for ro in js.get("rosters") or []:
+        lado = "V" if ro.get("homeAway") == "away" else "L"
+        for x in ro.get("roster") or []:
+            st = {s.get("name"): s.get("value") for s in (x.get("stats") or []) if isinstance(s, dict)}
+            if "shotsOnTarget" in st or "totalShots" in st:
+                visto = True
+            try:
+                a = int(float(st.get("shotsOnTarget") or 0))
+                t = int(float(st.get("totalShots") or 0))
+            except Exception:
+                continue
+            nombre = (x.get("athlete") or {}).get("displayName", "")
+            if a > 0 and nombre:
+                rem[lado].append([nombre, a, max(t, a)])
+    for k in rem:
+        rem[k].sort(key=lambda z: (-z[1], -z[2]))
+    return rem, visto
+
+
+def _remates_dia(dia, maximo):
+    """Agrega 'remates' al detalle de los partidos terminados de ESPN. Devuelve cuantos cambiaron."""
+    n = 0
+    for p in dia.get("partidos", []):
+        if n >= maximo:
+            break
+        det = p.get("detalle")
+        esp = p.get("espn")
+        if p.get("estado_partido") not in FINAL or not isinstance(det, dict) or not esp or "remates" in det or p.get("rem_int", 0) >= 3:
+            continue
+        try:
+            rem, visto = remates_resumen(esp["liga"], esp["id"])
+        except Exception as ex:
+            p["rem_int"] = p.get("rem_int", 0) + 1
+            print("Aviso remates", esp, ex)
+            n += 1
+            continue
+        if rem["L"] or rem["V"]:
+            det["remates"] = rem
+        else:
+            p["rem_int"] = p.get("rem_int", 0) + 1
+            if p["rem_int"] >= 3 or visto:        # sin remates al arco (0-0 o sin datos): no volver a preguntar
+                det["remates"] = rem
+        n += 1
+    return n
+
+
+def agregar_remates(dia, ahora):
+    """Quien remata al arco: hoy y ayer. Maximo 25 consultas a ESPN por corrida."""
+    total = _remates_dia(dia, 25)
+    ayer = (ahora - timedelta(days=1)).strftime("%Y-%m-%d")
+    ruta = f"dias/{ayer}.json"
+    d2 = cargar(ruta, None)
+    if d2 and total < 25:
+        c = _remates_dia(d2, 25 - total)
+        if c:
+            guardar(ruta, d2, ascii_=False)
+    if total:
+        print(f"Remates: {total} partidos revisados hoy")
+    return total
+
+
 def pedir_liga(codigo, fechas):
     eventos = []
     for f in fechas:
@@ -829,6 +897,10 @@ def main():
     otros += videos(dia, vivo, ahora)              # goles y resumen en video
     otros += highlightly(dia, vivo, ahora)        # segunda fuente: las dos se turnan
     otros += cerrar_atascados(dia, hoy, ahora)
+    try:
+        otros += agregar_remates(dia, ahora)       # quien remata al arco (por jugador)
+    except Exception as ex:
+        print("Aviso remates", ex)
     try:
         corregir_ayer(ahora)
         corregir_ayer(ahora, 2)
