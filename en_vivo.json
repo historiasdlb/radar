@@ -194,14 +194,14 @@
    "gv": 0
   },
   "949326749": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 2,
    "gv": 1
   },
   "950626013": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
@@ -212,7 +212,7 @@
    "gv": 1
   },
   "974437130": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 1
@@ -230,19 +230,19 @@
    "gv": 1
   },
   "944498424": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 1
   },
   "956453176": {
    "estado": "LIVE",
-   "minuto": 88,
+   "minuto": "90+",
    "gl": 0,
    "gv": 3
   },
   "951161032": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": 83,
    "gl": 0,
    "gv": 1
@@ -254,7 +254,7 @@
    "gv": 2
   },
   "927529534": {
-   "estado": "LIVE",
+   "estado": "FT",
    "minuto": "90+",
    "gl": 1,
    "gv": 2
@@ -315,39 +315,45 @@
   },
   "902691650": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
    "gl": 0,
    "gv": 1
   },
   "908086343": {
    "estado": "LIVE",
-   "minuto": 23,
+   "minuto": 27,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "980734736": {
    "estado": "LIVE",
-   "minuto": 26,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "926638999": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 30,
    "gl": 0,
    "gv": 0
   },
   "965683009": {
    "estado": "LIVE",
-   "minuto": 22,
+   "minuto": 27,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "900115583": {
    "estado": "LIVE",
-   "minuto": 25,
+   "minuto": 29,
    "gl": 0,
    "gv": 1
+  },
+  "940430398": {
+   "estado": "LIVE",
+   "minuto": 1,
+   "gl": 0,
+   "gv": 0
   }
  },
  "extras": {
@@ -355,24 +361,24 @@
  },
  "hl": {
   "dia": "2026-12-27",
-  "usadas": 43,
-  "ultima": "2026-12-27T09:40:17.640997-05:00",
+  "usadas": 45,
+  "ultima": "2026-12-27T10:00:23.308027-05:00",
   "paginas": 2,
-  "quedan": 47
+  "quedan": 45
  },
  "videos": {
   "hoy": "2026-12-27T08:25:16.204253-05:00",
   "ayer": true
  },
- "actualizado": "09:55",
+ "actualizado": "10:00",
  "ss": {
-  "ultima": "2026-12-27T09:55:17.203389-05:00",
-  "leidos": 102
+  "ultima": "2026-12-27T10:00:23.308027-05:00",
+  "leidos": 109
  },
  "api": {
   "dia": "2026-12-27",
-  "usadas": 22,
-  "ultima": "2026-12-27T09:45:22.497822-05:00",
+  "usadas": 23,
+  "ultima": "2026-12-27T10:00:23.308027-05:00",
   "quedan": 99
  },
  "cuotas": {
