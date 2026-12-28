@@ -57,12 +57,12 @@
   },
   "933999960": {
    "estado": "LIVE",
-   "minuto": 73,
+   "minuto": 77,
    "gl": 0,
    "gv": 1
   },
   "977142970": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 0,
    "gv": 0
@@ -83,10 +83,10 @@
   "ayer": true
  },
  "ss": {
-  "ultima": "2026-12-28T06:30:19.823161-05:00",
+  "ultima": "2026-12-28T06:35:16.028768-05:00",
   "leidos": 30
  },
- "actualizado": "06:30",
+ "actualizado": "06:35",
  "api": {
   "dia": "2026-12-28",
   "usadas": 15,
