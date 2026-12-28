@@ -14,7 +14,7 @@
 import json, os, re, unicodedata, urllib.request
 from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
-from actualizar import gana
+from actualizar import gana, sin_picks_repetidos, sin_repetidos
 from cuotas import cuotas
 from extras import extras
 
@@ -349,7 +349,7 @@ def cerrar_historial(dia, hoy):
         g = sum(1 for h in cerrados if h["estado"] == "ganado")
         hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
                            "acierto": round(g / len(cerrados), 3) if cerrados else 0}
-        guardar("historial.json", hist)
+        hist["picks"] = sin_picks_repetidos(hist["picks"]); guardar("historial.json", hist)
         print("Aciertos actualizados en historial.json")
 
 
@@ -875,7 +875,7 @@ def corregir_ayer(ahora, atras=1):
         cerr = [h for h in hist["picks"] if h["estado"] in ("ganado", "perdido")]
         g = sum(1 for h in cerr if h["estado"] == "ganado")
         hist["resumen"] = {"ganados": g, "perdidos": len(cerr) - g, "acierto": round(g / len(cerr), 3) if cerr else 0}
-        guardar("historial.json", hist)
+        hist["picks"] = sin_picks_repetidos(hist["picks"]); guardar("historial.json", hist)
         print(f"Ayer: {cambios} partidos verificados con ESPN")
     return 0
 

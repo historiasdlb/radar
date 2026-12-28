@@ -645,10 +645,43 @@ def destacados(partidos):
     return pick_dia, combinada
 
 
+def sin_repetidos(lista):
+    """Un mismo partido (mismo id) puede llegar dos veces con horas distintas: se deja una sola copia.
+    Gana la que ya empezo o termino; si ninguna, la de hora mas tarde (la reprogramada)."""
+    mejor, orden = {}, []
+    for p in lista:
+        pid = p.get("id")
+        if pid not in mejor:
+            mejor[pid] = p
+            orden.append(pid)
+            continue
+        o = mejor[pid]
+        pe, oe = p.get("estado_partido") not in SIN_EMPEZAR, o.get("estado_partido") not in SIN_EMPEZAR
+        if (pe, p.get("hora", "")) > (oe, o.get("hora", "")):
+            mejor[pid] = p
+    return [mejor[i] for i in orden]
+
+
+def sin_picks_repetidos(picks):
+    """Historial: un solo pick por (fecha, id). Se queda el ya resuelto; si hay varios, el de hora mas tarde."""
+    mejor, orden = {}, []
+    for h in picks:
+        k = (h["fecha"], h["id"])
+        if k not in mejor:
+            mejor[k] = h
+            orden.append(k)
+            continue
+        o = mejor[k]
+        if ((h["estado"] != "pendiente"), h.get("hora", "")) > ((o["estado"] != "pendiente"), o.get("hora", "")):
+            mejor[k] = h
+    return [mejor[k] for k in orden]
+
+
 def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
     congelado = bool(anterior and anterior.get("congelado"))
     previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
     partidos = []
+    registros = sin_repetidos(registros)
     for p in registros:
         enriquecer(p, LIGAS_T)
         viejo = previos.get(p["id"]) or {}
@@ -745,7 +778,7 @@ def resumir_historial(hist):
     g = sum(1 for h in cerrados if h["estado"] == "ganado")
     hist["resumen"] = {"ganados": g, "perdidos": len(cerrados) - g,
                        "acierto": round(g / len(cerrados), 3) if cerrados else 0}
-    hist["picks"] = hist["picks"][-1000:]
+    hist["picks"] = sin_picks_repetidos(hist["picks"])[-1000:]
     return hist
 
 
