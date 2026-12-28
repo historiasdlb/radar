@@ -567,15 +567,15 @@
   },
   "911006691": {
    "estado": "LIVE",
-   "minuto": 18,
+   "minuto": 22,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "481885352": {
    "estado": "LIVE",
-   "minuto": 17,
+   "minuto": 22,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -593,10 +593,10 @@
   "ayer": true
  },
  "ss": {
-  "ultima": "2026-12-28T16:05:18.185909-05:00",
+  "ultima": "2026-12-28T16:10:17.041674-05:00",
   "leidos": 143
  },
- "actualizado": "16:05",
+ "actualizado": "16:10",
  "api": {
   "dia": "2026-12-28",
   "usadas": 53,
