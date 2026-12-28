@@ -179,7 +179,7 @@ def main():
     for p in picks:                      # congela y anota en el historial (una sola vez por partido)
         if p["id"] not in ya:
             hist["picks"].append({"fecha": hoy, "id": p["id"], "partido": p["partido"], "liga": LIGA,
-                                  "mercado": p["mercado"], "texto": p["texto"], "prob": p["prob"],
+                                  "mercado": p["mercado"], "texto": p["texto"], "prob": p["prob"], "hora": p["hora"],
                                   "estado": "pendiente", "marcador": "", "linea": p["linea"], "total": p["total"]})
     g = sum(1 for h in hist["picks"] if h["estado"] == "ganado")
     c_ = sum(1 for h in hist["picks"] if h["estado"] in ("ganado", "perdido"))
