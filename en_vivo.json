@@ -63,7 +63,13 @@
   },
   "977142970": {
    "estado": "LIVE",
-   "minuto": 60,
+   "minuto": 65,
+   "gl": 0,
+   "gv": 0
+  },
+  "919693830": {
+   "estado": "LIVE",
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -83,10 +89,10 @@
   "ayer": true
  },
  "ss": {
-  "ultima": "2026-12-28T07:00:24.541747-05:00",
-  "leidos": 30
+  "ultima": "2026-12-28T07:05:16.835431-05:00",
+  "leidos": 32
  },
- "actualizado": "07:00",
+ "actualizado": "07:05",
  "api": {
   "dia": "2026-12-28",
   "usadas": 17,
