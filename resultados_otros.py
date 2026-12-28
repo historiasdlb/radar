@@ -89,6 +89,7 @@ def correr(dep, c, ahora):
     pj = fb.cargar(c["picks"], None) or {"fecha": hoy, "pick_dia": None, "picks": []}
     por_hist = {str(h["id"]): h for h in hist["picks"]}
     visibles = {str(p["id"]) for p in pj.get("picks", [])}
+    antes = json.dumps(pj.get("picks", []), sort_keys=True)
     nuevos = list(pj.get("picks", []))
     for h in hist["picks"]:
         if str(h["id"]) in visibles:
@@ -102,7 +103,7 @@ def correr(dep, c, ahora):
             p["marcador"] = h.get("marcador", "")
         p["en_juego"] = str(p["id"]) in en_juego
     nuevos.sort(key=lambda x: (x.get("fecha", ""), x.get("hora", "")))
-    if nuevos != pj.get("picks"):
+    if json.dumps(nuevos, sort_keys=True) != antes:
         pj["picks"] = nuevos
         pj["actualizado"] = ahora.strftime("%Y-%m-%d %H:%M")
         fb.guardar(c["picks"], pj)
