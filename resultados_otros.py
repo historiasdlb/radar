@@ -52,6 +52,7 @@ def correr(dep, c, ahora):
                 return
             for x in d.get("events", []):
                 eventos[str(x["id"])] = x
+    print(dep, "picks activos:", len(activos), "partidos ESPN:", len(eventos))
     en_juego, cambios = set(), 0
     for h in activos:
         e = eventos.get(str(h["id"]))
@@ -107,6 +108,7 @@ def correr(dep, c, ahora):
         pj["picks"] = nuevos
         pj["actualizado"] = ahora.strftime("%Y-%m-%d %H:%M")
         fb.guardar(c["picks"], pj)
+        print(dep, "picks guardados:", len(nuevos))
 
 
 def main():
