@@ -21,25 +21,31 @@
   },
   "907499130": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 52,
    "gl": 1,
    "gv": 1
   },
   "964829460": {
    "estado": "LIVE",
-   "minuto": 47,
+   "minuto": 52,
    "gl": 1,
    "gv": 1
   },
   "939509651": {
    "estado": "LIVE",
-   "minuto": 35,
+   "minuto": 40,
    "gl": 2,
    "gv": 0
   },
   "922183402": {
    "estado": "LIVE",
-   "minuto": 30,
+   "minuto": 35,
+   "gl": 0,
+   "gv": 0
+  },
+  "914813478": {
+   "estado": "LIVE",
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -57,9 +63,9 @@
  "videos": {
   "hoy": "2026-12-30T02:50:16.828709-05:00"
  },
- "actualizado": "03:35",
+ "actualizado": "03:40",
  "ss": {
-  "ultima": "2026-12-30T03:35:18.112207-05:00",
+  "ultima": "2026-12-30T03:40:20.765745-05:00",
   "leidos": 6
  },
  "api": {
