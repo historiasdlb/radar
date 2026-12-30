@@ -2,7 +2,7 @@
  "fecha": "2027-01-03",
  "estado": "proximo",
  "congelado": true,
- "actualizado": "2026-12-29 22:00",
+ "actualizado": "2026-12-30 00:07",
  "pick_dia": {
   "mercado": "O15",
   "texto": "Más de 1.5 goles",
@@ -140,6 +140,40 @@
     "cuota": 1.28
    },
    "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 923628974,
+   "liga": "Rural Football Super League",
+   "pais": "China",
+   "liga_id": 971884,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "00:30",
+   "local": "Dali Village",
+   "visita": "Lingpei Village",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/2ab9edc5f7a0baf504b70adf08bbb91c.png",
+   "escudo_visita": "",
+   "logo_liga": "https://img.thesports.com/football/competition/720805b4f513c246bd3d74dd4bad3139.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 3,
+   "stats_local": {
+    "pos": 3,
+    "pj": 10,
+    "pg": 6,
+    "pe": 2,
+    "pp": 2,
+    "gf": 32,
+    "gc": 11,
+    "pts": 20
+   },
    "imp": 50
   },
   {
@@ -331,6 +365,40 @@
    "imp": 50
   },
   {
+   "id": 939172434,
+   "liga": "Rural Football Super League",
+   "pais": "China",
+   "liga_id": 971884,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "02:30",
+   "local": "Chejiang 1 Village Football Team",
+   "visita": "Kouzhai Village Football Team",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/38da8589f9284a25f976ddfcc41b3eb1.png",
+   "escudo_visita": "https://img.thesports.com/football/team/f10eee47bbdbd90cbf7092f2cf77d7a6.png",
+   "logo_liga": "https://img.thesports.com/football/competition/720805b4f513c246bd3d74dd4bad3139.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 1,
+   "stats_local": {
+    "pos": 1,
+    "pj": 10,
+    "pg": 6,
+    "pe": 4,
+    "pp": 0,
+    "gf": 32,
+    "gc": 12,
+    "pts": 22
+   },
+   "imp": 50
+  },
+  {
    "id": 987712990,
    "liga": "Chinese Hong Kong Premier League",
    "pais": "China",
@@ -516,6 +584,40 @@
     "cuota": 1.2
    },
    "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 934156267,
+   "liga": "Rural Football Super League",
+   "pais": "China",
+   "liga_id": 971884,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "04:30",
+   "local": "Changba Village Football Team",
+   "visita": "Dunren Village",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/c304fb82819f041e471c59f997e3e208.png",
+   "escudo_visita": "",
+   "logo_liga": "https://img.thesports.com/football/competition/720805b4f513c246bd3d74dd4bad3139.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 5,
+   "stats_local": {
+    "pos": 5,
+    "pj": 9,
+    "pg": 3,
+    "pe": 3,
+    "pp": 3,
+    "gf": 14,
+    "gc": 15,
+    "pts": 12
+   },
    "imp": 50
   },
   {
@@ -915,6 +1017,100 @@
      }
     ]
    }
+  },
+  {
+   "id": 902230119,
+   "liga": "Indian League Division 1",
+   "pais": "India",
+   "liga_id": 964947,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "05:30",
+   "local": "Sreenidi Deccan",
+   "visita": "Samaleshwari SC",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/ac0943dbb5e9a5b3efa8fe762e23330e.png",
+   "escudo_visita": "https://img.thesports.com/football/team/e1c7250ad281214eedbb361ba9e35021.png",
+   "logo_liga": "https://img.thesports.com/football/competition/fd3a8019ad4593e751abe7c1fbaab83a.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 1,
+   "stats_local": {
+    "pos": 1,
+    "pj": 8,
+    "pg": 4,
+    "pe": 3,
+    "pp": 1,
+    "gf": 12,
+    "gc": 8,
+    "pts": 15
+   },
+   "pos_visita": 7,
+   "stats_visita": {
+    "pos": 7,
+    "pj": 8,
+    "pg": 3,
+    "pe": 1,
+    "pp": 4,
+    "gf": 13,
+    "gc": 12,
+    "pts": 10
+   },
+   "mercados_modelo": null,
+   "p1": 49,
+   "px": 24,
+   "p2": 26,
+   "xg_local": 1.66,
+   "xg_visita": 1.15,
+   "mercados": {
+    "1": 0.493,
+    "X": 0.243,
+    "2": 0.264,
+    "O15": 0.771,
+    "O25": 0.533,
+    "BTTS_SI": 0.553,
+    "1X": 0.736,
+    "X2": 0.507,
+    "U25": 0.467,
+    "U35": 0.69,
+    "BTTS_NO": 0.447
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.115
+    ],
+    [
+     "1-0",
+     0.1
+    ],
+    [
+     "2-1",
+     0.095
+    ],
+    [
+     "2-0",
+     0.083
+    ],
+    [
+     "0-1",
+     0.069
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.771,
+    "prob_aj": 0.768,
+    "cuota": 1.3
+   },
+   "consejo": "",
+   "imp": 50
   },
   {
    "id": 935280787,
@@ -2645,6 +2841,288 @@
    "imp": 117
   },
   {
+   "id": 940940982,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "06:30",
+   "local": "Lumezzane",
+   "visita": "A.C. Ospitaletto",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/a48363f04652d3004815bb7f89d66409.png",
+   "escudo_visita": "https://img.thesports.com/football/team/46587030007c510e93e1cf5e0ed65fcc.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 15,
+   "stats_local": {
+    "pos": 15,
+    "pj": 19,
+    "pg": 4,
+    "pe": 7,
+    "pp": 8,
+    "gf": 20,
+    "gc": 26,
+    "pts": 19
+   },
+   "pos_visita": 4,
+   "stats_visita": {
+    "pos": 4,
+    "pj": 19,
+    "pg": 9,
+    "pe": 5,
+    "pp": 5,
+    "gf": 25,
+    "gc": 17,
+    "pts": 32
+   },
+   "mercados_modelo": null,
+   "p1": 27,
+   "px": 29,
+   "p2": 44,
+   "xg_local": 0.91,
+   "xg_visita": 1.24,
+   "mercados": {
+    "1": 0.272,
+    "X": 0.29,
+    "2": 0.438,
+    "O15": 0.633,
+    "O25": 0.364,
+    "BTTS_SI": 0.425,
+    "1X": 0.562,
+    "X2": 0.728,
+    "U25": 0.636,
+    "U35": 0.829,
+    "BTTS_NO": 0.575
+   },
+   "marcadores": [
+    [
+     "0-1",
+     0.144
+    ],
+    [
+     "1-1",
+     0.131
+    ],
+    [
+     "0-0",
+     0.116
+    ],
+    [
+     "1-0",
+     0.106
+    ],
+    [
+     "0-2",
+     0.09
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.829,
+    "prob_aj": 0.854,
+    "cuota": 1.21
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 957542530,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "06:30",
+   "local": "Cavese",
+   "visita": "Bari",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/ab5027d7dc3499f8013da1458af8cd6d.png",
+   "escudo_visita": "https://img.thesports.com/football/team/98861a6c67fd73d282b5c74a86515165.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 13,
+   "stats_local": {
+    "pos": 13,
+    "pj": 19,
+    "pg": 5,
+    "pe": 8,
+    "pp": 6,
+    "gf": 29,
+    "gc": 28,
+    "pts": 23
+   },
+   "pos_visita": 3,
+   "stats_visita": {
+    "pos": 3,
+    "pj": 19,
+    "pg": 8,
+    "pe": 8,
+    "pp": 3,
+    "gf": 26,
+    "gc": 17,
+    "pts": 32
+   },
+   "mercados_modelo": null,
+   "p1": 34,
+   "px": 26,
+   "p2": 40,
+   "xg_local": 1.22,
+   "xg_visita": 1.36,
+   "mercados": {
+    "1": 0.335,
+    "X": 0.264,
+    "2": 0.401,
+    "O15": 0.729,
+    "O25": 0.477,
+    "BTTS_SI": 0.524,
+    "1X": 0.599,
+    "X2": 0.665,
+    "U25": 0.523,
+    "U35": 0.74,
+    "BTTS_NO": 0.476
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.126
+    ],
+    [
+     "0-1",
+     0.103
+    ],
+    [
+     "1-0",
+     0.092
+    ],
+    [
+     "1-2",
+     0.085
+    ],
+    [
+     "2-1",
+     0.077
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.74,
+    "prob_aj": 0.762,
+    "cuota": 1.35
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 984814748,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "06:30",
+   "local": "Foggia",
+   "visita": "Crotone",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/0c8992ef652d337521dbbdf03dd7a97b.png",
+   "escudo_visita": "https://img.thesports.com/football/team/7c5cce66897399f1ddb0c9cba7b56c93.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 18,
+   "stats_local": {
+    "pos": 18,
+    "pj": 19,
+    "pg": 5,
+    "pe": 3,
+    "pp": 11,
+    "gf": 18,
+    "gc": 28,
+    "pts": 18
+   },
+   "pos_visita": 20,
+   "stats_visita": {
+    "pos": 20,
+    "pj": 19,
+    "pg": 2,
+    "pe": 5,
+    "pp": 12,
+    "gf": 18,
+    "gc": 29,
+    "pts": 5
+   },
+   "mercados_modelo": null,
+   "p1": 42,
+   "px": 28,
+   "p2": 30,
+   "xg_local": 1.28,
+   "xg_visita": 1.03,
+   "mercados": {
+    "1": 0.421,
+    "X": 0.28,
+    "2": 0.298,
+    "O15": 0.671,
+    "O25": 0.407,
+    "BTTS_SI": 0.464,
+    "1X": 0.702,
+    "X2": 0.579,
+    "U25": 0.593,
+    "U35": 0.797,
+    "BTTS_NO": 0.536
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.131
+    ],
+    [
+     "1-0",
+     0.127
+    ],
+    [
+     "0-1",
+     0.102
+    ],
+    [
+     "0-0",
+     0.099
+    ],
+    [
+     "2-1",
+     0.084
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.797,
+    "prob_aj": 0.821,
+    "cuota": 1.25
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
    "id": 906560955,
    "liga": "Spanish Tercera División RFEF",
    "pais": "Spain",
@@ -2736,6 +3214,40 @@
     "cuota": 1.2
    },
    "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 983033879,
+   "liga": "Rural Football Super League",
+   "pais": "China",
+   "liga_id": 971884,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "06:30",
+   "local": "Lianfeng Village Football Team",
+   "visita": "Xiaodanjiang Miao Village",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/eb4ac75894f5dc2a53eebf4280576266.png",
+   "escudo_visita": "",
+   "logo_liga": "https://img.thesports.com/football/competition/720805b4f513c246bd3d74dd4bad3139.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 8,
+   "stats_local": {
+    "pos": 8,
+    "pj": 9,
+    "pg": 2,
+    "pe": 0,
+    "pp": 7,
+    "gf": 14,
+    "gc": 28,
+    "pts": 6
+   },
    "imp": 50
   },
   {
@@ -3233,6 +3745,476 @@
    "imp": 50
   },
   {
+   "id": 927441438,
+   "liga": "Malawi Premier League",
+   "pais": "Malawi",
+   "liga_id": 966501,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:30",
+   "local": "Red Lions FC",
+   "visita": "Mafco",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/a7645f6ab7fc0c6f029f74426f52cdba.jpg",
+   "escudo_visita": "https://img.thesports.com/football/team/46716f9e06499e7f15f097456f6bd6e9.png",
+   "logo_liga": "https://img.thesports.com/football/competition/279315fd347457d5f08e079e9e0097e4.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 10,
+   "stats_local": {
+    "pos": 10,
+    "pj": 24,
+    "pg": 7,
+    "pe": 8,
+    "pp": 9,
+    "gf": 19,
+    "gc": 21,
+    "pts": 29
+   },
+   "pos_visita": 12,
+   "stats_visita": {
+    "pos": 12,
+    "pj": 24,
+    "pg": 7,
+    "pe": 6,
+    "pp": 11,
+    "gf": 22,
+    "gc": 30,
+    "pts": 27
+   },
+   "mercados_modelo": null,
+   "p1": 43,
+   "px": 32,
+   "p2": 25,
+   "xg_local": 1.08,
+   "xg_visita": 0.75,
+   "mercados": {
+    "1": 0.43,
+    "X": 0.319,
+    "2": 0.251,
+    "O15": 0.546,
+    "O25": 0.277,
+    "BTTS_SI": 0.348,
+    "1X": 0.749,
+    "X2": 0.57,
+    "U25": 0.723,
+    "U35": 0.886,
+    "BTTS_NO": 0.652
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.173
+    ],
+    [
+     "0-0",
+     0.16
+    ],
+    [
+     "1-1",
+     0.13
+    ],
+    [
+     "0-1",
+     0.12
+    ],
+    [
+     "2-0",
+     0.094
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "Red Lions FC o empate",
+    "prob": 0.749,
+    "prob_aj": 0.72,
+    "cuota": 1.34
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 914031866,
+   "liga": "Malawi Premier League",
+   "pais": "Malawi",
+   "liga_id": 966501,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:30",
+   "local": "Mitundu Baptist FC",
+   "visita": "Creck SC",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/1ed8f0d30a8354c3ea82f2eab0a11fb0.png",
+   "escudo_visita": "https://img.thesports.com/football/team/7d3ee005b4942baccfae1965a4eeb57b.png",
+   "logo_liga": "https://img.thesports.com/football/competition/279315fd347457d5f08e079e9e0097e4.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 6,
+   "stats_local": {
+    "pos": 6,
+    "pj": 24,
+    "pg": 7,
+    "pe": 11,
+    "pp": 6,
+    "gf": 21,
+    "gc": 22,
+    "pts": 32
+   },
+   "pos_visita": 13,
+   "stats_visita": {
+    "pos": 13,
+    "pj": 24,
+    "pg": 6,
+    "pe": 7,
+    "pp": 11,
+    "gf": 20,
+    "gc": 25,
+    "pts": 25
+   },
+   "mercados_modelo": null,
+   "p1": 41,
+   "px": 33,
+   "p2": 25,
+   "xg_local": 1.01,
+   "xg_visita": 0.72,
+   "mercados": {
+    "1": 0.414,
+    "X": 0.332,
+    "2": 0.254,
+    "O15": 0.516,
+    "O25": 0.251,
+    "BTTS_SI": 0.326,
+    "1X": 0.746,
+    "X2": 0.586,
+    "U25": 0.749,
+    "U35": 0.902,
+    "BTTS_NO": 0.674
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.179
+    ],
+    [
+     "0-0",
+     0.177
+    ],
+    [
+     "1-1",
+     0.129
+    ],
+    [
+     "0-1",
+     0.128
+    ],
+    [
+     "2-0",
+     0.09
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "Mitundu Baptist FC o empate",
+    "prob": 0.746,
+    "prob_aj": 0.717,
+    "cuota": 1.34
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 917465566,
+   "liga": "Malawi Premier League",
+   "pais": "Malawi",
+   "liga_id": 966501,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:30",
+   "local": "Big Bullets FC",
+   "visita": "Ekhaya FC",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/2e85478eec8ec418312ea7c1f12b41ba.png",
+   "escudo_visita": "https://img.thesports.com/football/team/34c281094b05b39e1589d5f936ef496e.png",
+   "logo_liga": "https://img.thesports.com/football/competition/279315fd347457d5f08e079e9e0097e4.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 1,
+   "stats_local": {
+    "pos": 1,
+    "pj": 24,
+    "pg": 15,
+    "pe": 8,
+    "pp": 1,
+    "gf": 35,
+    "gc": 12,
+    "pts": 53
+   },
+   "pos_visita": 5,
+   "stats_visita": {
+    "pos": 5,
+    "pj": 24,
+    "pg": 9,
+    "pe": 9,
+    "pp": 6,
+    "gf": 25,
+    "gc": 19,
+    "pts": 36
+   },
+   "mercados_modelo": null,
+   "p1": 54,
+   "px": 30,
+   "p2": 16,
+   "xg_local": 1.24,
+   "xg_visita": 0.54,
+   "mercados": {
+    "1": 0.536,
+    "X": 0.302,
+    "2": 0.162,
+    "O15": 0.531,
+    "O25": 0.264,
+    "BTTS_SI": 0.297,
+    "1X": 0.838,
+    "X2": 0.464,
+    "U25": 0.736,
+    "U35": 0.894,
+    "BTTS_NO": 0.703
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.209
+    ],
+    [
+     "0-0",
+     0.169
+    ],
+    [
+     "2-0",
+     0.13
+    ],
+    [
+     "1-1",
+     0.113
+    ],
+    [
+     "0-1",
+     0.091
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "Big Bullets FC o empate",
+    "prob": 0.838,
+    "prob_aj": 0.805,
+    "cuota": 1.19
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 977566176,
+   "liga": "Malawi Premier League",
+   "pais": "Malawi",
+   "liga_id": 966501,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:30",
+   "local": "Chitipa United",
+   "visita": "Dedza Dynamos",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/c9102af1aa6408cc338f6320f14fe2a2.png",
+   "escudo_visita": "https://img.thesports.com/football/team/24c5ae77bfd4d3b388217c4b434c53fb.png",
+   "logo_liga": "https://img.thesports.com/football/competition/279315fd347457d5f08e079e9e0097e4.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 7,
+   "stats_local": {
+    "pos": 7,
+    "pj": 24,
+    "pg": 8,
+    "pe": 7,
+    "pp": 9,
+    "gf": 15,
+    "gc": 24,
+    "pts": 31
+   },
+   "pos_visita": 14,
+   "stats_visita": {
+    "pos": 14,
+    "pj": 24,
+    "pg": 5,
+    "pe": 9,
+    "pp": 10,
+    "gf": 18,
+    "gc": 30,
+    "pts": 24
+   },
+   "mercados_modelo": null,
+   "p1": 38,
+   "px": 35,
+   "p2": 27,
+   "xg_local": 0.9,
+   "xg_visita": 0.71,
+   "mercados": {
+    "1": 0.379,
+    "X": 0.35,
+    "2": 0.271,
+    "O15": 0.478,
+    "O25": 0.219,
+    "BTTS_SI": 0.302,
+    "1X": 0.729,
+    "X2": 0.621,
+    "U25": 0.781,
+    "U35": 0.92,
+    "BTTS_NO": 0.698
+   },
+   "marcadores": [
+    [
+     "0-0",
+     0.2
+    ],
+    [
+     "1-0",
+     0.18
+    ],
+    [
+     "0-1",
+     0.142
+    ],
+    [
+     "1-1",
+     0.128
+    ],
+    [
+     "2-0",
+     0.081
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "Chitipa United o empate",
+    "prob": 0.729,
+    "prob_aj": 0.701,
+    "cuota": 1.37
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 966901335,
+   "liga": "Malawi Premier League",
+   "pais": "Malawi",
+   "liga_id": 966501,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:30",
+   "local": "Masters Security",
+   "visita": "Moyale Barracks",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/59e156f8c439ef011cdb797571223ac5.png",
+   "escudo_visita": "https://img.thesports.com/football/team/a971cecb4f266459fad9643ab3f6495c.png",
+   "logo_liga": "https://img.thesports.com/football/competition/279315fd347457d5f08e079e9e0097e4.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 8,
+   "stats_local": {
+    "pos": 8,
+    "pj": 24,
+    "pg": 8,
+    "pe": 6,
+    "pp": 10,
+    "gf": 27,
+    "gc": 29,
+    "pts": 30
+   },
+   "pos_visita": 11,
+   "stats_visita": {
+    "pos": 11,
+    "pj": 24,
+    "pg": 6,
+    "pe": 9,
+    "pp": 9,
+    "gf": 25,
+    "gc": 30,
+    "pts": 27
+   },
+   "mercados_modelo": null,
+   "p1": 45,
+   "px": 26,
+   "p2": 29,
+   "xg_local": 1.44,
+   "xg_visita": 1.09,
+   "mercados": {
+    "1": 0.451,
+    "X": 0.263,
+    "2": 0.286,
+    "O15": 0.719,
+    "O25": 0.464,
+    "BTTS_SI": 0.506,
+    "1X": 0.714,
+    "X2": 0.549,
+    "U25": 0.536,
+    "U35": 0.751,
+    "BTTS_NO": 0.494
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.125
+    ],
+    [
+     "1-0",
+     0.115
+    ],
+    [
+     "2-1",
+     0.09
+    ],
+    [
+     "0-1",
+     0.087
+    ],
+    [
+     "2-0",
+     0.083
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.751,
+    "prob_aj": 0.774,
+    "cuota": 1.33
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
    "id": 953268657,
    "liga": "Ethiopia Premier League",
    "pais": "Ethiopia",
@@ -3322,6 +4304,100 @@
     "prob": 0.839,
     "prob_aj": 0.83,
     "cuota": 1.19
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 929091679,
+   "liga": "United Arab Emirates Division 1 Group A",
+   "pais": "United Arab Emirates",
+   "liga_id": 969271,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:50",
+   "local": "Al-Jazira Al-Hamra",
+   "visita": "Ahli Al-Fujirah",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/44a360ab3a69a834f2d5732c5b338a18.png",
+   "escudo_visita": "https://img.thesports.com/football/team/d20e05eaa26e170108d9d29c7b48504e.png",
+   "logo_liga": "https://img.thesports.com/football/competition/684a3d03405f1e1f3db1a06088745316.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 13,
+   "stats_local": {
+    "pos": 13,
+    "pj": 14,
+    "pg": 2,
+    "pe": 6,
+    "pp": 6,
+    "gf": 14,
+    "gc": 27,
+    "pts": 12
+   },
+   "pos_visita": 4,
+   "stats_visita": {
+    "pos": 4,
+    "pj": 14,
+    "pg": 9,
+    "pe": 0,
+    "pp": 5,
+    "gf": 30,
+    "gc": 21,
+    "pts": 27
+   },
+   "mercados_modelo": null,
+   "p1": 21,
+   "px": 20,
+   "p2": 58,
+   "xg_local": 1.25,
+   "xg_visita": 2.18,
+   "mercados": {
+    "1": 0.212,
+    "X": 0.202,
+    "2": 0.585,
+    "O15": 0.856,
+    "O25": 0.666,
+    "BTTS_SI": 0.633,
+    "1X": 0.415,
+    "X2": 0.787,
+    "U25": 0.334,
+    "U35": 0.552,
+    "BTTS_NO": 0.367
+   },
+   "marcadores": [
+    [
+     "1-2",
+     0.096
+    ],
+    [
+     "1-1",
+     0.088
+    ],
+    [
+     "0-2",
+     0.077
+    ],
+    [
+     "0-1",
+     0.071
+    ],
+    [
+     "1-3",
+     0.07
+    ]
+   ],
+   "pick": {
+    "mercado": "X2",
+    "texto": "Ahli Al-Fujirah o empate",
+    "prob": 0.787,
+    "prob_aj": 0.778,
+    "cuota": 1.27
    },
    "consejo": "",
    "imp": 50
@@ -3510,6 +4586,194 @@
     "prob": 0.771,
     "prob_aj": 0.794,
     "cuota": 1.3
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 913995301,
+   "liga": "United Arab Emirates Division 1 Group A",
+   "pais": "United Arab Emirates",
+   "liga_id": 969271,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:55",
+   "local": "Al Arabi(UAE)",
+   "visita": "FC Palm City",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/85e4815a287ffb7dae9cb3235c13de47.png",
+   "escudo_visita": "https://img.thesports.com/football/team/d2129e7108ad0e0482d9b9c078aec0cf.png",
+   "logo_liga": "https://img.thesports.com/football/competition/684a3d03405f1e1f3db1a06088745316.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 1,
+   "stats_local": {
+    "pos": 1,
+    "pj": 14,
+    "pg": 10,
+    "pe": 2,
+    "pp": 2,
+    "gf": 34,
+    "gc": 15,
+    "pts": 32
+   },
+   "pos_visita": 6,
+   "stats_visita": {
+    "pos": 6,
+    "pj": 14,
+    "pg": 8,
+    "pe": 1,
+    "pp": 5,
+    "gf": 26,
+    "gc": 25,
+    "pts": 25
+   },
+   "mercados_modelo": null,
+   "p1": 68,
+   "px": 16,
+   "p2": 15,
+   "xg_local": 2.74,
+   "xg_visita": 1.27,
+   "mercados": {
+    "1": 0.681,
+    "X": 0.163,
+    "2": 0.154,
+    "O15": 0.907,
+    "O25": 0.761,
+    "BTTS_SI": 0.671,
+    "1X": 0.844,
+    "X2": 0.317,
+    "U25": 0.239,
+    "U35": 0.434,
+    "BTTS_NO": 0.329
+   },
+   "marcadores": [
+    [
+     "2-1",
+     0.086
+    ],
+    [
+     "3-1",
+     0.079
+    ],
+    [
+     "2-0",
+     0.068
+    ],
+    [
+     "1-1",
+     0.063
+    ],
+    [
+     "3-0",
+     0.062
+    ]
+   ],
+   "pick": {
+    "mercado": "1",
+    "texto": "Gana Al Arabi(UAE)",
+    "prob": 0.681,
+    "prob_aj": 0.751,
+    "cuota": 1.47
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 962278505,
+   "liga": "United Arab Emirates Division 1 Group A",
+   "pais": "United Arab Emirates",
+   "liga_id": 969271,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "07:55",
+   "local": "Al-Hamriyah",
+   "visita": "Dibba Al-Hisn",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/0c59a7ee212419337f22448dca90fc6e.png",
+   "escudo_visita": "https://img.thesports.com/football/team/e9cf8181898518696cc75b1fa3a34b76.png",
+   "logo_liga": "https://img.thesports.com/football/competition/684a3d03405f1e1f3db1a06088745316.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 11,
+   "stats_local": {
+    "pos": 11,
+    "pj": 14,
+    "pg": 4,
+    "pe": 4,
+    "pp": 6,
+    "gf": 14,
+    "gc": 21,
+    "pts": 16
+   },
+   "pos_visita": 7,
+   "stats_visita": {
+    "pos": 7,
+    "pj": 14,
+    "pg": 6,
+    "pe": 5,
+    "pp": 3,
+    "gf": 27,
+    "gc": 18,
+    "pts": 23
+   },
+   "mercados_modelo": null,
+   "p1": 26,
+   "px": 24,
+   "p2": 50,
+   "xg_local": 1.11,
+   "xg_visita": 1.65,
+   "mercados": {
+    "1": 0.256,
+    "X": 0.244,
+    "2": 0.5,
+    "O15": 0.762,
+    "O25": 0.521,
+    "BTTS_SI": 0.542,
+    "1X": 0.5,
+    "X2": 0.744,
+    "U25": 0.479,
+    "U35": 0.701,
+    "BTTS_NO": 0.458
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.116
+    ],
+    [
+     "0-1",
+     0.104
+    ],
+    [
+     "1-2",
+     0.096
+    ],
+    [
+     "0-2",
+     0.086
+    ],
+    [
+     "1-0",
+     0.07
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.762,
+    "prob_aj": 0.828,
+    "cuota": 1.31
    },
    "consejo": "",
    "imp": 50
@@ -3927,6 +5191,382 @@
    "imp": 50
   },
   {
+   "id": 976615887,
+   "liga": "Tunisian Professional League 1",
+   "pais": "Tunisia",
+   "liga_id": 927789,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:00",
+   "local": "CS Sfaxien",
+   "visita": "U.S.Monastir",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/419779fb131ca2e6f4db1e8cb81fbbbb.png",
+   "escudo_visita": "https://img.thesports.com/football/team/406ee615d14caa2f14b6d4721160d19a.png",
+   "logo_liga": "https://img.thesports.com/football/competition/80aaf16223e2a65117713ef4fcfb5842.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 5,
+   "stats_local": {
+    "pos": 5,
+    "pj": 12,
+    "pg": 6,
+    "pe": 5,
+    "pp": 1,
+    "gf": 15,
+    "gc": 9,
+    "pts": 23
+   },
+   "pos_visita": 6,
+   "stats_visita": {
+    "pos": 6,
+    "pj": 12,
+    "pg": 6,
+    "pe": 4,
+    "pp": 2,
+    "gf": 17,
+    "gc": 11,
+    "pts": 22
+   },
+   "mercados_modelo": null,
+   "p1": 42,
+   "px": 29,
+   "p2": 30,
+   "xg_local": 1.24,
+   "xg_visita": 0.99,
+   "mercados": {
+    "1": 0.419,
+    "X": 0.286,
+    "2": 0.295,
+    "O15": 0.653,
+    "O25": 0.385,
+    "BTTS_SI": 0.447,
+    "1X": 0.705,
+    "X2": 0.581,
+    "U25": 0.615,
+    "U35": 0.813,
+    "BTTS_NO": 0.553
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.133
+    ],
+    [
+     "1-1",
+     0.132
+    ],
+    [
+     "0-0",
+     0.108
+    ],
+    [
+     "0-1",
+     0.106
+    ],
+    [
+     "2-0",
+     0.083
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.813,
+    "prob_aj": 0.935,
+    "cuota": 1.23
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 961505141,
+   "liga": "Tunisian Professional League 1",
+   "pais": "Tunisia",
+   "liga_id": 927789,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:00",
+   "local": "Etoile Sahel",
+   "visita": "US Ben Guerdane",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/37c299e6a1cd4d201c7004acb82b609f.png",
+   "escudo_visita": "https://img.thesports.com/football/team/d839e96405fbc203b0302ec5bb1401ed.png",
+   "logo_liga": "https://img.thesports.com/football/competition/80aaf16223e2a65117713ef4fcfb5842.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 9,
+   "stats_local": {
+    "pos": 9,
+    "pj": 12,
+    "pg": 3,
+    "pe": 5,
+    "pp": 4,
+    "gf": 12,
+    "gc": 14,
+    "pts": 14
+   },
+   "pos_visita": 1,
+   "stats_visita": {
+    "pos": 1,
+    "pj": 12,
+    "pg": 7,
+    "pe": 4,
+    "pp": 1,
+    "gf": 17,
+    "gc": 8,
+    "pts": 25
+   },
+   "mercados_modelo": null,
+   "p1": 24,
+   "px": 28,
+   "p2": 48,
+   "xg_local": 0.85,
+   "xg_visita": 1.34,
+   "mercados": {
+    "1": 0.237,
+    "X": 0.281,
+    "2": 0.482,
+    "O15": 0.643,
+    "O25": 0.375,
+    "BTTS_SI": 0.423,
+    "1X": 0.518,
+    "X2": 0.762,
+    "U25": 0.625,
+    "U35": 0.821,
+    "BTTS_NO": 0.577
+   },
+   "marcadores": [
+    [
+     "0-1",
+     0.15
+    ],
+    [
+     "1-1",
+     0.127
+    ],
+    [
+     "0-0",
+     0.112
+    ],
+    [
+     "0-2",
+     0.1
+    ],
+    [
+     "1-0",
+     0.095
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.821,
+    "prob_aj": 0.905,
+    "cuota": 1.22
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 967014958,
+   "liga": "Tunisian Professional League 1",
+   "pais": "Tunisia",
+   "liga_id": 927789,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:00",
+   "local": "CS.Hammam-Lif",
+   "visita": "Hamam-Sousse",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/86a27db621e8da5ebffbfc781577afcb.png",
+   "escudo_visita": "https://img.thesports.com/football/team/7517df8bd1a18e75264cc1b9fc1b7e63.png",
+   "logo_liga": "https://img.thesports.com/football/competition/80aaf16223e2a65117713ef4fcfb5842.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 14,
+   "stats_local": {
+    "pos": 14,
+    "pj": 12,
+    "pg": 3,
+    "pe": 2,
+    "pp": 7,
+    "gf": 8,
+    "gc": 14,
+    "pts": 11
+   },
+   "pos_visita": 16,
+   "stats_visita": {
+    "pos": 16,
+    "pj": 12,
+    "pg": 0,
+    "pe": 3,
+    "pp": 9,
+    "gf": 3,
+    "gc": 16,
+    "pts": 3
+   },
+   "mercados_modelo": null,
+   "p1": 50,
+   "px": 34,
+   "p2": 17,
+   "xg_local": 1.06,
+   "xg_visita": 0.48,
+   "mercados": {
+    "1": 0.496,
+    "X": 0.338,
+    "2": 0.166,
+    "O15": 0.455,
+    "O25": 0.201,
+    "BTTS_SI": 0.249,
+    "1X": 0.834,
+    "X2": 0.504,
+    "U25": 0.799,
+    "U35": 0.929,
+    "BTTS_NO": 0.751
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.227
+    ],
+    [
+     "0-0",
+     0.214
+    ],
+    [
+     "2-0",
+     0.12
+    ],
+    [
+     "1-1",
+     0.109
+    ],
+    [
+     "0-1",
+     0.103
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "CS.Hammam-Lif o empate",
+    "prob": 0.834,
+    "prob_aj": 0.858,
+    "cuota": 1.2
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 915387454,
+   "liga": "Tunisian Professional League 1",
+   "pais": "Tunisia",
+   "liga_id": 927789,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:00",
+   "local": "Jeunesse Sportive Omrane",
+   "visita": "Esperance Sportive Zarzis",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/a14e02c746de393a64470bcc3665df9e.png",
+   "escudo_visita": "https://img.thesports.com/football/team/96dad66eddfa72ce11b1559b450388ac.png",
+   "logo_liga": "https://img.thesports.com/football/competition/80aaf16223e2a65117713ef4fcfb5842.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 10,
+   "stats_local": {
+    "pos": 10,
+    "pj": 12,
+    "pg": 3,
+    "pe": 4,
+    "pp": 5,
+    "gf": 9,
+    "gc": 13,
+    "pts": 13
+   },
+   "pos_visita": 12,
+   "stats_visita": {
+    "pos": 12,
+    "pj": 12,
+    "pg": 3,
+    "pe": 2,
+    "pp": 7,
+    "gf": 10,
+    "gc": 15,
+    "pts": 11
+   },
+   "mercados_modelo": null,
+   "p1": 40,
+   "px": 31,
+   "p2": 29,
+   "xg_local": 1.08,
+   "xg_visita": 0.86,
+   "mercados": {
+    "1": 0.402,
+    "X": 0.312,
+    "2": 0.286,
+    "O15": 0.578,
+    "O25": 0.307,
+    "BTTS_SI": 0.381,
+    "1X": 0.714,
+    "X2": 0.598,
+    "U25": 0.693,
+    "U35": 0.868,
+    "BTTS_NO": 0.619
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.155
+    ],
+    [
+     "0-0",
+     0.144
+    ],
+    [
+     "1-1",
+     0.133
+    ],
+    [
+     "0-1",
+     0.124
+    ],
+    [
+     "2-0",
+     0.084
+    ]
+   ],
+   "pick": {
+    "mercado": "1X",
+    "texto": "Jeunesse Sportive Omrane o empate",
+    "prob": 0.714,
+    "prob_aj": 0.778,
+    "cuota": 1.4
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
    "id": 901859811,
    "liga": "Zambia Super League",
    "pais": "Zambia",
@@ -4298,6 +5938,664 @@
     "prob": 0.679,
     "prob_aj": 0.627,
     "cuota": 1.47
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 985475821,
+   "liga": "Indian League Division 1",
+   "pais": "India",
+   "liga_id": 964947,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:00",
+   "local": "FC Bengaluru United",
+   "visita": "Gokulam Kerala FC",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/3e4ab507d5b1007d9932d22ac716be74.png",
+   "escudo_visita": "https://img.thesports.com/football/team/de93947f56982669438acc9e0dfe8e76.png",
+   "logo_liga": "https://img.thesports.com/football/competition/fd3a8019ad4593e751abe7c1fbaab83a.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 9,
+   "stats_local": {
+    "pos": 9,
+    "pj": 7,
+    "pg": 1,
+    "pe": 3,
+    "pp": 3,
+    "gf": 8,
+    "gc": 10,
+    "pts": 6
+   },
+   "pos_visita": 4,
+   "stats_visita": {
+    "pos": 4,
+    "pj": 7,
+    "pg": 4,
+    "pe": 1,
+    "pp": 2,
+    "gf": 12,
+    "gc": 10,
+    "pts": 13
+   },
+   "mercados_modelo": null,
+   "p1": 36,
+   "px": 25,
+   "p2": 39,
+   "xg_local": 1.39,
+   "xg_visita": 1.45,
+   "mercados": {
+    "1": 0.361,
+    "X": 0.251,
+    "2": 0.388,
+    "O15": 0.776,
+    "O25": 0.54,
+    "BTTS_SI": 0.575,
+    "1X": 0.612,
+    "X2": 0.639,
+    "U25": 0.46,
+    "U35": 0.683,
+    "BTTS_NO": 0.425
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.118
+    ],
+    [
+     "1-2",
+     0.085
+    ],
+    [
+     "0-1",
+     0.085
+    ],
+    [
+     "2-1",
+     0.082
+    ],
+    [
+     "1-0",
+     0.081
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.776,
+    "prob_aj": 0.773,
+    "cuota": 1.29
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 913589431,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "AC Dolomiti Bellunesi",
+   "visita": "US Folgore Caratese",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/57b5adfa6fd809d19d6506fa3dbcd209.png",
+   "escudo_visita": "https://img.thesports.com/football/team/a97e7a8f8a45f15ab9f7655244b8e457.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 19,
+   "stats_local": {
+    "pos": 19,
+    "pj": 19,
+    "pg": 3,
+    "pe": 7,
+    "pp": 9,
+    "gf": 15,
+    "gc": 28,
+    "pts": 16
+   },
+   "pos_visita": 17,
+   "stats_visita": {
+    "pos": 17,
+    "pj": 19,
+    "pg": 4,
+    "pe": 6,
+    "pp": 9,
+    "gf": 19,
+    "gc": 30,
+    "pts": 18
+   },
+   "mercados_modelo": null,
+   "p1": 38,
+   "px": 29,
+   "p2": 34,
+   "xg_local": 1.15,
+   "xg_visita": 1.07,
+   "mercados": {
+    "1": 0.375,
+    "X": 0.289,
+    "2": 0.335,
+    "O15": 0.65,
+    "O25": 0.383,
+    "BTTS_SI": 0.449,
+    "1X": 0.665,
+    "X2": 0.625,
+    "U25": 0.617,
+    "U35": 0.815,
+    "BTTS_NO": 0.551
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.134
+    ],
+    [
+     "1-0",
+     0.125
+    ],
+    [
+     "0-1",
+     0.116
+    ],
+    [
+     "0-0",
+     0.109
+    ],
+    [
+     "2-1",
+     0.077
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.815,
+    "prob_aj": 0.839,
+    "cuota": 1.23
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 929786913,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "Atalanta U23",
+   "visita": "FC Vado",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/6a92e2a0f8c0dbd45188139469d9b763.png",
+   "escudo_visita": "https://img.thesports.com/football/team/6076a88c0e188b0c5304d3e2cb294184.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 7,
+   "stats_local": {
+    "pos": 7,
+    "pj": 19,
+    "pg": 8,
+    "pe": 3,
+    "pp": 8,
+    "gf": 23,
+    "gc": 25,
+    "pts": 27
+   },
+   "pos_visita": 16,
+   "stats_visita": {
+    "pos": 16,
+    "pj": 19,
+    "pg": 4,
+    "pe": 6,
+    "pp": 9,
+    "gf": 18,
+    "gc": 30,
+    "pts": 18
+   },
+   "mercados_modelo": null,
+   "p1": 52,
+   "px": 25,
+   "p2": 22,
+   "xg_local": 1.58,
+   "xg_visita": 0.94,
+   "mercados": {
+    "1": 0.523,
+    "X": 0.252,
+    "2": 0.224,
+    "O15": 0.717,
+    "O25": 0.461,
+    "BTTS_SI": 0.484,
+    "1X": 0.775,
+    "X2": 0.477,
+    "U25": 0.539,
+    "U35": 0.753,
+    "BTTS_NO": 0.516
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.127
+    ],
+    [
+     "1-1",
+     0.119
+    ],
+    [
+     "2-0",
+     0.1
+    ],
+    [
+     "2-1",
+     0.094
+    ],
+    [
+     "0-0",
+     0.08
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.753,
+    "prob_aj": 0.776,
+    "cuota": 1.33
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 954724825,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "Albinoleffe",
+   "visita": "Giana",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/d82b76cc601ff4c4d89fde730bbd3055.png",
+   "escudo_visita": "https://img.thesports.com/football/team/8c51d42ce945ed60d1382701cbdcd705.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 13,
+   "stats_local": {
+    "pos": 13,
+    "pj": 19,
+    "pg": 5,
+    "pe": 6,
+    "pp": 8,
+    "gf": 31,
+    "gc": 31,
+    "pts": 21
+   },
+   "pos_visita": 20,
+   "stats_visita": {
+    "pos": 20,
+    "pj": 19,
+    "pg": 3,
+    "pe": 7,
+    "pp": 9,
+    "gf": 19,
+    "gc": 25,
+    "pts": 16
+   },
+   "mercados_modelo": null,
+   "p1": 51,
+   "px": 24,
+   "p2": 26,
+   "xg_local": 1.73,
+   "xg_visita": 1.16,
+   "mercados": {
+    "1": 0.507,
+    "X": 0.237,
+    "2": 0.256,
+    "O15": 0.784,
+    "O25": 0.552,
+    "BTTS_SI": 0.565,
+    "1X": 0.744,
+    "X2": 0.493,
+    "U25": 0.448,
+    "U35": 0.672,
+    "BTTS_NO": 0.435
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.112
+    ],
+    [
+     "2-1",
+     0.096
+    ],
+    [
+     "1-0",
+     0.096
+    ],
+    [
+     "2-0",
+     0.083
+    ],
+    [
+     "1-2",
+     0.065
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.784,
+    "prob_aj": 0.781,
+    "cuota": 1.28
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 986778619,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "Arzignano Valchiampo",
+   "visita": "Lecco",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/67867b21be87f6f229e9a42c16ecd5b2.png",
+   "escudo_visita": "https://img.thesports.com/football/team/c3c48009a9a8f9c0795ac320cbe3d3a9.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 7,
+   "stats_local": {
+    "pos": 7,
+    "pj": 19,
+    "pg": 8,
+    "pe": 4,
+    "pp": 7,
+    "gf": 27,
+    "gc": 26,
+    "pts": 28
+   },
+   "pos_visita": 6,
+   "stats_visita": {
+    "pos": 6,
+    "pj": 19,
+    "pg": 7,
+    "pe": 7,
+    "pp": 5,
+    "gf": 29,
+    "gc": 16,
+    "pts": 28
+   },
+   "mercados_modelo": null,
+   "p1": 30,
+   "px": 27,
+   "p2": 44,
+   "xg_local": 1.11,
+   "xg_visita": 1.4,
+   "mercados": {
+    "1": 0.298,
+    "X": 0.266,
+    "2": 0.436,
+    "O15": 0.715,
+    "O25": 0.459,
+    "BTTS_SI": 0.505,
+    "1X": 0.564,
+    "X2": 0.702,
+    "U25": 0.541,
+    "U35": 0.755,
+    "BTTS_NO": 0.495
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.126
+    ],
+    [
+     "0-1",
+     0.114
+    ],
+    [
+     "1-0",
+     0.09
+    ],
+    [
+     "1-2",
+     0.088
+    ],
+    [
+     "0-0",
+     0.081
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.755,
+    "prob_aj": 0.778,
+    "cuota": 1.32
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 951703934,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "Gubbio",
+   "visita": "Guidonia",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/c5f1674087312bd492b4fdc517ab929d.png",
+   "escudo_visita": "https://img.thesports.com/football/team/32a9a20cf26ee69ea136370865f7ae90.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 17,
+   "stats_local": {
+    "pos": 17,
+    "pj": 19,
+    "pg": 5,
+    "pe": 2,
+    "pp": 12,
+    "gf": 20,
+    "gc": 31,
+    "pts": 17
+   },
+   "pos_visita": 4,
+   "stats_visita": {
+    "pos": 4,
+    "pj": 19,
+    "pg": 8,
+    "pe": 7,
+    "pp": 4,
+    "gf": 33,
+    "gc": 23,
+    "pts": 31
+   },
+   "mercados_modelo": null,
+   "p1": 24,
+   "px": 23,
+   "p2": 53,
+   "xg_local": 1.15,
+   "xg_visita": 1.8,
+   "mercados": {
+    "1": 0.243,
+    "X": 0.231,
+    "2": 0.526,
+    "O15": 0.793,
+    "O25": 0.565,
+    "BTTS_SI": 0.57,
+    "1X": 0.474,
+    "X2": 0.757,
+    "U25": 0.435,
+    "U35": 0.659,
+    "BTTS_NO": 0.43
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.108
+    ],
+    [
+     "1-2",
+     0.098
+    ],
+    [
+     "0-1",
+     0.094
+    ],
+    [
+     "0-2",
+     0.085
+    ],
+    [
+     "2-1",
+     0.062
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.793,
+    "prob_aj": 0.79,
+    "cuota": 1.26
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 971356757,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "08:30",
+   "local": "Inter Milan U23",
+   "visita": "Catania FC",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/be5935487e50c36c1ad29ee6741d5ad2.png",
+   "escudo_visita": "https://img.thesports.com/football/team/acff9758ad2c134f64c95cdccef1f712.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 7,
+   "stats_local": {
+    "pos": 7,
+    "pj": 19,
+    "pg": 8,
+    "pe": 5,
+    "pp": 6,
+    "gf": 33,
+    "gc": 29,
+    "pts": 29
+   },
+   "pos_visita": 5,
+   "stats_visita": {
+    "pos": 5,
+    "pj": 19,
+    "pg": 8,
+    "pe": 5,
+    "pp": 6,
+    "gf": 32,
+    "gc": 18,
+    "pts": 29
+   },
+   "mercados_modelo": null,
+   "p1": 33,
+   "px": 24,
+   "p2": 43,
+   "xg_local": 1.42,
+   "xg_visita": 1.66,
+   "mercados": {
+    "1": 0.329,
+    "X": 0.238,
+    "2": 0.433,
+    "O15": 0.812,
+    "O25": 0.594,
+    "BTTS_SI": 0.614,
+    "1X": 0.567,
+    "X2": 0.671,
+    "U25": 0.406,
+    "U35": 0.629,
+    "BTTS_NO": 0.386
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.108
+    ],
+    [
+     "1-2",
+     0.09
+    ],
+    [
+     "2-1",
+     0.077
+    ],
+    [
+     "0-1",
+     0.076
+    ],
+    [
+     "1-0",
+     0.065
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.812,
+    "prob_aj": 0.809,
+    "cuota": 1.23
    },
    "consejo": "",
    "imp": 50
@@ -8935,6 +11233,570 @@
    "imp": 198
   },
   {
+   "id": 955883482,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Treviso",
+   "visita": "Trento",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/9d6d1db4667e39e980b0f9f497931b53.png",
+   "escudo_visita": "https://img.thesports.com/football/team/c57d78c8cdda6502abc9e7fb6a9adcf7.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 5,
+   "stats_local": {
+    "pos": 5,
+    "pj": 19,
+    "pg": 8,
+    "pe": 7,
+    "pp": 4,
+    "gf": 22,
+    "gc": 18,
+    "pts": 31
+   },
+   "pos_visita": 3,
+   "stats_visita": {
+    "pos": 3,
+    "pj": 19,
+    "pg": 11,
+    "pe": 6,
+    "pp": 2,
+    "gf": 27,
+    "gc": 14,
+    "pts": 39
+   },
+   "mercados_modelo": null,
+   "p1": 30,
+   "px": 32,
+   "p2": 38,
+   "xg_local": 0.86,
+   "xg_visita": 1.0,
+   "mercados": {
+    "1": 0.302,
+    "X": 0.321,
+    "2": 0.377,
+    "O15": 0.555,
+    "O25": 0.285,
+    "BTTS_SI": 0.365,
+    "1X": 0.623,
+    "X2": 0.698,
+    "U25": 0.715,
+    "U35": 0.881,
+    "BTTS_NO": 0.635
+   },
+   "marcadores": [
+    [
+     "0-0",
+     0.156
+    ],
+    [
+     "0-1",
+     0.156
+    ],
+    [
+     "1-0",
+     0.134
+    ],
+    [
+     "1-1",
+     0.134
+    ],
+    [
+     "0-2",
+     0.078
+    ]
+   ],
+   "pick": {
+    "mercado": "X2",
+    "texto": "Trento o empate",
+    "prob": 0.698,
+    "prob_aj": 0.632,
+    "cuota": 1.43
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 909112139,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Desenzano Calvina",
+   "visita": "Pro Vercelli",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/9406e2b78f938937e81567442b136de1.png",
+   "escudo_visita": "https://img.thesports.com/football/team/4a6a41f3102a00d781e4e951a52a1904.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 16,
+   "stats_local": {
+    "pos": 16,
+    "pj": 19,
+    "pg": 4,
+    "pe": 7,
+    "pp": 8,
+    "gf": 19,
+    "gc": 29,
+    "pts": 19
+   },
+   "pos_visita": 12,
+   "stats_visita": {
+    "pos": 12,
+    "pj": 19,
+    "pg": 5,
+    "pe": 8,
+    "pp": 6,
+    "gf": 20,
+    "gc": 30,
+    "pts": 23
+   },
+   "mercados_modelo": null,
+   "p1": 42,
+   "px": 27,
+   "p2": 31,
+   "xg_local": 1.37,
+   "xg_visita": 1.14,
+   "mercados": {
+    "1": 0.421,
+    "X": 0.267,
+    "2": 0.312,
+    "O15": 0.715,
+    "O25": 0.459,
+    "BTTS_SI": 0.507,
+    "1X": 0.688,
+    "X2": 0.579,
+    "U25": 0.541,
+    "U35": 0.755,
+    "BTTS_NO": 0.493
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.127
+    ],
+    [
+     "1-0",
+     0.111
+    ],
+    [
+     "0-1",
+     0.093
+    ],
+    [
+     "2-1",
+     0.087
+    ],
+    [
+     "0-0",
+     0.081
+    ]
+   ],
+   "pick": {
+    "mercado": "U35",
+    "texto": "Menos de 3.5 goles",
+    "prob": 0.755,
+    "prob_aj": 0.778,
+    "cuota": 1.32
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 908158979,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Carpi",
+   "visita": "Union Brescia",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/3e8e92ce98ec3659339c1d80286d5f86.png",
+   "escudo_visita": "https://img.thesports.com/football/team/eebfebbbd9cbdf943db81b4537082a5b.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 18,
+   "stats_local": {
+    "pos": 18,
+    "pj": 19,
+    "pg": 3,
+    "pe": 8,
+    "pp": 8,
+    "gf": 20,
+    "gc": 33,
+    "pts": 17
+   },
+   "pos_visita": 1,
+   "stats_visita": {
+    "pos": 1,
+    "pj": 19,
+    "pg": 12,
+    "pe": 6,
+    "pp": 1,
+    "gf": 35,
+    "gc": 15,
+    "pts": 42
+   },
+   "mercados_modelo": null,
+   "p1": 15,
+   "px": 21,
+   "p2": 64,
+   "xg_local": 0.84,
+   "xg_visita": 1.99,
+   "mercados": {
+    "1": 0.15,
+    "X": 0.207,
+    "2": 0.642,
+    "O15": 0.774,
+    "O25": 0.537,
+    "BTTS_SI": 0.49,
+    "1X": 0.358,
+    "X2": 0.85,
+    "U25": 0.463,
+    "U35": 0.685,
+    "BTTS_NO": 0.51
+   },
+   "marcadores": [
+    [
+     "0-1",
+     0.117
+    ],
+    [
+     "0-2",
+     0.117
+    ],
+    [
+     "1-1",
+     0.099
+    ],
+    [
+     "1-2",
+     0.098
+    ],
+    [
+     "0-3",
+     0.078
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.774,
+    "prob_aj": 0.771,
+    "cuota": 1.29
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 933196088,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Us Pergolettese",
+   "visita": "Cittadella",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/6fe7dd887a9b520104b4793420edf282.png",
+   "escudo_visita": "https://img.thesports.com/football/team/886df3030ac69737be2e2a8d9a3a397b.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 10,
+   "stats_local": {
+    "pos": 10,
+    "pj": 19,
+    "pg": 5,
+    "pe": 8,
+    "pp": 6,
+    "gf": 18,
+    "gc": 20,
+    "pts": 23
+   },
+   "pos_visita": 2,
+   "stats_visita": {
+    "pos": 2,
+    "pj": 19,
+    "pg": 12,
+    "pe": 4,
+    "pp": 3,
+    "gf": 25,
+    "gc": 11,
+    "pts": 40
+   },
+   "mercados_modelo": null,
+   "p1": 22,
+   "px": 34,
+   "p2": 44,
+   "xg_local": 0.63,
+   "xg_visita": 1.01,
+   "mercados": {
+    "1": 0.224,
+    "X": 0.338,
+    "2": 0.438,
+    "O15": 0.488,
+    "O25": 0.227,
+    "BTTS_SI": 0.297,
+    "1X": 0.562,
+    "X2": 0.776,
+    "U25": 0.773,
+    "U35": 0.916,
+    "BTTS_NO": 0.703
+   },
+   "marcadores": [
+    [
+     "0-1",
+     0.196
+    ],
+    [
+     "0-0",
+     0.194
+    ],
+    [
+     "1-1",
+     0.123
+    ],
+    [
+     "1-0",
+     0.122
+    ],
+    [
+     "0-2",
+     0.099
+    ]
+   ],
+   "pick": {
+    "mercado": "X2",
+    "texto": "Cittadella o empate",
+    "prob": 0.776,
+    "prob_aj": 0.703,
+    "cuota": 1.29
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 904070123,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Renate AC",
+   "visita": "ASD Alcione",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/e45d2d8d2f60dbd685de0d574ce3268d.png",
+   "escudo_visita": "https://img.thesports.com/football/team/3943f07012975465651e63b0b575cfde.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 9,
+   "stats_local": {
+    "pos": 9,
+    "pj": 19,
+    "pg": 6,
+    "pe": 6,
+    "pp": 7,
+    "gf": 33,
+    "gc": 25,
+    "pts": 24
+   },
+   "pos_visita": 8,
+   "stats_visita": {
+    "pos": 8,
+    "pj": 19,
+    "pg": 6,
+    "pe": 8,
+    "pp": 5,
+    "gf": 29,
+    "gc": 25,
+    "pts": 26
+   },
+   "mercados_modelo": null,
+   "p1": 49,
+   "px": 23,
+   "p2": 29,
+   "xg_local": 1.83,
+   "xg_visita": 1.36,
+   "mercados": {
+    "1": 0.486,
+    "X": 0.228,
+    "2": 0.286,
+    "O15": 0.827,
+    "O25": 0.618,
+    "BTTS_SI": 0.624,
+    "1X": 0.714,
+    "X2": 0.514,
+    "U25": 0.382,
+    "U35": 0.605,
+    "BTTS_NO": 0.376
+   },
+   "marcadores": [
+    [
+     "1-1",
+     0.102
+    ],
+    [
+     "2-1",
+     0.094
+    ],
+    [
+     "1-0",
+     0.075
+    ],
+    [
+     "1-2",
+     0.07
+    ],
+    [
+     "2-0",
+     0.069
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.827,
+    "prob_aj": 0.824,
+    "cuota": 1.21
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
+   "id": 917686656,
+   "liga": "Italian Serie C",
+   "pais": "Italy",
+   "liga_id": 960426,
+   "temporada": 2027,
+   "principal": false,
+   "hora": "11:30",
+   "local": "Ravenna",
+   "visita": "A.C. Reggiana 1919",
+   "id_local": null,
+   "id_visita": null,
+   "estado_partido": "NS",
+   "goles_local": null,
+   "goles_visita": null,
+   "escudo_local": "https://img.thesports.com/football/team/54354f58067b4e368c3062a0d5c43a60.png",
+   "escudo_visita": "https://img.thesports.com/football/team/fd0ceed6c0efcc2ce184491b40612c44.png",
+   "logo_liga": "https://img.thesports.com/football/competition/ed94e6389456957de772c629b5338ac9.png",
+   "fuente": "ss",
+   "estadio": "",
+   "ciudad": "",
+   "pos_local": 2,
+   "stats_local": {
+    "pos": 2,
+    "pj": 19,
+    "pg": 14,
+    "pe": 3,
+    "pp": 2,
+    "gf": 42,
+    "gc": 12,
+    "pts": 45
+   },
+   "pos_visita": 10,
+   "stats_visita": {
+    "pos": 10,
+    "pj": 19,
+    "pg": 7,
+    "pe": 5,
+    "pp": 7,
+    "gf": 25,
+    "gc": 21,
+    "pts": 26
+   },
+   "mercados_modelo": null,
+   "p1": 67,
+   "px": 20,
+   "p2": 13,
+   "xg_local": 1.96,
+   "xg_visita": 0.71,
+   "mercados": {
+    "1": 0.669,
+    "X": 0.205,
+    "2": 0.126,
+    "O15": 0.746,
+    "O25": 0.499,
+    "BTTS_SI": 0.437,
+    "1X": 0.873,
+    "X2": 0.331,
+    "U25": 0.501,
+    "U35": 0.721,
+    "BTTS_NO": 0.563
+   },
+   "marcadores": [
+    [
+     "1-0",
+     0.136
+    ],
+    [
+     "2-0",
+     0.133
+    ],
+    [
+     "1-1",
+     0.096
+    ],
+    [
+     "2-1",
+     0.094
+    ],
+    [
+     "3-0",
+     0.087
+    ]
+   ],
+   "pick": {
+    "mercado": "O15",
+    "texto": "Más de 1.5 goles",
+    "prob": 0.746,
+    "prob_aj": 0.743,
+    "cuota": 1.34
+   },
+   "consejo": "",
+   "imp": 50
+  },
+  {
    "id": 925132755,
    "liga": "Israel B League",
    "pais": "Israel",
@@ -10275,100 +13137,6 @@
    }
   },
   {
-   "id": 952793582,
-   "liga": "Israel Premier League",
-   "pais": "Israel",
-   "liga_id": 926231,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "13:15",
-   "local": "Hapoel Beer Sheva",
-   "visita": "Hapoel Petah Tikva",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png",
-   "escudo_visita": "https://img.thesports.com/football/team/35b6c0380319ef42fd243af73a578cd1.png",
-   "logo_liga": "https://img.thesports.com/football/competition/acaae7840e78337f1fcdffd3430e4205.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 3,
-   "stats_local": {
-    "pos": 3,
-    "pj": 15,
-    "pg": 9,
-    "pe": 2,
-    "pp": 4,
-    "gf": 28,
-    "gc": 21,
-    "pts": 29
-   },
-   "pos_visita": 14,
-   "stats_visita": {
-    "pos": 14,
-    "pj": 16,
-    "pg": 3,
-    "pe": 3,
-    "pp": 10,
-    "gf": 13,
-    "gc": 29,
-    "pts": 12
-   },
-   "mercados_modelo": null,
-   "p1": 71,
-   "px": 17,
-   "p2": 12,
-   "xg_local": 2.37,
-   "xg_visita": 0.87,
-   "mercados": {
-    "1": 0.707,
-    "X": 0.172,
-    "2": 0.12,
-    "O15": 0.833,
-    "O25": 0.628,
-    "BTTS_SI": 0.526,
-    "1X": 0.879,
-    "X2": 0.293,
-    "U25": 0.372,
-    "U35": 0.594,
-    "BTTS_NO": 0.474
-   },
-   "marcadores": [
-    [
-     "2-0",
-     0.11
-    ],
-    [
-     "2-1",
-     0.096
-    ],
-    [
-     "1-0",
-     0.093
-    ],
-    [
-     "3-0",
-     0.087
-    ],
-    [
-     "1-1",
-     0.081
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.833,
-    "prob_aj": 0.946,
-    "cuota": 1.2
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
    "id": 481875000,
    "liga": "Serie A",
    "pais": "",
@@ -10788,476 +13556,6 @@
     "prob": 0.743,
     "prob_aj": 0.818,
     "cuota": 1.35
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 934751423,
-   "liga": "Jamaica Premier League",
-   "pais": "Jamaica",
-   "liga_id": 963346,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "15:00",
-   "local": "Tru-Juice FC",
-   "visita": "Waterhouse FC",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "",
-   "escudo_visita": "https://img.thesports.com/football/team/49795d03e912a2fba9f26f2fb294695f.png",
-   "logo_liga": "https://img.thesports.com/football/competition/d606c7e2cd106ab4a57b64d48a323f67.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 1,
-   "stats_local": {
-    "pos": 1,
-    "pj": 15,
-    "pg": 10,
-    "pe": 2,
-    "pp": 3,
-    "gf": 28,
-    "gc": 7,
-    "pts": 32
-   },
-   "pos_visita": 3,
-   "stats_visita": {
-    "pos": 3,
-    "pj": 14,
-    "pg": 8,
-    "pe": 5,
-    "pp": 1,
-    "gf": 34,
-    "gc": 6,
-    "pts": 29
-   },
-   "mercados_modelo": null,
-   "p1": 33,
-   "px": 32,
-   "p2": 35,
-   "xg_local": 0.92,
-   "xg_visita": 0.96,
-   "mercados": {
-    "1": 0.329,
-    "X": 0.32,
-    "2": 0.351,
-    "O15": 0.561,
-    "O25": 0.291,
-    "BTTS_SI": 0.371,
-    "1X": 0.649,
-    "X2": 0.671,
-    "U25": 0.709,
-    "U35": 0.878,
-    "BTTS_NO": 0.629
-   },
-   "marcadores": [
-    [
-     "0-0",
-     0.153
-    ],
-    [
-     "0-1",
-     0.146
-    ],
-    [
-     "1-0",
-     0.14
-    ],
-    [
-     "1-1",
-     0.135
-    ],
-    [
-     "0-2",
-     0.07
-    ]
-   ],
-   "pick": {
-    "mercado": "1X",
-    "texto": "Tru-Juice FC o empate",
-    "prob": 0.649,
-    "prob_aj": 0.612,
-    "cuota": 1.54
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 925798020,
-   "liga": "Jamaica Premier League",
-   "pais": "Jamaica",
-   "liga_id": 963346,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "15:00",
-   "local": "Chapelton",
-   "visita": "Humble Lions",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/05ba2cb24e8bfdac9f10193b0972261a.png",
-   "escudo_visita": "https://img.thesports.com/football/team/aa5c4ca51cfa4274339610158b7f2244.png",
-   "logo_liga": "https://img.thesports.com/football/competition/d606c7e2cd106ab4a57b64d48a323f67.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 11,
-   "stats_local": {
-    "pos": 11,
-    "pj": 15,
-    "pg": 4,
-    "pe": 5,
-    "pp": 6,
-    "gf": 11,
-    "gc": 24,
-    "pts": 17
-   },
-   "pos_visita": 14,
-   "stats_visita": {
-    "pos": 14,
-    "pj": 15,
-    "pg": 0,
-    "pe": 2,
-    "pp": 13,
-    "gf": 6,
-    "gc": 49,
-    "pts": 2
-   },
-   "mercados_modelo": null,
-   "p1": 67,
-   "px": 21,
-   "p2": 12,
-   "xg_local": 1.9,
-   "xg_visita": 0.64,
-   "mercados": {
-    "1": 0.674,
-    "X": 0.208,
-    "2": 0.117,
-    "O15": 0.721,
-    "O25": 0.466,
-    "BTTS_SI": 0.402,
-    "1X": 0.883,
-    "X2": 0.325,
-    "U25": 0.534,
-    "U35": 0.749,
-    "BTTS_NO": 0.598
-   },
-   "marcadores": [
-    [
-     "1-0",
-     0.15
-    ],
-    [
-     "2-0",
-     0.142
-    ],
-    [
-     "1-1",
-     0.096
-    ],
-    [
-     "2-1",
-     0.091
-    ],
-    [
-     "3-0",
-     0.09
-    ]
-   ],
-   "pick": {
-    "mercado": "U35",
-    "texto": "Menos de 3.5 goles",
-    "prob": 0.749,
-    "prob_aj": 0.705,
-    "cuota": 1.34
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 976809516,
-   "liga": "Jamaica Premier League",
-   "pais": "Jamaica",
-   "liga_id": 963346,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "15:00",
-   "local": "Molynes United",
-   "visita": "Dunbeholden FC",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/acd13ba5d6eeda01d5c5a72b8213d9f2.png",
-   "escudo_visita": "https://img.thesports.com/football/team/b097863b6be22fe45ff9c3ce9849c991.png",
-   "logo_liga": "https://img.thesports.com/football/competition/d606c7e2cd106ab4a57b64d48a323f67.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 12,
-   "stats_local": {
-    "pos": 12,
-    "pj": 14,
-    "pg": 3,
-    "pe": 2,
-    "pp": 9,
-    "gf": 19,
-    "gc": 32,
-    "pts": 11
-   },
-   "pos_visita": 10,
-   "stats_visita": {
-    "pos": 10,
-    "pj": 15,
-    "pg": 5,
-    "pe": 3,
-    "pp": 7,
-    "gf": 14,
-    "gc": 20,
-    "pts": 18
-   },
-   "mercados_modelo": null,
-   "p1": 38,
-   "px": 26,
-   "p2": 36,
-   "xg_local": 1.4,
-   "xg_visita": 1.35,
-   "mercados": {
-    "1": 0.384,
-    "X": 0.255,
-    "2": 0.361,
-    "O15": 0.76,
-    "O25": 0.519,
-    "BTTS_SI": 0.558,
-    "1X": 0.639,
-    "X2": 0.616,
-    "U25": 0.481,
-    "U35": 0.703,
-    "BTTS_NO": 0.442
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.121
-    ],
-    [
-     "1-0",
-     0.089
-    ],
-    [
-     "0-1",
-     0.086
-    ],
-    [
-     "2-1",
-     0.085
-    ],
-    [
-     "1-2",
-     0.082
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.76,
-    "prob_aj": 0.578,
-    "cuota": 1.32
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 981165982,
-   "liga": "Jamaica Premier League",
-   "pais": "Jamaica",
-   "liga_id": 963346,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "15:00",
-   "local": "Mount Pleasant FA",
-   "visita": "Arnett Gardens",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/bd204b38f3037dcd4478b7782e08519c.png",
-   "escudo_visita": "https://img.thesports.com/football/team/04d998a10ab2fd063aff16bfaa7aeb50.png",
-   "logo_liga": "https://img.thesports.com/football/competition/d606c7e2cd106ab4a57b64d48a323f67.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 4,
-   "stats_local": {
-    "pos": 4,
-    "pj": 13,
-    "pg": 9,
-    "pe": 2,
-    "pp": 2,
-    "gf": 26,
-    "gc": 11,
-    "pts": 29
-   },
-   "pos_visita": 5,
-   "stats_visita": {
-    "pos": 5,
-    "pj": 15,
-    "pg": 6,
-    "pe": 5,
-    "pp": 4,
-    "gf": 26,
-    "gc": 16,
-    "pts": 23
-   },
-   "mercados_modelo": null,
-   "p1": 50,
-   "px": 25,
-   "p2": 25,
-   "xg_local": 1.59,
-   "xg_visita": 1.04,
-   "mercados": {
-    "1": 0.501,
-    "X": 0.251,
-    "2": 0.248,
-    "O15": 0.738,
-    "O25": 0.489,
-    "BTTS_SI": 0.515,
-    "1X": 0.752,
-    "X2": 0.499,
-    "U25": 0.511,
-    "U35": 0.73,
-    "BTTS_NO": 0.485
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.119
-    ],
-    [
-     "1-0",
-     0.115
-    ],
-    [
-     "2-1",
-     0.095
-    ],
-    [
-     "2-0",
-     0.091
-    ],
-    [
-     "0-1",
-     0.075
-    ]
-   ],
-   "pick": {
-    "mercado": "U35",
-    "texto": "Menos de 3.5 goles",
-    "prob": 0.73,
-    "prob_aj": 0.677,
-    "cuota": 1.37
-   },
-   "consejo": "",
-   "imp": 50
-  },
-  {
-   "id": 968687701,
-   "liga": "Jamaica Premier League",
-   "pais": "Jamaica",
-   "liga_id": 963346,
-   "temporada": 2027,
-   "principal": false,
-   "hora": "15:00",
-   "local": "Racing United",
-   "visita": "Tivoli Gardens",
-   "id_local": null,
-   "id_visita": null,
-   "estado_partido": "NS",
-   "goles_local": null,
-   "goles_visita": null,
-   "escudo_local": "https://img.thesports.com/football/team/0cf0e53eca40eee5d07c8f85e1425963.png",
-   "escudo_visita": "https://img.thesports.com/football/team/fd58bbc637fefce68f5ccdb71d6c9223.png",
-   "logo_liga": "https://img.thesports.com/football/competition/d606c7e2cd106ab4a57b64d48a323f67.png",
-   "fuente": "ss",
-   "estadio": "",
-   "ciudad": "",
-   "pos_local": 8,
-   "stats_local": {
-    "pos": 8,
-    "pj": 15,
-    "pg": 5,
-    "pe": 4,
-    "pp": 6,
-    "gf": 22,
-    "gc": 26,
-    "pts": 19
-   },
-   "pos_visita": 7,
-   "stats_visita": {
-    "pos": 7,
-    "pj": 15,
-    "pg": 5,
-    "pe": 5,
-    "pp": 5,
-    "gf": 24,
-    "gc": 21,
-    "pts": 20
-   },
-   "mercados_modelo": null,
-   "p1": 37,
-   "px": 24,
-   "p2": 39,
-   "xg_local": 1.53,
-   "xg_visita": 1.59,
-   "mercados": {
-    "1": 0.368,
-    "X": 0.238,
-    "2": 0.394,
-    "O15": 0.818,
-    "O25": 0.603,
-    "BTTS_SI": 0.624,
-    "1X": 0.606,
-    "X2": 0.632,
-    "U25": 0.397,
-    "U35": 0.62,
-    "BTTS_NO": 0.376
-   },
-   "marcadores": [
-    [
-     "1-1",
-     0.107
-    ],
-    [
-     "1-2",
-     0.085
-    ],
-    [
-     "2-1",
-     0.082
-    ],
-    [
-     "0-1",
-     0.07
-    ],
-    [
-     "1-0",
-     0.068
-    ]
-   ],
-   "pick": {
-    "mercado": "O15",
-    "texto": "Más de 1.5 goles",
-    "prob": 0.818,
-    "prob_aj": 0.888,
-    "cuota": 1.22
    },
    "consejo": "",
    "imp": 50
