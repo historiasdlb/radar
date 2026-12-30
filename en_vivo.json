@@ -8,14 +8,14 @@
    "gv": 0
   },
   "952753912": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": "45+",
    "gl": 2,
    "gv": 0
   },
   "954311514": {
    "estado": "LIVE",
-   "minuto": 19,
+   "minuto": 24,
    "gl": 1,
    "gv": 0
   }
@@ -31,9 +31,9 @@
   "quedan": 76
  },
  "videos": {},
- "actualizado": "01:45",
+ "actualizado": "01:50",
  "ss": {
-  "ultima": "2026-12-30T01:45:16.847701-05:00",
-  "leidos": 3
+  "ultima": "2026-12-30T01:50:31.167289-05:00",
+  "leidos": 4
  }
 }
