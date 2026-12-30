@@ -170,9 +170,14 @@ def mejor(ev):
 def congelar(picks, hist):
     """Si el partido ya tiene pick en el historial, se muestra ese mismo: el pick no cambia una vez publicado."""
     viejo = {h["id"]: h for h in hist["picks"]}
+    libres = {str(x) for x in fb.cargar("descongelar.json", [])}
     for p in picks:
         h = viejo.get(p["id"])
-        if h:
+        if h and str(p["id"]) in libres and h.get("estado") == "pendiente":
+            for k in ("mercado", "texto", "prob", "prob_aj", "mercados", "linea", "total"):      # caso extraordinario: se actualiza el pick
+                if p.get(k) is not None:
+                    h[k] = p[k]
+        elif h:
             for k in ("mercado", "texto", "prob", "prob_aj", "mercados", "linea", "total"):
                 if h.get(k) is not None:
                     p[k] = h[k]

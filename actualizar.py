@@ -677,7 +677,16 @@ def sin_picks_repetidos(picks):
     return [mejor[k] for k in orden]
 
 
+def ids_descongelados():
+    """Partidos cuyo pick se puede cambiar por un caso extraordinario (baja clave, etc.). Lista en descongelar.json."""
+    try:
+        return {str(x) for x in cargar("descongelar.json", [])}
+    except Exception:
+        return set()
+
+
 def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
+    libres = ids_descongelados()
     congelado = bool(anterior and (anterior.get("congelado") or anterior.get("partidos")))   # el pick de cada partido se fija la primera vez y ya no cambia
     previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
     partidos = []
@@ -690,7 +699,7 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
                 p[k] = viejo[k]
         if (p["principal"] or p.get("fuente") in ("espn", "ss")) and p.get("fuente") != "fd":    # los de football-data.org van sin pronostico
             viejo = previos.get(p["id"])
-            if congelado and viejo and viejo.get("pick"):
+            if congelado and viejo and viejo.get("pick") and str(p["id"]) not in libres:
                 for k in CAMPOS_ANALISIS:
                     if k in viejo: p[k] = viejo[k]
             else:
@@ -701,13 +710,17 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
                     a = analizar(p, tablas, preds, presu)
                 except ErrorAPI:
                     a = None
-                if a: p.update(a)
+                if a:
+                    if viejo and viejo.get("pick") and str(p["id"]) in libres and a.get("pick") and a["pick"].get("texto") != viejo["pick"].get("texto"):
+                        p["pick_anterior"] = viejo["pick"].get("texto")      # el pick cambio por un caso extraordinario
+                        p["pick_cambiado"] = True
+                    p.update(a)
         partidos.append(p)
     importancia.poner(partidos)            # 'imp': que tan importante es el partido por el nivel de los equipos
     partidos.sort(key=lambda p: (p["hora"], not p["principal"]))
     ant_pd = (anterior or {}).get("pick_dia")
     ids_con_pick = {p["id"] for p in partidos if p.get("pick")}
-    if congelado and ant_pd and ant_pd.get("id") in ids_con_pick:
+    if congelado and ant_pd and ant_pd.get("id") in ids_con_pick and str(ant_pd.get("id")) not in libres:
         pick_dia, combinada = ant_pd, anterior.get("combinada")      # el pick del dia queda fijo
     elif congelado and not ant_pd and not any(p.get("pick") for p in partidos):
         pick_dia, combinada = None, anterior.get("combinada")
