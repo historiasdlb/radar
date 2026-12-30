@@ -166,6 +166,18 @@ def mejor(ev):
     return {"mercado": k, "texto": ev["txt"][k], "prob": v, "prob_aj": round(min(0.95, v * f(k)), 3)}
 
 
+
+def congelar(picks, hist):
+    """Si el partido ya tiene pick en el historial, se muestra ese mismo: el pick no cambia una vez publicado."""
+    viejo = {h["id"]: h for h in hist["picks"]}
+    for p in picks:
+        h = viejo.get(p["id"])
+        if h:
+            for k in ("mercado", "texto", "prob", "prob_aj", "mercados", "linea", "total"):
+                if h.get(k) is not None:
+                    p[k] = h[k]
+
+
 def revisar(hist, hoy, c):
     for h in hist["picks"]:
         if h["estado"] != "pendiente" or h["fecha"] >= hoy:
@@ -250,12 +262,14 @@ def correr(dep):
                   "liga": c["liga"], "linea": ev["linea"], "total": ev["total"], "mercados": ev["mk"]})
         picks.append(p)
     picks.sort(key=lambda x: (x["fecha"], x["hora"]))
+    congelar(picks, hist)
     ya = {h["id"] for h in hist["picks"]}
     for p in picks:                      # anota en el historial (una sola vez por partido)
         if p["id"] not in ya:
             hist["picks"].append({"fecha": p["fecha"], "id": p["id"], "partido": p["partido"], "liga": c["liga"],
                                   "mercado": p["mercado"], "texto": p["texto"], "prob": p["prob"], "hora": p["hora"],
-                                  "estado": "pendiente", "marcador": "", "linea": p["linea"], "total": p["total"]})
+                                  "estado": "pendiente", "marcador": "", "linea": p["linea"], "total": p["total"],
+                                  "prob_aj": p["prob_aj"], "mercados": p.get("mercados")})
     g = sum(1 for h in hist["picks"] if h["estado"] == "ganado")
     cer = sum(1 for h in hist["picks"] if h["estado"] in ("ganado", "perdido"))
     hist["resumen"] = {"ganados": g, "perdidos": cer - g, "acierto": round(g / cer, 3) if cer else 0}

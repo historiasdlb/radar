@@ -678,7 +678,7 @@ def sin_picks_repetidos(picks):
 
 
 def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
-    congelado = bool(anterior and anterior.get("congelado"))
+    congelado = bool(anterior and (anterior.get("congelado") or anterior.get("partidos")))   # el pick de cada partido se fija la primera vez y ya no cambia
     previos = {p["id"]: p for p in (anterior or {}).get("partidos", [])}
     partidos = []
     registros = sin_repetidos(registros)
@@ -705,8 +705,12 @@ def armar_dia(fecha, registros, anterior, tablas, preds, presu, es_hoy, ahora):
         partidos.append(p)
     importancia.poner(partidos)            # 'imp': que tan importante es el partido por el nivel de los equipos
     partidos.sort(key=lambda p: (p["hora"], not p["principal"]))
-    if congelado and (anterior.get("pick_dia") or not any(p.get("pick") for p in partidos)):
-        pick_dia, combinada = anterior.get("pick_dia"), anterior.get("combinada")
+    ant_pd = (anterior or {}).get("pick_dia")
+    ids_con_pick = {p["id"] for p in partidos if p.get("pick")}
+    if congelado and ant_pd and ant_pd.get("id") in ids_con_pick:
+        pick_dia, combinada = ant_pd, anterior.get("combinada")      # el pick del dia queda fijo
+    elif congelado and not ant_pd and not any(p.get("pick") for p in partidos):
+        pick_dia, combinada = None, anterior.get("combinada")
     else:
         pick_dia, combinada = destacados(partidos)
     return {"fecha": fecha, "estado": "hoy" if es_hoy else "proximo",
