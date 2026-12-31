@@ -255,31 +255,31 @@
   },
   "917361541": {
    "estado": "LIVE",
-   "minuto": 80,
+   "minuto": 85,
    "gl": 0,
    "gv": 1
   },
   "941437061": {
    "estado": "LIVE",
-   "minuto": 70,
+   "minuto": 75,
    "gl": 1,
    "gv": 1
   },
   "920838704": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 72,
    "gl": 1,
    "gv": 0
   },
   "906985372": {
    "estado": "LIVE",
-   "minuto": 69,
-   "gl": 1,
+   "minuto": 74,
+   "gl": 2,
    "gv": 0
   },
   "933547814": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 69,
    "gl": 0,
    "gv": 0
   }
@@ -298,9 +298,9 @@
   "hoy": "2026-12-31T14:20:28.914918-05:00",
   "ayer": true
  },
- "actualizado": "16:30",
+ "actualizado": "16:35",
  "ss": {
-  "ultima": "2026-12-31T16:30:20.452679-05:00",
+  "ultima": "2026-12-31T16:35:12.105185-05:00",
   "leidos": 76
  },
  "api": {
