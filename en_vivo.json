@@ -15,19 +15,19 @@
   },
   "928402053": {
    "estado": "LIVE",
-   "minuto": 44,
+   "minuto": "45+",
    "gl": 1,
    "gv": 1
   },
   "920816507": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 1,
    "gv": 1
   },
   "909404898": {
    "estado": "LIVE",
-   "minuto": 1,
+   "minuto": 5,
    "gl": 0,
    "gv": 0
   }
@@ -46,10 +46,10 @@
   "hoy": "2026-12-31T05:10:18.186643-05:00",
   "ayer": true
  },
- "actualizado": "07:00",
+ "actualizado": "07:05",
  "ss": {
-  "ultima": "2026-12-31T07:00:40.026126-05:00",
-  "leidos": 7
+  "ultima": "2026-12-31T07:05:14.437667-05:00",
+  "leidos": 8
  },
  "api": {
   "dia": "2026-12-31",
