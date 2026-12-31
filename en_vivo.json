@@ -2,8 +2,8 @@
  "fecha": "2026-12-31",
  "partidos": {
   "900273174": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 47,
    "gl": 0,
    "gv": 0
   }
@@ -19,9 +19,9 @@
   "quedan": 38
  },
  "videos": {},
- "actualizado": "01:05",
+ "actualizado": "01:20",
  "ss": {
-  "ultima": "2026-12-31T01:15:12.373899-05:00",
+  "ultima": "2026-12-31T01:20:18.500834-05:00",
   "leidos": 3
  }
 }
