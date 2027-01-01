@@ -3,7 +3,7 @@
  "partidos": {
   "907248229": {
    "estado": "LIVE",
-   "minuto": 67,
+   "minuto": 72,
    "gl": 1,
    "gv": 2
   },
@@ -15,7 +15,7 @@
   },
   "911389347": {
    "estado": "LIVE",
-   "minuto": 24,
+   "minuto": 29,
    "gl": 0,
    "gv": 0
   }
@@ -31,10 +31,10 @@
   "quedan": 94
  },
  "videos": {},
- "actualizado": "02:25",
+ "actualizado": "02:30",
  "ss": {
-  "ultima": "2027-01-01T02:25:10.857017-05:00",
-  "leidos": 9
+  "ultima": "2027-01-01T02:30:15.200639-05:00",
+  "leidos": 8
  },
  "api": {
   "dia": "2027-01-01",
