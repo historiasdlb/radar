@@ -21,36 +21,36 @@
   },
   "950504574": {
    "estado": "LIVE",
-   "minuto": 86,
+   "minuto": "90+",
    "gl": 3,
    "gv": 1
   },
   "907122053": {
    "estado": "LIVE",
-   "minuto": 53,
+   "minuto": 58,
    "gl": 1,
    "gv": 0
   },
   "929634974": {
    "estado": "LIVE",
-   "minuto": 57,
+   "minuto": 62,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   },
   "934056808": {
    "estado": "LIVE",
-   "minuto": 55,
+   "minuto": 60,
    "gl": 1,
-   "gv": 0
+   "gv": 1
   },
   "946455902": {
    "estado": "LIVE",
-   "minuto": 50,
+   "minuto": 55,
    "gl": 1,
    "gv": 1
   },
   "984885971": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 45,
    "gl": 0,
    "gv": 3
@@ -69,9 +69,9 @@
  "videos": {
   "hoy": "2027-01-01T02:55:10.890814-05:00"
  },
- "actualizado": "04:45",
+ "actualizado": "04:50",
  "ss": {
-  "ultima": "2027-01-01T04:45:12.873710-05:00",
+  "ultima": "2027-01-01T04:50:26.884729-05:00",
   "leidos": 32
  },
  "api": {
