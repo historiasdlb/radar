@@ -2,14 +2,14 @@
  "fecha": "2027-01-01",
  "partidos": {
   "907248229": {
-   "estado": "LIVE",
+   "estado": "HT",
    "minuto": 44,
    "gl": 1,
    "gv": 1
   },
   "912114737": {
    "estado": "LIVE",
-   "minuto": 15,
+   "minuto": 20,
    "gl": 0,
    "gv": 0
   }
@@ -25,10 +25,10 @@
   "quedan": 95
  },
  "videos": {},
- "actualizado": "01:45",
+ "actualizado": "01:50",
  "ss": {
-  "ultima": "2027-01-01T01:45:14.453581-05:00",
-  "leidos": 5
+  "ultima": "2027-01-01T01:50:12.306210-05:00",
+  "leidos": 3
  },
  "api": {
   "dia": "2027-01-01",
