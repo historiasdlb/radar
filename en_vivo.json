@@ -6,10 +6,21 @@
  },
  "hl": {
   "dia": "2027-01-01",
-  "usadas": 0,
-  "ultima": "",
-  "paginas": 3
+  "usadas": 1,
+  "ultima": "2027-01-01T01:00:20.056283-05:00",
+  "paginas": 1,
+  "quedan": 96
  },
  "videos": {},
- "actualizado": "00:00"
+ "actualizado": "00:00",
+ "ss": {
+  "ultima": "2027-01-01T01:00:20.056283-05:00",
+  "leidos": 2
+ },
+ "api": {
+  "dia": "2027-01-01",
+  "usadas": 1,
+  "ultima": "2027-01-01T01:00:20.056283-05:00",
+  "quedan": 99
+ }
 }
