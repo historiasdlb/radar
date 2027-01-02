@@ -56,5 +56,6 @@ jobs:
           git add aciertos_dias.json resumen.json salud.json en_vivo.json ss_ligas.json tablas_vivo.json historial.json autoanalisis.json historial_stats.json autoanalisis_stats.json onces.json baloncesto.json nfl.json nhl.json mlb.json historial_baloncesto.json historial_nfl.json historial_nhl.json historial_mlb.json dias/ $(ls op_cache.json op_uso.json clima_geo.json 2>/dev/null)
           git commit -m "En vivo $(date -u +%H:%M)" || exit 0
           # si el robot diario subio cambios al mismo tiempo, se descarta esta vuelta (la siguiente lo corrige)
+          git checkout -- . 2>/dev/null || true      # descarta archivos temporales sin guardar (p. ej. __pycache__) que bloquean el rebase
           git pull --rebase || { git rebase --abort; echo "Choque con otra actualizacion, se reintenta en 10 min"; exit 0; }
           git push
