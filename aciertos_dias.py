@@ -4,7 +4,7 @@ Un dia se reescribe solo si el historial tiene al menos tantos picks cerrados co
 import json, os
 
 RUTA = "aciertos_dias.json"
-DESDE = "2026-12-26"     # primer dia con historial completo de futbol
+DESDE = "2026-11-29"     # primer dia recuperado del historial del repositorio
 OTROS = ("historial_baloncesto.json", "historial_nfl.json", "historial_nhl.json", "historial_mlb.json")
 
 
