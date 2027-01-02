@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Partidos · Análisis deportivo con datos reales</title>
+<meta name="description" content="Radar de Partidos analiza cada día los partidos de fútbol, NBA, NFL y más con estadísticas y probabilidades. Resultados reales, con aciertos y fallos. Solo mayores de 18 años.">
+<meta property="og:title" content="Radar de Partidos · Análisis deportivo con datos reales">
+<meta property="og:description" content="Estadísticas y probabilidades de partidos cada día, con su porcentaje de acierto real.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root { --fondo:#0B1220; --tarjeta:#141B25; --tarjeta2:#1C2633; --texto:#F1F5F9; --suave:#9AA8BA; --verde:#16A34A; --verde2:#12A150; --naranja:#F59E0B; --rojo:#DC2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fondo); color:var(--texto); line-height:1.55; }
+  a { color:inherit; }
+  .caja { max-width:860px; margin:0 auto; padding:0 18px; }
+  header.hero { background:linear-gradient(135deg,#0F1B2D 0%,#0B3D25 100%); border-radius:0 0 32px 32px; padding:34px 0 40px; }
+  .marca { font-weight:800; letter-spacing:.5px; font-size:15px; color:#9FB3CF; text-transform:uppercase; }
+  h1 { font-size:clamp(30px,7vw,46px); line-height:1.1; margin:10px 0 12px; }
+  .sub { color:#CBD5E1; font-size:18px; max-width:560px; }
+  .botones { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .boton { display:inline-block; padding:13px 22px; border-radius:999px; font-weight:700; text-decoration:none; font-size:16px; }
+  .b1 { background:var(--verde); color:#fff; }
+  .b2 { background:rgba(255,255,255,.12); color:#fff; }
+  .acierto { margin-top:26px; background:rgba(255,255,255,.08); border-radius:20px; padding:18px 20px; display:inline-block; min-width:260px; }
+  .acierto small { color:#9FB3CF; font-weight:700; letter-spacing:.4px; text-transform:uppercase; font-size:12px; }
+  .acierto .pct { font-size:44px; font-weight:800; line-height:1.1; }
+  .acierto .desde { color:#CBD5E1; font-size:14px; }
+  section { padding:34px 0 6px; }
+  h2 { font-size:24px; margin:0 0 6px; }
+  .nota { color:var(--suave); font-size:14px; margin:0 0 16px; }
+  .tarjeta { background:var(--tarjeta); border-radius:20px; padding:20px; }
+  .cuadricula { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .paso b { color:var(--verde2); font-size:28px; display:block; }
+  .paso h3 { margin:4px 0; font-size:17px; }
+  .paso p { margin:0; color:var(--suave); font-size:15px; }
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .cal .d { text-align:center; color:#8795A8; font-size:12px; font-weight:700; padding-bottom:2px; }
+  .cal .c { min-height:58px; border-radius:10px; padding:6px 4px; text-align:center; font-size:11px; color:#4B5868; }
+  .cal .c.con { background:var(--tarjeta2); color:#8795A8; }
+  .cal .c b { display:block; font-size:15px; margin-top:1px; }
+  .cal .c em { display:block; font-style:normal; font-size:10px; color:#9AA8BA; }
+  .v { color:var(--verde2); } .n { color:var(--naranja); } .r { color:var(--rojo); }
+  ul.lista { padding-left:20px; margin:0; } ul.lista li { margin:7px 0; color:#CBD5E1; }
+  .aviso { background:#1a2230; border-left:4px solid var(--naranja); border-radius:12px; padding:14px 16px; color:#CBD5E1; font-size:15px; }
+  footer { padding:34px 0 46px; color:var(--suave); font-size:14px; text-align:center; }
+  footer a { color:#CBD5E1; }
+  .cargando { color:var(--suave); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="caja">
+    <div class="marca">⚽ Radar de Partidos</div>
+    <h1>Deja de adivinar.<br>Mira los números.</h1>
+    <p class="sub">Cada día analizamos los partidos de fútbol, NBA, NFL, NHL y más con estadísticas reales. Mostramos los aciertos y también los fallos.</p>
+    <div class="botones">
+      <a class="boton b1" href="https://play.google.com/store/apps/details?id=com.radardepartidos" rel="noopener">▶ Descargar en Google Play</a>
+      <a class="boton b2" href="https://t.me/radardepartidos_app" rel="noopener">✈ Canal de Telegram</a>
+    </div>
+    <div class="acierto">
+      <small>📊 Acierto acumulado</small>
+      <div class="pct" id="pct">--</div>
+      <div class="desde" id="desde">Cargando resultados reales…</div>
+    </div>
+  </div>
+</header>
+
+<main class="caja">
+
+  <section>
+    <h2>📅 Resultados día por día</h2>
+    <p class="nota">Porcentaje de acierto de cada día. Se actualiza solo con los resultados reales de los partidos.</p>
+    <div class="tarjeta">
+      <div class="cal" id="cal"><div class="cargando">Cargando calendario…</div></div>
+    </div>
+    <p class="nota" style="margin-top:10px">Verde: 70 % o más · Naranja: 50 % a 69 % · Rojo: menos de 50 %. Resultados pasados no garantizan resultados futuros.</p>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <div class="cuadricula">
+      <div class="tarjeta paso"><b>1</b><h3>Reunimos los datos</h3><p>Tablas, goles, forma de cada equipo, alineaciones y lesiones de cientos de ligas.</p></div>
+      <div class="tarjeta paso"><b>2</b><h3>Calculamos probabilidades</h3><p>Un modelo estima goles esperados y la probabilidad de cada resultado. Cada partido tiene su análisis.</p></div>
+      <div class="tarjeta paso"><b>3</b><h3>Aprendemos de los resultados</h3><p>El robot revisa todos los partidos jugados para saber qué ligas y equipos acierta más y cuáles le cuestan.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué encuentras en la app</h2>
+    <div class="tarjeta">
+      <ul class="lista">
+        <li>Análisis diario con probabilidades y explicación de cada pronóstico.</li>
+        <li>Marcadores en vivo y cuánto falta para que se cumpla cada pronóstico.</li>
+        <li>Historial de aciertos con racha, calendario y rendimiento por liga.</li>
+        <li>Fútbol, NBA, NFL, NHL y MLB en una sola app.</li>
+        <li>Gratis, sin registro y sin pedir datos personales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="aviso">
+      <b>Solo mayores de 18 años.</b> Radar de Partidos es una herramienta de análisis estadístico e información deportiva. No es una casa de apuestas, no recibe dinero y no garantiza ningún resultado. Si decides apostar, hazlo de forma responsable y solo si es legal en tu país. En Colombia puedes buscar ayuda en la Línea Juega Bien de Coljuegos.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="caja">
+    <p><a href="privacidad.html">Política de privacidad</a> · <a href="mailto:radardepartidos.app@gmail.com">Contacto</a> · <a href="https://t.me/radardepartidos_app" rel="noopener">Telegram</a></p>
+    <p>© 2027 Radar de Partidos</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var RAW = "https://raw.githubusercontent.com/historiasdlb/radar/main/aciertos_dias.json";
+  function pedir(url) { return fetch(url + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  pedir(RAW).catch(function () { return pedir("aciertos_dias.json"); }).then(function (d) {
+    var ks = Object.keys(d).sort(), g = 0, p = 0;
+    ks.forEach(function (k) { g += d[k].g; p += d[k].p; });
+    if (g + p > 0) {
+      document.getElementById("pct").textContent = Math.round(g * 100 / (g + p)) + " %";
+      var ini = new Date(ks[0] + "T12:00:00");
+      document.getElementById("desde").textContent = "Todos los días desde el " + ini.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+    }
+    var fin = new Date(ks[ks.length - 1] + "T12:00:00"), a = new Date(fin);
+    a.setDate(a.getDate() - 28);
+    while (a.getDay() !== 1) a.setDate(a.getDate() - 1);
+    var cal = document.getElementById("cal"), h = "";
+    ["L", "M", "M", "J", "V", "S", "D"].forEach(function (x) { h += '<div class="d">' + x + "</div>"; });
+    while (a <= fin) {
+      for (var i = 0; i < 7; i++) {
+        var k = a.getFullYear() + "-" + ("0" + (a.getMonth() + 1)).slice(-2) + "-" + ("0" + a.getDate()).slice(-2);
+        var o = a <= fin ? d[k] : null, n = a.getDate() === 1 ? a.getDate() + "/" + (a.getMonth() + 1) : a.getDate();
+        if (a > fin) { h += '<div class="c"></div>'; }
+        else if (o && o.g + o.p > 0) {
+          var pc = Math.round(o.g * 100 / (o.g + o.p)), cl = pc >= 70 ? "v" : pc >= 50 ? "n" : "r";
+          h += '<div class="c con">' + n + '<b class="' + cl + '">' + pc + "%</b></div>";
+        } else { h += '<div class="c">' + n + "</div>"; }
+        a.setDate(a.getDate() + 1);
+      }
+    }
+    cal.innerHTML = h;
+  }).catch(function () {
+    document.getElementById("desde").textContent = "Resultados no disponibles por ahora.";
+    document.getElementById("cal").innerHTML = '<div class="cargando">No se pudo cargar el calendario. Intenta de nuevo en unos minutos.</div>';
+  });
+})();
+</script>
+</body>
+</html>
