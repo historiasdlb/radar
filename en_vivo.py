@@ -57,6 +57,8 @@ def cargar(nombre, defecto):
 
 
 def guardar(nombre, datos, ascii_=True, indent=None):
+    if nombre == "historial.json" and isinstance(datos, dict):
+        import aciertos_dias; datos = aciertos_dias.registrar(datos)
     tmp = nombre + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=ascii_, indent=indent, separators=None if indent else (",", ":"))

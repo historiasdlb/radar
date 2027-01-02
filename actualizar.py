@@ -161,6 +161,8 @@ def cargar(ruta, defecto):
 
 
 def guardar(ruta, datos, ascii_=False):
+    if ruta == "historial.json" and isinstance(datos, dict):
+        import aciertos_dias; datos = aciertos_dias.registrar(datos)
     carpeta = os.path.dirname(ruta)
     if carpeta:
         os.makedirs(carpeta, exist_ok=True)
