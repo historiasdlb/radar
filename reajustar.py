@@ -13,6 +13,11 @@ def main():
     hoy = ahora.strftime("%Y-%m-%d")
     hist = fb.cargar("historial.json", {"picks": [], "resumen": {}})
     fb.AUTO = fb.autoanalisis(hist, ahora)
+    try:
+        import cerebro
+        cerebro.construir(fb.AUTO["salida"])
+    except Exception as e:
+        print("Aviso cerebro:", e)
     fb.guardar("autoanalisis.json", fb.AUTO["salida"])
     print("Autoanalisis:", fb.AUTO["salida"]["muestras"], "picks cerrados |", " | ".join(fb.AUTO["salida"]["consejos"]))
 

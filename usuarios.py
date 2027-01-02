@@ -120,6 +120,14 @@ def explicar(p):
     if nombres:
         frases.append("Ojo: posible ausencia de " + " y ".join(nombres) + ".")
 
+    try:      # lo que el robot aprendio de todos los partidos de estos dos equipos
+        import cerebro
+        fc = cerebro.frase(loc, vis)
+        if fc:
+            frases.insert(min(1, len(frases)), fc)
+    except Exception:
+        pass
+
     if pk.get("confianza") == "baja":
         frases.append("Hay pocos datos de esta liga, por eso la confianza es baja.")
     return frases[:3]

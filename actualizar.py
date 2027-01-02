@@ -829,6 +829,11 @@ def main():
     global AUTO
     try:
         AUTO = autoanalisis(hist, ahora)
+        try:
+            import cerebro      # aprende de TODOS los partidos jugados desde que existe la app
+            cerebro.construir(AUTO["salida"])
+        except Exception as e:
+            print("Aviso cerebro:", e)
         guardar("autoanalisis.json", AUTO["salida"])
         print("Autoanalisis:", " | ".join(AUTO["salida"]["consejos"]))
     except Exception as e:
