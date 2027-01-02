@@ -4,6 +4,8 @@ Un dia se reescribe solo si el historial tiene al menos tantos picks cerrados co
 import json, os
 
 RUTA = "aciertos_dias.json"
+DESDE = "2026-12-26"     # primer dia con historial completo de futbol
+OTROS = ("historial_baloncesto.json", "historial_nfl.json", "historial_nhl.json", "historial_mlb.json")
 
 
 def registrar(hist):
@@ -14,8 +16,15 @@ def registrar(hist):
         except Exception:
             dias = {}
         ahora = {}
-        for h in hist.get("picks", []):
-            if h.get("estado") in ("ganado", "perdido"):
+        picks = list(hist.get("picks", []))
+        for n in OTROS:      # todos los deportes juntos (el cerebro completo de la app)
+            try:
+                with open(n, encoding="utf-8") as f:
+                    picks += json.load(f).get("picks", [])
+            except Exception:
+                pass
+        for h in picks:
+            if h.get("fecha", "") >= DESDE and h.get("estado") in ("ganado", "perdido"):
                 d = ahora.setdefault(h["fecha"], {"g": 0, "p": 0})
                 d["g" if h["estado"] == "ganado" else "p"] += 1
         for f, d in ahora.items():
@@ -27,10 +36,6 @@ def registrar(hist):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(dias, f, separators=(",", ":"))
         os.replace(tmp, RUTA)
-        g = sum(d["g"] for d in dias.values())
-        p = sum(d["p"] for d in dias.values())
-        hist["resumen"] = {"ganados": g, "perdidos": p,
-                           "acierto": round(g / (g + p), 3) if g + p else 0}
     except Exception as e:
         print("Aviso aciertos_dias:", e)
     return hist
