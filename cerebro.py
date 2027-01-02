@@ -155,12 +155,16 @@ def aprender(arch, salida):
         return salida
     cal = {}
     por_m, por_liga = {}, {}
+    rl, re_ = {}, {}      # aciertos por liga y por equipo (pronostico mas fuerte de cada partido)
     for f, _id, liga, loc, vis, gl, gv, mk in con:
         mtop = max(mk, key=mk.get)          # el pronostico mas fuerte de ese partido
         if mk[mtop] >= 0.5:
             pr = mk[mtop]
             rango = "50-65%" if pr < .65 else "65-75%" if pr < .75 else "75-85%" if pr < .85 else "85%+"
-            c = cal.setdefault(rango, [0, 0, 0.0]); c[0] += 1; c[1] += gana(mtop, gl, gv); c[2] += pr
+            acierto = gana(mtop, gl, gv)
+            c = cal.setdefault(rango, [0, 0, 0.0]); c[0] += 1; c[1] += acierto; c[2] += pr
+            for ent, tabla in ((liga, rl), (loc, re_), (vis, re_)):
+                z = tabla.setdefault(ent, [0, 0]); z[0] += 1; z[1] += acierto
         for m, pr in mk.items():
             ok = gana(m, gl, gv)
             if pr >= 0.65:
@@ -186,7 +190,26 @@ def aprender(arch, salida):
                       ". De menos goles: " + ", ".join(f"{n} {round(100*p['o25'])}%" for n, p in gol[-3:][::-1]) + ".")
         emp = sorted(((n, p) for n, p in e.items() if p["n"] >= 8), key=lambda kv: kv[1]["e"], reverse=True)[:3]
         lineas.append("Los que más empatan: " + ", ".join(f"{n} {round(100*p['e'])}%" for n, p in emp) + ".")
-    salida["consejos"] = list(salida.get("consejos", [])) + lineas
+    # ranking real: se ordena con el limite bajo de Wilson, asi 40/45 (89 %) pesa mas que 3/3 y no importa cuantos picks tenga
+    def w(g, n):
+        z = 1.64
+        p = g / n
+        return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
+    def top(tabla, minimo, mejor=True, k=5):
+        lst = [(n, v) for n, v in tabla.items() if v[0] >= minimo]
+        lst.sort(key=lambda kv: w(kv[1][1], kv[1][0]), reverse=mejor)
+        return ", ".join(f"{n} ({round(100*v[1]/v[0])}%, {v[1]}/{v[0]})" for n, v in lst[:k])
+    previas = [c for c in salida.get("consejos", []) if not c.startswith(("Donde mejor", "Donde más falla", "Equipos donde", "Equipos que más"))]
+    nuevas = []
+    t = top(rl, 5)
+    if t: nuevas.append("Donde mejor le va (ligas, con todos los partidos): " + t + ".")
+    t = top(rl, 5, False, 4)
+    if t: nuevas.append("Donde más falla (ligas): " + t + ".")
+    t = top(re_, 5)
+    if t: nuevas.append("Equipos donde más acierta: " + t + ".")
+    t = top(re_, 5, False, 4)
+    if t: nuevas.append("Equipos que más le cuestan: " + t + ".")
+    salida["consejos"] = nuevas + previas + lineas
     return salida
 
 
