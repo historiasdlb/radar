@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02 07:07",
+ "actualizado": "2027-01-02 07:30",
  "partidos": 4653,
  "base": {
   "n": 4653,
@@ -22,11 +22,11 @@
   {
    "factor": "Visita de arriba contra local de abajo",
    "mercado": "gana el local",
-   "n": 465,
-   "real": 0.153,
+   "n": 466,
+   "real": 0.152,
    "base": 0.429,
-   "dif": -0.276,
-   "texto": "Visita de arriba contra local de abajo: gana el local 15% (normal 43%, 465 partidos) ↓"
+   "dif": -0.277,
+   "texto": "Visita de arriba contra local de abajo: gana el local 15% (normal 43%, 466 partidos) ↓"
   },
   {
    "factor": "Con penal",
@@ -139,19 +139,19 @@
    "nombre": "Entre semana"
   },
   {
-   "n": 613,
+   "n": 612,
    "goles": 3.15,
-   "o25": 0.597,
-   "btts": 0.529,
-   "gana_local": 0.419,
-   "empate": 0.215,
+   "o25": 0.596,
+   "btts": 0.528,
+   "gana_local": 0.42,
+   "empate": 0.216,
    "nombre": "Equipos muy distintos en la tabla (10+ puestos)"
   },
   {
-   "n": 2175,
+   "n": 2176,
    "goles": 2.75,
    "o25": 0.496,
-   "btts": 0.537,
+   "btts": 0.538,
    "gana_local": 0.426,
    "empate": 0.29,
    "nombre": "Equipos parejos en la tabla"
@@ -238,12 +238,12 @@
    "nombre": "Partido importante (equipos de alto nivel)"
   },
   {
-   "n": 465,
+   "n": 466,
    "goles": 2.97,
-   "o25": 0.553,
-   "btts": 0.535,
-   "gana_local": 0.153,
-   "empate": 0.256,
+   "o25": 0.552,
+   "btts": 0.534,
+   "gana_local": 0.152,
+   "empate": 0.255,
    "nombre": "Visita de arriba contra local de abajo"
   }
  ]
