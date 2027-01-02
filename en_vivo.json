@@ -3,39 +3,39 @@
  "partidos": {
   "926492343": {
    "estado": "LIVE",
-   "minuto": 71,
+   "minuto": 77,
    "gl": 1,
    "gv": 1
   },
   "917157721": {
    "estado": "LIVE",
-   "minuto": 61,
+   "minuto": 66,
    "gl": 2,
    "gv": 0
   },
   "910371269": {
    "estado": "LIVE",
-   "minuto": 64,
+   "minuto": 69,
    "gl": 0,
    "gv": 1
   },
   "932907084": {
-   "estado": "HT",
-   "minuto": "45+",
+   "estado": "LIVE",
+   "minuto": 48,
    "gl": 0,
    "gv": 1
   },
   "939922665": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 25,
    "gl": 0,
    "gv": 0
   },
   "928190881": {
    "estado": "LIVE",
-   "minuto": 20,
+   "minuto": 25,
    "gl": 0,
-   "gv": 0
+   "gv": 1
   }
  },
  "extras": {
@@ -49,10 +49,10 @@
   "quedan": 90
  },
  "videos": {},
- "actualizado": "02:20",
+ "actualizado": "02:25",
  "ss": {
-  "ultima": "2027-01-02T02:20:13.562892-05:00",
-  "leidos": 11
+  "ultima": "2027-01-02T02:25:12.576774-05:00",
+  "leidos": 12
  },
  "api": {
   "dia": "2027-01-02",
